@@ -235,14 +235,6 @@ export function renderHome(lang: Lang, botUsername?: string): string {
     }
   </section>
 
-  <section class="blk">
-    <h2 class="sec">${esc(t.fit.title)}</h2>
-    <div class="doors">
-      <div class="d rv"><h3>${esc(t.fit.yes.title)}</h3><ul>${t.fit.yes.items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
-      <div class="d thin no rv" style="--i:1"><h3>${esc(t.fit.no.title)}</h3><ul>${t.fit.no.items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
-    </div>
-  </section>
-
   <section class="brief blk rv" id="brief">
     <div><h2>${esc(t.brief.title)}</h2><p class="promise">${esc(t.brief.promise)}</p><p class="alt">${sample}</p></div>
     <form id="brief-form" novalidate data-lang="${lang}" data-msg='${esc(JSON.stringify({ sending: t.brief.sending, ...errors, down: botUsername ? downTg : errors.down }))}'>

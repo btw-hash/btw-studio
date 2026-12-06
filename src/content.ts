@@ -1430,25 +1430,6 @@ export const ui = {
       ],
       note: 'A platform is the right choice for a standard task. Hiring pays off when AI work comes every month. We are for the projects in between.',
     },
-    fit: {
-      title: 'What we take and what we do not',
-      yes: {
-        title: 'We take',
-        items: [
-          'One AI feature inside your client project: an assistant, document automation or an agent.',
-          'Work under your brand and an NDA, invoiced to your agency.',
-          'A task whose scope can be written down before the start.',
-        ],
-      },
-      no: {
-        title: 'We do not take',
-        items: [
-          'Hourly work or an engineer on loan with no agreed scope.',
-          'Whole websites, design or marketing. That part stays with your agency.',
-          'Projects where we would have to talk to your client directly.',
-        ],
-      },
-    },
     sample: {
       link: 'See a sample proposal',
       title: ['A sample proposal.', 'This is what you get.'],
@@ -1769,25 +1750,6 @@ export const ui = {
         ],
       ],
       note: 'Платформа підходить для типового завдання. Найм виправданий, коли ШІ-робота є щомісяця. Ми робимо проєкти між цими двома випадками.',
-    },
-    fit: {
-      title: 'Що ми беремо і чого не беремо',
-      yes: {
-        title: 'Беремо',
-        items: [
-          'Одну ШІ-функцію у вашому клієнтському проєкті: асистента, обробку документів або агента.',
-          'Роботу під вашим брендом і з NDA, з рахунком на вашу агенцію.',
-          'Завдання, обсяг якого можна записати до старту.',
-        ],
-      },
-      no: {
-        title: 'Не беремо',
-        items: [
-          'Погодинну роботу або інженера «в оренду» без погодженого обсягу.',
-          'Сайти цілком, дизайн чи маркетинг. Ця частина лишається за вашою агенцією.',
-          'Проєкти, де нам довелося б спілкуватися з вашим клієнтом напряму.',
-        ],
-      },
     },
     sample: {
       link: 'Подивитися зразок пропозиції',
