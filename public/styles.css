@@ -1953,15 +1953,6 @@ textarea:focus-visible {
   border-top: 3px solid var(--acc);
 }
 
-.d h3 {
-  font: 800 21px / 1.05 var(--display);
-  letter-spacing: -0.02em;
-  margin: 0 0 10px;
-}
-.d.no li::before {
-  background: var(--soft);
-}
-
 .sent {
   outline: none;
   align-self: start;

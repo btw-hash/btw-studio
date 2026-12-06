@@ -85,7 +85,7 @@ describe('pages', () => {
     expect(renderHome('en')).not.toContain(ui.en.faq.moreTg);
   });
 
-  it('compares the three ways, says what we take and keeps the order buttons at three', () => {
+  it('compares the three ways and keeps the order buttons at three', () => {
     for (const lang of ['en', 'uk'] as const) {
       const t = ui[lang];
       const html = renderHome(lang, 'some_bot');
@@ -94,14 +94,12 @@ describe('pages', () => {
         t.compare.title,
         t.orders.title,
         t.faq.title,
-        t.fit.title,
         t.brief.title,
       ].map((x) => html.indexOf(x));
       expect(at.every((n) => n > 0)).toBe(true);
       expect(at).toEqual([...at].sort((a, b) => a - b));
       expect(html.match(/<th scope="row">/g)).toHaveLength(t.compare.rows.length);
       expect(html.match(/<td class="us"/g)).toHaveLength(t.compare.rows.length);
-      for (const x of [...t.fit.yes.items, ...t.fit.no.items]) expect(html).toContain(`<li>${x}`);
       expect(html.match(/class="btn acc( big)?" href="#brief"/g)).toHaveLength(3);
     }
   });
