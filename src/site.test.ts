@@ -154,6 +154,47 @@ describe('pages', () => {
     expect(renderHome('en', 'some_bot')).not.toContain(ui.en.brief.errors.down);
   });
 
+  it('sends a Ukrainian-language browser from the English home page to /uk unless a language was picked', async () => {
+    const html = await (await fetch(`${base}/`)).text();
+    const inline = /<script>([^<]+)<\/script>/.exec(html)![1];
+    const run = (over: {
+      path?: string;
+      lang?: string;
+      saved?: string | null;
+      referrer?: string;
+      hash?: string;
+    }) => {
+      let went: string | null = null;
+      const store: Record<string, string> = over.saved ? { lang: over.saved } : {};
+      new Function('document', 'location', 'localStorage', 'navigator', inline)(
+        { documentElement: { className: '', setAttribute() {} }, referrer: over.referrer ?? '' },
+        {
+          pathname: over.path ?? '/',
+          origin: 'https://btwstudio.dev',
+          search: '',
+          hash: over.hash ?? '',
+          replace: (to: string) => (went = to),
+        },
+        { getItem: (k: string) => store[k] ?? null },
+        { language: over.lang ?? 'uk-UA' }
+      );
+      return went;
+    };
+    expect(run({})).toBe('/uk');
+    expect(run({ hash: '#brief' })).toBe('/uk#brief');
+    expect(run({ lang: 'uk' })).toBe('/uk');
+    expect(run({ lang: 'en-US' })).toBeNull();
+    expect(run({ lang: 'ru-UA' })).toBeNull();
+    expect(run({ saved: 'en' })).toBeNull();
+    expect(run({ referrer: 'https://btwstudio.dev/sample' })).toBeNull();
+    expect(run({ referrer: 'https://www.google.com/' })).toBe('/uk');
+    expect(run({ path: '/sample' })).toBeNull();
+    expect(run({ path: '/uk' })).toBeNull();
+    const js = await (await fetch(`${base}/app.js`)).text();
+    expect(js).toContain("localStorage.setItem('lang', a.getAttribute('hreflang'))");
+    expect(html).toMatch(/<a href="\/uk" hreflang="uk"/);
+  });
+
   it('offers a dark theme: the palette, the switch and the saved choice read before paint', async () => {
     const html = await (await fetch(`${base}/uk`)).text();
     expect(html).toContain(`id="theme" aria-pressed="false" aria-label="${ui.uk.theme}"`);

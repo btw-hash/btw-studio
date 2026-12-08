@@ -4,8 +4,10 @@ const ORIGIN = 'https://btwstudio.dev';
 // Changes on every deploy, so a cached stylesheet never meets newer markup.
 const V = Date.now().toString(36);
 // The only inline script; its hash is allowed in the Content-Security-Policy.
+// A Ukrainian-language browser that arrives at the English home page from outside the site,
+// with no language picked here before, is sent to /uk; a pick in the menu is kept in localStorage.
 export const INLINE_JS =
-  "document.documentElement.className='js';try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}";
+  "document.documentElement.className='js';try{if(location.pathname==='/'&&!localStorage.getItem('lang')&&/^uk\\b/i.test(navigator.language||'')&&document.referrer.indexOf(location.origin)!==0)location.replace('/uk'+location.search+location.hash)}catch(e){}try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}";
 
 export function esc(value: string): string {
   return value.replace(

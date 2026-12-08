@@ -62,6 +62,14 @@
     syncTheme();
   }
 
+  document.querySelectorAll('.bar a[hreflang]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      try {
+        localStorage.setItem('lang', a.getAttribute('hreflang'));
+      } catch (e) {}
+    });
+  });
+
   var bar = document.querySelector('.bar');
   if (bar) {
     var onScroll = function () {
