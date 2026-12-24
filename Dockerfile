@@ -13,6 +13,7 @@ COPY --from=build /app/node_modules ./node_modules
 COPY --from=build /app/dist ./dist
 COPY package.json ./
 COPY public ./public
+COPY views ./views
 # the data volume may have been created root-owned: re-own it, then drop to node
 RUN apk add --no-cache su-exec
 COPY docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh

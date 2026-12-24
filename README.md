@@ -1,6 +1,6 @@
 # BTW Studio site
 
-The studio's website: a showroom where the first screen plays recordings of live demos, a page per project, and a written brief form instead of a "book a call" button. English and Ukrainian.
+The studio's website: one desk whose screens play recordings of live demos, a page per project, and a form that asks for a written brief instead of a "book a call" button. English and Ukrainian.
 
 ## Run it
 
@@ -15,19 +15,30 @@ npm run dev        # http://localhost:3480
 
 ```
 src/
-  content.ts   every project and every interface string, in both languages
-  render.ts    server-side HTML: layout, home, project page, 404
+  content.ts   every project, the text pages, the form messages and the bot's words
+  layout.ts    head, menu and footer of every page, and the {{українською|in English}} marks
+  render.ts    the pages: home, terms, project, privacy, sample proposal, 404
   brief.ts     brief validation, Telegram delivery, rate limiter
   bot.ts       the same brief taken as a Telegram conversation
   app.ts       Express routes
   server.ts    entry point, reads the environment
+views/
+  home.html    the home page, both languages side by side
+  terms.html   terms, questions and the rest of the work
 public/
-  styles.css   one stylesheet, no framework
-  app.js       stage switching and the brief form
-  media/       demo recordings (mp4) and posters (webp)
+  site.css     one stylesheet, no framework
+  site.js      every page: the menu, the picked language, recordings that play while in view
+  home.js      the home page: places the recordings on the drawn screens, the path of a task, the form
+  img/         the desk, drawn in Blender, for wide and for tall screens
+  v/           recordings for the desk and the project pages, with posters
+  media/       recordings and pictures of the projects
 ```
 
-Pages are rendered on the server from `content.ts`, so adding a project is one object in one file. The browser script only switches the stage and submits the form; the site reads fine without it.
+In `views`, `{{українською|in English}}` picks a language, `~/` is a path inside it and `[[name]]` is filled in by `render.ts`. A project page is made from its object in `content.ts`.
+
+The corners of every screen on the desk are in `home.js` (`Q` for the first screen, `D5` for the long desk) and belong to the pictures in `img/`: change them together.
+
+The studio's mail address is `MAIL` in `content.ts`. While it is empty, the page offers the form and Telegram only.
 
 ## The brief form
 
@@ -43,7 +54,7 @@ Without the first two the endpoint answers `503` and the page tells the visitor 
 
 ## The brief bot
 
-The same bot also takes briefs in Telegram. `/start` asks who the client is, what to build, by when and where to reply, shows the brief back and sends it to the same chat only after the client confirms. It runs inside this service by long polling, so there is no webhook to register; the page links to it under the form once the bot's name is known.
+The same bot also takes briefs in Telegram. `/start` asks who the client is, what to build, by when and where to reply, shows the brief back and sends it to the same chat only after the client confirms. It runs inside this service by long polling, so there is no webhook to register. The page links to `BOT` from `content.ts` until the running bot has told its own name.
 
 `/id` in any chat answers with that chat's id, which is the value for `BRIEF_TG_CHAT_ID`. Outside private chats the bot answers nothing else. One chat can send three briefs an hour.
 

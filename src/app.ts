@@ -17,6 +17,7 @@ import {
   renderProject,
   renderSample,
   renderSitemap,
+  renderTerms,
 } from './render.js';
 
 const CSP = [
@@ -130,18 +131,21 @@ export function createApp(
       res.type('html').send(renderHome(lang, options.site?.botUsername));
     });
     app.get(`${base}/privacy`, (_req, res) => {
-      res.type('html').send(renderPrivacy(lang));
+      res.type('html').send(renderPrivacy(lang, options.site?.botUsername));
+    });
+    app.get(`${base}/terms`, (_req, res) => {
+      res.type('html').send(renderTerms(lang, options.site?.botUsername));
     });
     app.get(`${base}/sample`, (_req, res) => {
-      res.type('html').send(renderSample(lang));
+      res.type('html').send(renderSample(lang, options.site?.botUsername));
     });
     app.get(`${base}/work/:slug`, (req, res) => {
       const project = findProject(req.params.slug);
       if (!project) {
-        res.status(404).type('html').send(renderNotFound(lang));
+        res.status(404).type('html').send(renderNotFound(lang, options.site?.botUsername));
         return;
       }
-      res.type('html').send(renderProject(lang, project));
+      res.type('html').send(renderProject(lang, project, options.site?.botUsername));
     });
   };
   page('en');
@@ -151,7 +155,7 @@ export function createApp(
     res
       .status(404)
       .type('html')
-      .send(renderNotFound(req.path.startsWith('/uk') ? 'uk' : 'en'));
+      .send(renderNotFound(req.path.startsWith('/uk') ? 'uk' : 'en', options.site?.botUsername));
   });
 
   return app;

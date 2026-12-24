@@ -185,7 +185,7 @@ describe('bot link on the site', () => {
     expect(await home(site, '/uk')).toContain('href="https://t.me/btw_brief_bot?start=uk"');
   });
 
-  it('shows no Telegram link while the bot is not connected', async () => {
-    expect(await home({}, '/')).not.toContain('t.me/');
+  it('links the usual bot while the running one has not told its name', async () => {
+    expect(await home({}, '/')).toContain('href="https://t.me/btw_dev_bot?start=en"');
   });
 });
