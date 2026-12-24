@@ -358,6 +358,19 @@
   frame();
   if (!calm) setInterval(() => seen && !document.hidden && frame(), 650);
 
+  // the quiet dial shows the visitor's own time
+  {
+    const n = new Date(),
+      s = n.getSeconds(),
+      m = n.getMinutes() + s / 60,
+      h = (n.getHours() % 12) + m / 60;
+    for (const [k, a] of [
+      ['h', h * 30],
+      ['m', m * 6],
+      ['s', s * 6],
+    ])
+      $(`.dial [data-h=${k}]`).setAttribute('transform', `rotate(${a})`);
+  }
   // the desk: films and drawings lie exactly on the screens of the render
   const fx = $('#fx'),
     dsk = $('#desk');

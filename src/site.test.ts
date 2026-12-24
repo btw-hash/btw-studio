@@ -222,16 +222,18 @@ describe('pages', () => {
     expect(await res.text()).toContain(ui.uk.notFound.title);
   });
 
-  it('leads old links of a page that is gone to the rest of the work', async () => {
-    for (const pre of ['', '/uk']) {
-      const res = await fetch(`${base}${pre}/work/ua-mcp`, { redirect: 'manual' });
-      expect(res.status).toBe(302);
-      expect(res.headers.get('location')).toBe(`${pre}/terms#more`);
-      for (const path of ['/', '/terms', '/work/vault-research-agent']) {
-        expect(await (await fetch(`${base}${pre}${path}`)).text()).not.toContain('ua-mcp');
+  it('leads old links of the pages that are gone to the rest of the work', async () => {
+    for (const slug of ['ua-mcp', 'studio-site-v1']) {
+      for (const pre of ['', '/uk']) {
+        const res = await fetch(`${base}${pre}/work/${slug}`, { redirect: 'manual' });
+        expect(res.status).toBe(302);
+        expect(res.headers.get('location')).toBe(`${pre}/terms#more`);
+        for (const path of ['/', '/terms', '/work/vault-research-agent', '/work/benchmark-cc']) {
+          expect(await (await fetch(`${base}${pre}${path}`)).text()).not.toContain(slug);
+        }
       }
+      expect(await (await fetch(`${base}/sitemap.xml`)).text()).not.toContain(slug);
     }
-    expect(await (await fetch(`${base}/sitemap.xml`)).text()).not.toContain('ua-mcp');
   });
 
   it('lists every page in the sitemap and names it in robots.txt', async () => {

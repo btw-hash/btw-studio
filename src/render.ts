@@ -66,7 +66,6 @@ const ORDER = [
   'citewise',
   'vault-research-agent',
   'benchmark-cc',
-  'studio-site-v1',
   'nox',
 ];
 
@@ -83,9 +82,10 @@ export function renderProject(lang: Lang, p: Project, bot?: string): string {
     /(?:ШІ|3D)-[а-яіїє]+/g,
     '<span class="nb">$&</span>'
   );
-  const demo = p.slug === 'studio-site-v1' ? '{{Відкрити|Open it}}' : '{{Спробувати|Try it}}';
   const links = [
-    p.demo ? `<a class="btn" href="${p.demo}" target="_blank" rel="noopener">${demo} ↗</a>` : '',
+    p.demo
+      ? `<a class="btn" href="${p.demo}" target="_blank" rel="noopener">{{Спробувати|Try it}} ↗</a>`
+      : '',
     p.repo
       ? `<a class="txt" href="${p.repo}" target="_blank" rel="noopener">{{Код на GitHub|Code on GitHub}} ↗</a>`
       : '',
