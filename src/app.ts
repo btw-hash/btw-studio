@@ -139,6 +139,10 @@ export function createApp(
     app.get(`${base}/sample`, (_req, res) => {
       res.type('html').send(renderSample(lang, options.site?.botUsername));
     });
+    // a page that was on the earlier site: old links lead to the rest of the work
+    app.get(`${base}/work/ua-mcp`, (_req, res) => {
+      res.redirect(302, `${base}/terms#more`);
+    });
     app.get(`${base}/work/:slug`, (req, res) => {
       const project = findProject(req.params.slug);
       if (!project) {

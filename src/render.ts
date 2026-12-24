@@ -65,7 +65,6 @@ const ORDER = [
   'docfields',
   'citewise',
   'vault-research-agent',
-  'ua-mcp',
   'benchmark-cc',
   'studio-site-v1',
   'nox',

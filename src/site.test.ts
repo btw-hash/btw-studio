@@ -222,6 +222,18 @@ describe('pages', () => {
     expect(await res.text()).toContain(ui.uk.notFound.title);
   });
 
+  it('leads old links of a page that is gone to the rest of the work', async () => {
+    for (const pre of ['', '/uk']) {
+      const res = await fetch(`${base}${pre}/work/ua-mcp`, { redirect: 'manual' });
+      expect(res.status).toBe(302);
+      expect(res.headers.get('location')).toBe(`${pre}/terms#more`);
+      for (const path of ['/', '/terms', '/work/vault-research-agent']) {
+        expect(await (await fetch(`${base}${pre}${path}`)).text()).not.toContain('ua-mcp');
+      }
+    }
+    expect(await (await fetch(`${base}/sitemap.xml`)).text()).not.toContain('ua-mcp');
+  });
+
   it('lists every page in the sitemap and names it in robots.txt', async () => {
     const map = await (await fetch(`${base}/sitemap.xml`)).text();
     expect(map.match(/<loc>/g)?.length).toBe((projects.length + 4) * 2);
