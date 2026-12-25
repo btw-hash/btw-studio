@@ -507,6 +507,7 @@ h1 i {
   overflow: hidden;
   background: #0a0a0b;
 }
+.pin img,
 .pin video {
   display: block;
   width: 100%;
@@ -576,7 +577,8 @@ a.pin {
 .desk h2 {
   max-width: calc(var(--mw2, 1100) * var(--u));
 }
-.more-l {
+.more-l,
+.all-l {
   font-size: clamp(15px, 1.15vw, 22px);
   justify-content: flex-end;
   width: calc(var(--w) * var(--u));
@@ -1462,6 +1464,9 @@ footer a:hover {
   .more-l {
     display: none;
   }
+  .all-l {
+    justify-content: flex-start;
+  }
   .brief {
     width: min(100%, 620px);
     margin: 0 auto;
@@ -1627,40 +1632,4 @@ footer a:hover {
 }
 .paper .txt {
   margin-top: 6px;
-}
-/* the many short recordings of one project */
-.clips {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-  gap: 32px 24px;
-}
-.clips video {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 780/1688;
-  border-radius: 18px;
-  background: #0a0a0b;
-  object-fit: cover;
-}
-figcaption {
-  margin-top: 12px;
-  color: var(--dim);
-  font-size: 16px;
-  line-height: 1.4;
-  text-wrap: pretty;
-}
-.tour video {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16/9;
-  border-radius: 14px;
-  background: #0a0a0b;
-}
-@media (max-width: 640px) {
-  .clips {
-    grid-template-columns: 1fr 1fr;
-    gap: 26px 14px;
-  }
 }

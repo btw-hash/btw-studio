@@ -63,11 +63,11 @@ const ORDER = [
   'aureval',
   'crm-pro',
   'agent-dashboard',
+  'nox',
   'docfields',
   'citewise',
   'vault-research-agent',
   'benchmark-cc',
-  'nox',
 ];
 
 const list = (items: readonly (readonly [string, string])[]) =>
@@ -93,21 +93,11 @@ export function renderProject(lang: Lang, p: Project, bot?: string): string {
       ? `<a class="txt" href="${p.repo}" target="_blank" rel="noopener">{{Код на GitHub|Code on GitHub}} ↗</a>`
       : '',
   ].join('');
-  const clips = (p.clips ?? []).map(
-    (c) =>
-      `<figure><video data-src="/media/${c.file}.mp4" poster="/media/${c.file}.webp" muted loop playsinline preload="none" aria-label="${esc(c.label[lang])}"></video><figcaption>${text(c.label[lang])}</figcaption></figure>`
-  );
-  const tour = p.tour
-    ? `<figure class="tour"><video src="/media/${p.tour.file}.mp4" poster="/media/${p.tour.file}.webp" controls playsinline preload="none" aria-label="${esc(p.tour.label[lang])}"></video><figcaption>${text(p.tour.label[lang])}</figcaption></figure>`
-    : '';
-
   const body = `<main class="view case">
  <div class="scene"><picture><source media="(max-aspect-ratio:23/20)" srcset="/img/case-m.webp"><img class="bgs" src="/img/case-d.webp" alt="" decoding="async"></picture>
   <div class="sh"><h1>${title}</h1><p class="go2">${links}</p></div>
-  <div class="scr2"><video data-src="${film}.mp4" poster="${film}.webp" muted loop playsinline preload="none" aria-label="${esc(x.line)}"></video><button class="pl" type="button" aria-label="{{Пауза або відтворення|Pause or play}}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="i1" d="M7 5h3.4v14H7zM13.6 5H17v14h-3.4z"/><path class="i2" d="M8 5l11 7-11 7z"/></svg></button></div></div>
+  <div class="scr2"><video data-src="${film}.mp4"${p.slug === 'aureval' ? ' data-rate="0.6"' : ''} poster="${film}.webp" muted loop playsinline preload="none" aria-label="${esc(x.line)}"></video><button class="pl" type="button" aria-label="{{Пауза або відтворення|Pause or play}}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="i1" d="M7 5h3.4v14H7zM13.6 5H17v14h-3.4z"/><path class="i2" d="M8 5l11 7-11 7z"/></svg></button></div></div>
  <section class="sec pg3"><ol>${list(x.study?.steps ?? [])}</ol></section>
- ${clips.length ? `<section class="sec pg3"><div class="clips">${clips.join('')}</div></section>` : ''}
- ${tour ? `<section class="sec pg3">${tour}</section>` : ''}
  <section class="sec pg3 nums"><ul>${numbers.map(([v, k]) => `<li><b${/^\d/.test(v) ? '' : ' class="w"'}>${text(upper(v))}</b><p>${text(k)}</p></li>`).join('')}</ul>${x.proofNote ? `<p class="pn">${text(x.proofNote)}</p>` : ''}</section>
  <section class="sec in"><details><summary><span>{{Як це зроблено|How it’s made}}</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg></summary><ul>${list(x.study?.decisions ?? [])}${list(x.facts)}</ul></details></section>
  <p class="sec nx"><a href="~/work/${next.slug}"><small>{{Далі|Next}}</small><span>${text(next.short[lang])} →</span></a><a class="txt all" href="~/terms#more">{{Усі роботи|All work}}</a><a class="btn" href="~/#write">{{Написати нам|Write to us}}</a></p>

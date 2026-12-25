@@ -194,7 +194,7 @@ describe('pages', () => {
       expect(res.status, file).toBe(200);
       collect(await res.text());
     }
-    expect(files.size).toBeGreaterThan(60);
+    expect(files.size).toBeGreaterThan(50);
     for (const file of files) {
       expect((await fetch(`${base}${file}`, { method: 'HEAD' })).status, file).toBe(200);
     }
@@ -299,23 +299,35 @@ describe('pages', () => {
     expect(seen.size).toBe(projects.length);
   });
 
-  it('shows every clip of a project with its caption, in both languages', async () => {
-    const nox = projects.find((x) => x.slug === 'nox')!;
-    expect(nox.clips?.length).toBe(10);
-    for (const [path, lang] of [
-      ['/work/nox', 'en'],
-      ['/uk/work/nox', 'uk'],
-    ] as const) {
+  it('plays the recording of every project in its own language', async () => {
+    for (const p of projects) {
+      for (const lang of ['en', 'uk'] as const) {
+        const film = p.film.replace('{lang}', lang);
+        const html = await (
+          await fetch(`${base}${lang === 'uk' ? '/uk' : ''}/work/${p.slug}`)
+        ).text();
+        expect(html).toContain(`data-src="${film}.mp4"`);
+        for (const file of [`${film}.mp4`, `${film}.webp`, `/media/${p.poster}`]) {
+          expect((await fetch(`${base}${file}`, { method: 'HEAD' })).status, file).toBe(200);
+        }
+      }
+    }
+  });
+
+  it('leads every screen of the home page to a page of this site', async () => {
+    const script = await (await fetch(`${base}/home.js`)).text();
+    const pages = /const PAGE = \{(.*?)\};/s.exec(script)![1]!;
+    const slugs = [...pages.matchAll(/: '([^']+)'/g)].map((m) => m[1]!);
+    expect(slugs).toHaveLength(6);
+    for (const slug of slugs)
+      expect(
+        projects.some((p) => p.slug === slug),
+        slug
+      ).toBe(true);
+    for (const path of ['/', '/uk']) {
       const html = await (await fetch(`${base}${path}`)).text();
-      expect(html).toContain(`/media/${nox.tour!.file}.mp4`);
-      expect(html).toContain(nox.tour!.label[lang]);
-      expect((await fetch(`${base}/media/${nox.tour!.file}.mp4`, { method: 'HEAD' })).status).toBe(
-        200
-      );
-      for (const c of nox.clips!) {
-        expect(html).toContain(`/media/${c.file}.mp4`);
-        expect(html).toContain(c.label[lang]);
-        expect((await fetch(`${base}/media/${c.file}.mp4`, { method: 'HEAD' })).status).toBe(200);
+      for (const m of html.matchAll(/<a class="(?:pin|lb)[^>]*href="([^"]+)"/g)) {
+        expect(m[1]).toMatch(/^(\/uk)?\/work\//);
       }
     }
   });

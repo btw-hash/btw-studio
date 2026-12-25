@@ -32,8 +32,6 @@ export interface Project {
   video: boolean;
   poster?: string;
   onStage: boolean;
-  clips?: { file: string; label: Record<Lang, string> }[];
-  tour?: { file: string; label: Record<Lang, string> };
   /** the recording on the project page, without the extension; {lang} when there is one per language */
   film: string;
   /** the name in "Next" links */
@@ -42,7 +40,7 @@ export interface Project {
 }
 
 /** The film about the watch, a page of its own in public/. A new cut goes into a new folder, because browsers keep these files. */
-export const WATCH_FILM = '/film/aureval-1/';
+export const WATCH_FILM = '/film/aureval-2/';
 
 export const projects: Project[] = [
   {
@@ -57,22 +55,22 @@ export const projects: Project[] = [
     text: {
       en: {
         name: 'aureval',
-        title: ['A film about a watch', 'made of 83 parts.'],
-        line: 'A film you scroll: the Aureval watch comes apart into 83 parts, is built again and shows your own time. The brand is fictional, a studio concept.',
+        title: ['A film about a watch', 'made of 90 parts.'],
+        line: 'A film you scroll: the Aureval watch comes apart into 90 parts, is built again and shows your own time. The brand is fictional, a studio concept.',
         stage: '',
         problem:
           'An expensive object is hard to show on a page: photographs stand still, and an ordinary 3D model looks like a toy.',
         built:
           'A film driven by scrolling. Every part of the watch is separate, the light and materials are those of a photograph, and the hands follow the viewer’s time.',
         proof: [
-          ['Parts, each one moves on its own', '83'],
+          ['Parts, each one moves on its own', '90'],
           ['Chapters from the main plate to the case', '16'],
-          ['Frames in photographic light for each screen shape', '276'],
+          ['Frames in photographic light for each screen shape', '292'],
         ],
         numbers: [
-          ['83', 'Parts, each one moves on its own'],
+          ['90', 'Parts, each one moves on its own'],
           ['16', 'Chapters from the main plate to the case'],
-          ['276', 'Frames in photographic light for each screen shape'],
+          ['292', 'Frames in photographic light for each screen shape'],
         ],
         facts: [
           ['Built with', 'Three.js, Blender'],
@@ -94,7 +92,7 @@ export const projects: Project[] = [
             ],
           ],
           flow: [
-            { label: 'Model', note: '83 parts' },
+            { label: 'Model', note: '90 parts' },
             { label: 'Frames', note: 'Rendered in Blender' },
             { label: 'Browser', note: 'Movement, hands and sound' },
           ],
@@ -116,22 +114,22 @@ export const projects: Project[] = [
       },
       uk: {
         name: 'aureval',
-        title: ['Фільм про годинник', 'із 83 деталей.'],
-        line: 'Фільм, який гортають: годинник Aureval розбирається на 83 деталі, збирається знову й показує ваш час. Марка вигадана, це концепт студії.',
+        title: ['Фільм про годинник', 'з 90 деталей.'],
+        line: 'Фільм, який гортають: годинник Aureval розбирається на 90 деталей, збирається знову й показує ваш час. Марка вигадана, це концепт студії.',
         stage: '',
         problem:
           'Дорогу річ складно показати на сторінці: фотографії стоять на місці, а звичайна 3D-модель схожа на іграшку.',
         built:
           'Фільм, яким керує прокрутка. Кожна деталь годинника окрема, світло й матеріали як на фотографії, а стрілки йдуть за часом глядача.',
         proof: [
-          ['Деталі, і кожна рухається окремо', '83'],
+          ['Деталі, і кожна рухається окремо', '90'],
           ['Розділів від головної платини до корпуса', '16'],
-          ['Кадрів зі світлом фотографії для кожної форми екрана', '276'],
+          ['Кадрів зі світлом фотографії для кожної форми екрана', '292'],
         ],
         numbers: [
-          ['83', 'Деталі, і кожна рухається окремо'],
+          ['90', 'Деталі, і кожна рухається окремо'],
           ['16', 'Розділів від головної платини до корпуса'],
-          ['276', 'Кадрів зі світлом фотографії для кожної форми екрана'],
+          ['292', 'Кадрів зі світлом фотографії для кожної форми екрана'],
         ],
         facts: [
           ['Стек', 'Three.js, Blender'],
@@ -153,7 +151,7 @@ export const projects: Project[] = [
             ],
           ],
           flow: [
-            { label: 'Модель', note: '83 деталі' },
+            { label: 'Модель', note: '90 деталей' },
             { label: 'Кадри', note: 'Прораховані в Blender' },
             { label: 'Браузер', note: 'Рух, стрілки й звук' },
           ],
@@ -457,110 +455,31 @@ export const projects: Project[] = [
   },
   {
     slug: 'nox',
-    film: '/media/nox',
-    short: { en: 'Personal assistant', uk: 'Особистий асистент' },
+    film: '/v/nox.{lang}',
+    short: {
+      en: 'Personal assistant',
+      uk: 'Особистий асистент',
+    },
     kind: 'private',
-    repo: 'https://github.com/btw-hash/nox',
     video: true,
     poster: 'nox.webp',
     onStage: true,
-    tour: {
-      file: 'nox-tour-en',
-      label: {
-        en: 'The whole app in two and a half minutes, with the interface switched to English for the recording. Demo data; chat replies are replayed from a script.',
-        uk: 'Увесь застосунок за дві з половиною хвилини, інтерфейс для запису перемкнено на англійську. Демо-дані; відповіді чату відтворено зі сценарію.',
-      },
-    },
-    clips: [
-      {
-        file: 'nox-chat',
-        label: {
-          en: 'Chat: an answer with its steps, a result card, search across conversations',
-          uk: 'Чат: відповідь із кроками, картка результату, пошук у всіх розмовах',
-        },
-      },
-      {
-        file: 'nox-events',
-        label: {
-          en: 'Events: signals grouped by source, read on sight, archived with a swipe',
-          uk: 'Події: сигнали згруповані за джерелом, прочитане зникає саме, свайп прибирає в архів',
-        },
-      },
-      {
-        file: 'nox-watchdog',
-        label: {
-          en: 'Watchdog: one alert per outage, false alarms swallowed with a diagnosis',
-          uk: 'Сторож: одна тривога на відключення, хибні тривоги заглушено з діагнозом',
-        },
-      },
-      {
-        file: 'nox-tasks',
-        label: {
-          en: 'Tasks and projects: today, deadlines, progress per project',
-          uk: 'Задачі та проєкти: сьогодні, дедлайни, прогрес за проєктами',
-        },
-      },
-      {
-        file: 'nox-planner',
-        label: {
-          en: 'Planner: counters, checklists, a study journal, unfinished items carried over',
-          uk: 'Щоденник: лічильники, списки, журнал навчання, незроблене переноситься саме',
-        },
-      },
-      {
-        file: 'nox-money',
-        label: {
-          en: 'Finances: shared recurring payments, who pays, what is overdue',
-          uk: 'Фінанси: спільні регулярні платежі, хто платить, що прострочено',
-        },
-      },
-      {
-        file: 'nox-home',
-        label: {
-          en: 'Home: the power schedule, devices, the server and model limits',
-          uk: 'Дім: графік світла, пристрої, сервер і ліміти моделі',
-        },
-      },
-      {
-        file: 'nox-mail',
-        label: {
-          en: 'Mail: what matters first, phishing quarantined, the reason for each verdict',
-          uk: 'Пошта: важливе зверху, фішинг у карантині, причина кожного рішення',
-        },
-      },
-      {
-        file: 'nox-news',
-        label: {
-          en: 'News: a feed by topic with a short summary of each item',
-          uk: 'Новини: стрічка за темами з коротким переказом кожної',
-        },
-      },
-      {
-        file: 'nox-content',
-        label: {
-          en: 'Content: drafts and scheduled posts for a Telegram channel',
-          uk: 'Контент: чернетки та заплановані пости для Telegram-каналу',
-        },
-      },
-    ],
     text: {
       en: {
         name: 'nox',
         title: ['A personal assistant', 'in daily use.'],
-        line: 'A Telegram bot, an Android app and a background agent on a self-hosted server. It has run every day since April 2026.',
-        stage:
-          'A personal assistant in daily use: chat, events, a server watchdog and a planner in one phone app. Recorded on demo data.',
+        line: 'One phone app for the day: the power schedule, the devices at home, events and a diary, with a bot in Telegram beside it. In use every day since April 2026.',
+        stage: '',
         problem:
-          'Tasks, mail, client replies and server alerts arrive in different places, and most assistants are demos that nobody uses a month later.',
+          'The power schedule, the TV, the vacuum, letters and tasks each live in an app of their own, and most assistants are demos that nobody opens a month later.',
         built:
-          'One assistant reachable from a chat and a phone app. Incoming signals become cards with one notification per batch. A watchdog monitors the server it runs on: one outage produces one alert, and a narrow set of repairs happens without a human.',
+          'One app built like a device with real keys. It shows what matters now, runs the things at home and gathers signals into one short list. The same assistant answers in Telegram.',
         proof: [
           ['In daily use since', 'April 2026'],
           ['Releases shipped through pull requests', '60'],
           ['Side effects', 'smoke-tested against the live system'],
         ],
-        proofNote:
-          'The recordings use a fictional owner and seeded data; the app is used in Ukrainian, and its interface was switched to English for the recordings.',
+        proofNote: 'The screens in the recording show made-up data.',
         numbers: [
           ['60', 'Releases shipped through pull requests'],
           ['April 2026', 'In daily use since'],
@@ -569,34 +488,48 @@ export const projects: Project[] = [
         facts: [
           ['Built with', 'TypeScript, grammY, SQLite, Claude Agent SDK'],
           ['Clients', 'Telegram, Android with over-the-air updates'],
-          ['Code', 'Private; the showcase repository describes the design'],
+          ['Code', 'Private'],
         ],
         study: {
           plain:
-            'One assistant for the small things that eat a day: tasks, mail that needs an answer, client messages, and the health of the server it runs on. It lives in Telegram and in a phone app, and it has been in daily use since April 2026.',
+            'One assistant for the small things that eat a day: when the power goes off, what is on at home, what came in and what is left to do.',
           steps: [
             [
-              'Talk to it',
-              'Ask in chat or by voice. The answer shows the steps it took and a result card.',
+              'See the day on one dial',
+              'When the power is on, when it goes off and how long is left. Press a part of the dial to read its hours.',
             ],
             [
-              'Let it sort the noise',
-              'Incoming signals arrive as grouped cards, one notification per batch.',
+              'Run the home from one screen',
+              'TV, volume, fans and the vacuum. Every key answers at once and shows whether the command got through.',
             ],
             [
-              'Let it watch the server',
-              'One outage gives one alert. A short list of repairs it carries out by itself.',
+              'Clear events and tasks',
+              'Signals are grouped by source, one notification per batch. The tasks of the day are one tap away.',
             ],
           ],
           flow: [
-            { label: 'Clients', note: 'Telegram bot and an Android app' },
-            { label: 'API', note: 'One door for every client' },
-            { label: 'Core', note: 'Tasks, mail, events, planner' },
-            { label: 'Memory and model', note: 'SQLite for state, Claude for reasoning' },
-            { label: 'Watchdog', note: 'On a schedule: checks the server, repairs a narrow list' },
+            {
+              label: 'Clients',
+              note: 'Telegram bot and an Android app',
+            },
+            {
+              label: 'API',
+              note: 'One door for every client',
+            },
+            {
+              label: 'Core',
+              note: 'Power, home, events, diary',
+            },
+            {
+              label: 'Memory and model',
+              note: 'SQLite for state, Claude for reasoning',
+            },
           ],
-          flowNote: 'Speech is transcribed locally on a GPU before it reaches the model.',
           decisions: [
+            [
+              'Keys that look like keys',
+              'A key goes down, lights up while the command is on its way and shows the result. You never press twice to make sure.',
+            ],
             [
               'One alert per outage',
               'While the server is known to be down, alerts about everything that depends on it are held back.',
@@ -604,10 +537,6 @@ export const projects: Project[] = [
             [
               'Repairs are a short, named list',
               'It may restart one named container. Anything wider waits for a person.',
-            ],
-            [
-              'Unused features get deleted',
-              'A usage audit over the full history retired ten modules that nobody opened.',
             ],
             [
               'The interface updates without reinstalling',
@@ -619,19 +548,18 @@ export const projects: Project[] = [
       uk: {
         name: 'nox',
         title: ['Особистий асистент', 'у щоденній роботі.'],
-        line: 'Telegram-бот, застосунок для Android і фоновий агент на власному сервері. Працює щодня з квітня 2026 року.',
-        stage:
-          'Особистий асистент у щоденній роботі: чат, події, сторож сервера і щоденник в одному застосунку. Записано на демо-даних.',
+        line: 'Один застосунок на весь день: графік світла, пристрої вдома, події та щоденник, а поруч бот у Telegram. Працює щодня з квітня 2026 року.',
+        stage: '',
         problem:
-          'Завдання, пошта, відповіді клієнтів і тривоги сервера приходять у різні місця, а більшість асистентів — це демо, яким за місяць ніхто не користується.',
+          'Графік світла, телевізор, пилосос, листи й справи живуть кожен у своєму застосунку, а більшість асистентів за місяць ніхто не відкриває.',
         built:
-          'Один асистент, доступний із чату та з телефона. Вхідні сигнали стають картками з одним сповіщенням на пачку. Сторож стежить за сервером, на якому працює: одне відключення дає одну тривогу, а вузький набір ремонтів виконується без людини.',
+          'Один застосунок, зроблений як прилад зі справжніми клавішами. Показує головне на зараз, керує речами вдома й збирає сигнали в короткий список. Той самий асистент відповідає в Telegram.',
         proof: [
           ['У щоденній роботі з', 'квітня 2026'],
           ['Релізи через pull request', '60'],
           ['Побічні дії', 'перевірені на живій системі'],
         ],
-        proofNote: 'Записи зроблено на вигаданому власникові та демо-даних.',
+        proofNote: 'На екранах у відео вигадані дані.',
         numbers: [
           ['60', 'Релізів через pull request'],
           ['Квітень 2026', 'Відколи в щоденній роботі'],
@@ -640,45 +568,55 @@ export const projects: Project[] = [
         facts: [
           ['Стек', 'TypeScript, grammY, SQLite, Claude Agent SDK'],
           ['Клієнти', 'Telegram, Android з оновленням без перевстановлення'],
-          ['Код', 'Приватний; архітектуру описано в репозиторії-вітрині'],
+          ['Код', 'Закритий'],
         ],
         study: {
           plain:
-            'Один асистент для дрібниць, що з’їдають день: задачі, листи, які чекають відповіді, повідомлення клієнтів і стан сервера, на якому він сам працює. Живе в Telegram і в застосунку на телефоні, у щоденній роботі з квітня 2026 року.',
+            'Один асистент для дрібниць, що з’їдають день: коли вимкнуть світло, що ввімкнено вдома, що прийшло й що ще зробити.',
           steps: [
             [
-              'Поговоріть з ним',
-              'Запитайте в чаті або голосом. У відповіді видно кроки, які він зробив, і картку результату.',
+              'Бачте весь день на циферблаті',
+              'Коли світло є, коли його вимкнуть і скільки лишилось. Натисніть на частину кола, щоб прочитати години.',
             ],
             [
-              'Дайте йому розібрати шум',
-              'Вхідні сигнали приходять згрупованими картками, одне сповіщення на пачку.',
+              'Керуйте домом з одного екрана',
+              'Телевізор, гучність, вентилятори й пилосос. Кожна клавіша відповідає одразу й показує, чи дійшла команда.',
             ],
             [
-              'Дайте йому стежити за сервером',
-              'Одне відключення — одна тривога. Короткий перелік ремонтів він виконує сам.',
+              'Розбирайте події та справи',
+              'Сигнали зібрано за джерелом, одне сповіщення на пачку. Справи на день за один дотик.',
             ],
           ],
           flow: [
-            { label: 'Клієнти', note: 'Telegram-бот і застосунок для Android' },
-            { label: 'API', note: 'Одні двері для всіх клієнтів' },
-            { label: 'Ядро', note: 'Задачі, пошта, події, щоденник' },
-            { label: 'Пам’ять і модель', note: 'SQLite для стану, Claude для міркувань' },
-            { label: 'Сторож', note: 'За розкладом: перевіряє сервер, лагодить вузький перелік' },
+            {
+              label: 'Клієнти',
+              note: 'Telegram-бот і застосунок для Android',
+            },
+            {
+              label: 'API',
+              note: 'Одні двері для всіх клієнтів',
+            },
+            {
+              label: 'Ядро',
+              note: 'Світло, дім, події, щоденник',
+            },
+            {
+              label: 'Пам’ять і модель',
+              note: 'SQLite для стану, Claude для міркувань',
+            },
           ],
-          flowNote: 'Мовлення розпізнається локально на відеокарті, перш ніж потрапити до моделі.',
           decisions: [
+            [
+              'Клавіші, схожі на клавіші',
+              'Клавіша опускається, світиться, поки команда йде, і показує результат. Не треба тиснути вдруге, щоб упевнитись.',
+            ],
             [
               'Одна тривога на відключення',
               'Поки відомо, що сервер лежить, тривоги про все залежне від нього притримуються.',
             ],
             [
-              'Ремонти — короткий іменований перелік',
+              'Ремонти: короткий іменований перелік',
               'Він може перезапустити один названий контейнер. Усе ширше чекає на людину.',
-            ],
-            [
-              'Непотрібні функції видаляються',
-              'Аудит використання за всю історію прибрав десять модулів, які ніхто не відкривав.',
             ],
             [
               'Інтерфейс оновлюється без перевстановлення',
@@ -1358,11 +1296,11 @@ export const ui = {
       items: [
         [
           'What we receive',
-          'The text of your message, the email or Telegram handle you leave for the reply, the language of the page and the time of sending. The same applies when you write to our Telegram bot.',
+          'The form passes on the text of your message, the email or Telegram handle for the reply, the language of the page and the time of sending. The Telegram bot passes on the same, your public username and the date you name.',
         ],
         [
           'Where it goes',
-          'The message is delivered to us through Telegram, and a copy is kept on our own server. Nobody else gets it.',
+          'Messages from the form and the bot reach us through Telegram, and a copy may be kept on our server. Mail to team@btwstudio.dev passes through the mail services of Cloudflare and Google. We do not sell your data or share it for advertising.',
         ],
         [
           'What we use it for',
@@ -1370,11 +1308,11 @@ export const ui = {
         ],
         [
           'Cookies and counting',
-          'The site sets no cookies. Visits are counted by Cloudflare Web Analytics, which works without cookies. Your address is used for a few minutes to limit repeated sends and is not saved.',
+          'Our code sets no cookies. Your browser remembers the language you pick. The site runs through Cloudflare: that service sees your IP address, may count visits and may set technical cookies for protection. To limit repeated sends, the form holds the IP address in the memory of the server and does not write it down.',
         ],
         [
-          'How to have it deleted',
-          'Reply to our answer or write to the Telegram bot, and we delete your message and contact from the server copy.',
+          'How long we keep it and how to have it deleted',
+          'We keep it until you ask us to delete it. Write to team@btwstudio.dev or to the Telegram bot, and we delete your message and contact from Telegram, the mailbox and the server.',
         ],
       ],
       back: 'Back to the home page',
@@ -1492,11 +1430,11 @@ export const ui = {
       items: [
         [
           'Що ми отримуємо',
-          'Текст вашого повідомлення, пошту або нік у Telegram для відповіді, мову сторінки й час надсилання. Те саме стосується повідомлень нашому Telegram-боту.',
+          'Форма передає текст повідомлення, пошту або нік у Telegram для відповіді, мову сторінки й час надсилання. Telegram-бот передає те саме, ваш публічний нік і термін, який ви назвете.',
         ],
         [
           'Куди це потрапляє',
-          'Повідомлення надходить до нас через Telegram, а копія зберігається на нашому власному сервері. Більше ніхто його не отримує.',
+          'Повідомлення з форми й бота приходять до нас через Telegram, а копія може зберігатися на нашому сервері. Листи на team@btwstudio.dev проходять через поштові сервіси Cloudflare і Google. Ми не продаємо ваші дані й не передаємо їх для реклами.',
         ],
         [
           'Для чого ми це використовуємо',
@@ -1504,11 +1442,11 @@ export const ui = {
         ],
         [
           'Cookies і лічильник',
-          'Сайт не ставить cookies. Відвідування рахує Cloudflare Web Analytics, який працює без cookies. Вашу адресу використовуємо кілька хвилин, щоб обмежити повторні надсилання, і не зберігаємо.',
+          'Наш код не ставить cookies. Вибрану мову запам’ятовує ваш браузер. Сайт працює через Cloudflare: цей сервіс бачить вашу IP-адресу, може рахувати відвідування і ставити технічні cookies для захисту. Щоб обмежити повторні надсилання, форма тримає IP-адресу в пам’яті сервера й не записує її.',
         ],
         [
-          'Як це видалити',
-          'Дайте відповідь на наш лист або напишіть Telegram-боту, і ми видалимо ваше повідомлення та контакт із копії на сервері.',
+          'Скільки зберігаємо і як видалити',
+          'Зберігаємо, доки ви не попросите видалити. Напишіть на team@btwstudio.dev або Telegram-боту, і ми видалимо ваше повідомлення та контакт із Telegram, пошти й сервера.',
         ],
       ],
       back: 'Повернутися на головну',

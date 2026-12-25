@@ -55,12 +55,16 @@
       ],
     },
   };
-  const DEMO = {
-    crm: 'https://crm-pro.btwstudio.dev',
-    cite: 'https://citewise.btwstudio.dev',
-    doc: 'https://docfields.btwstudio.dev',
-    office: 'https://office.btwstudio.dev',
+  // the page of every project that stands on the first screen
+  const PAGE = {
+    watch: 'aureval',
+    crm: 'crm-pro',
+    cite: 'citewise',
+    doc: 'docfields',
+    office: 'agent-dashboard',
+    nox: 'nox',
   };
+  const page = (n) => (root.lang == 'uk' ? '/uk' : '') + '/work/' + PAGE[n];
   const D5 = {
     d: {
       q: {
@@ -150,6 +154,7 @@
     },
   };
   const NAME = {
+    watch: { uk: 'Фільм про годинник', en: 'A film about a watch' },
     crm: { uk: 'CRM з асистентом', en: 'CRM with an assistant' },
     cite: { uk: 'Відповіді з документів', en: 'Answers from documents' },
     doc: { uk: 'Рахунки в перевірені дані', en: 'Invoices into checked data' },
@@ -158,11 +163,12 @@
   };
   // what is typed in the field and which demo the big screen shows with it
   const SHOW = [
-    ['cite', { uk: 'Шукати в документах', en: 'Search our documents' }],
-    ['doc', { uk: 'Зводити рахунки в таблицю', en: 'Turn invoices into a table' }],
+    ['watch', { uk: 'Показати товар у 3D', en: 'Show our product in 3D' }],
     ['crm', { uk: 'Нагадувати про угоди', en: 'Chase stalled deals' }],
+    ['doc', { uk: 'Зводити рахунки в таблицю', en: 'Turn invoices into a table' }],
+    ['cite', { uk: 'Шукати в документах', en: 'Search our documents' }],
   ];
-  let now = 'crm';
+  let now = 'watch';
 
   // place an element of w×h onto four points
   function pin(el, w, h, p) {
@@ -208,7 +214,7 @@
       pts = (q) => q.map(([x, y]) => [(x * W) / 100, (y * H) / 100]);
     const mon = document.createElement('div');
     mon.className = 'scr mon';
-    mon.innerHTML = ['crm', 'cite', 'doc']
+    mon.innerHTML = ['watch', 'crm', 'doc', 'cite']
       .map((n) => `<img data-n="${n}" data-src="/img/mon${m == 'm' ? '-m' : ''}-${n}.webp" alt="">`)
       .join('');
     on.append(mon);
@@ -247,10 +253,6 @@
         x = Math.max(0, Math.min(...X)),
         y = Math.min(...Y);
       a.className = 'spot';
-      if (n != 'nox') {
-        a.target = '_blank';
-        a.rel = 'noopener';
-      }
       a.dataset.n = n;
       a.style.cssText = `left:${x}px;top:${y}px;width:${Math.min(W, Math.max(...X)) - x}px;height:${Math.max(...Y) - y}px`;
       if (n != 'mon') a.append(document.createElement('span'));
@@ -285,13 +287,13 @@
   function label() {
     const l = root.lang;
     const c = $('#cap');
-    c.href = DEMO[now];
-    c.textContent = NAME[now][l] + ' ↗';
+    c.href = page(now);
+    c.textContent = NAME[now][l] + ' →';
     for (const a of $$('.spot')) {
       const n = a.dataset.n == 'mon' ? now : a.dataset.n;
-      a.href = DEMO[n] || (root.lang == 'uk' ? '/uk' : '') + '/work/nox';
+      a.href = page(n);
       a.setAttribute('aria-label', NAME[n][l]);
-      if (a.firstChild) a.firstChild.textContent = NAME[n][l] + ' ↗';
+      if (a.firstChild) a.firstChild.textContent = NAME[n][l] + ' →';
     }
   }
 
@@ -577,7 +579,7 @@
   );
   eye.observe(hero);
   label();
-  show('crm');
+  show('watch');
   new ResizeObserver(() => {
     size();
     desk();
