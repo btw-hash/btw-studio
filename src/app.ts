@@ -162,8 +162,10 @@ export function createApp(
   page('uk');
 
   app.use((req, res) => {
+    // a file asked for a moment before a deploy must not stay "missing" in a cache
     res
       .status(404)
+      .set('Cache-Control', 'no-store')
       .type('html')
       .send(renderNotFound(req.path.startsWith('/uk') ? 'uk' : 'en', options.site?.botUsername));
   });

@@ -1,9 +1,9 @@
 // Aureval Calibre 01: scroll, camera, picture and captions.
 import * as THREE from './lib/three.module.min.js';
-import { PI, TAU, clamp, lerp, sm, out, V, small, studio, TABLE } from './kit.js?v=9d3c47e2';
-import { sounds, MUSIC } from './sound.js?v=9d3c47e2';
-import { apart } from './apart.js?v=9d3c47e2';
-import { frameFor, KEYFIT, KEYS, OVER, fileOf, rest, picture, develop } from './photo.js?v=9d3c47e2';
+import { PI, TAU, clamp, lerp, sm, out, V, small, studio, TABLE } from './kit.js?v=ffdc8c81';
+import { sounds, MUSIC } from './sound.js?v=ffdc8c81';
+import { apart } from './apart.js?v=ffdc8c81';
+import { frameFor, KEYFIT, KEYS, OVER, fileOf, rest, picture, develop } from './photo.js?v=ffdc8c81';
 
 const $ = (id) => document.getElementById(id), reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const canvas = $('stage');
@@ -14,7 +14,7 @@ const gl = renderer.getContext(), chip = (() => { const x = gl.getExtension('WEB
 { renderer.debug.checkShaderErrors = true; renderer.debug.onShaderError = (g, prog, v, f) => { console.error('shader', g.getProgramInfoLog(prog), g.getShaderInfoLog(v), g.getShaderInfoLog(f)); still('a shader does not compile'); }; }
 renderer.autoClear = false;
 await Promise.race([Promise.all(['500 96px "Cormorant Garamond"', '600 96px "Cormorant Garamond"', '500 44px "Inter Tight"', '600 44px "Inter Tight"'].map((f) => document.fonts.load(f).catch(() => {}))), new Promise((r) => setTimeout(r, 2500))]);
-const { watchFilm } = await import('./model.js?v=9d3c47e2').catch(() => new Promise((r) => setTimeout(r, 1200)).then(() => import('./model.js?v=9d3c47e2&again=1')));
+const { watchFilm } = await import('./model.js?v=ffdc8c81').catch(() => new Promise((r) => setTimeout(r, 1200)).then(() => import('./model.js?v=ffdc8c81&again=1')));
 const F = watchFilm(), { scene, g, parts, key } = F;
 // every part of a chapter is home before the chapter's stop
 for (let k = 1; k < 16; k++) { const q = parts.filter((p) => p.s0 >= k - 1 && p.s0 < k), e = Math.max(0, ...q.map((p) => p.s0 + p.len - k + 1)); if (e > 0.98) for (const p of q) { p.s0 = k - 1 + (p.s0 - k + 1) * 0.98 / e; p.len *= 0.98 / e; } }
