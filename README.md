@@ -32,11 +32,14 @@ public/
   img/         the desk, drawn in Blender, for wide and for tall screens
   v/           recordings for the desk and the project pages, with posters
   media/       recordings and pictures of the projects
+  film/        the film about the watch: a page of its own with everything it needs
 ```
 
 In `views`, `{{українською|in English}}` picks a language, `~/` is a path inside it and `[[name]]` is filled in by `render.ts`. A project page is made from its object in `content.ts`.
 
 The corners of every screen on the desk are in `home.js` (`Q` for the first screen, `D5` for the long desk) and belong to the pictures in `img/`: change them together.
+
+The film about the watch is a separate page, `WATCH_FILM` in `content.ts`. It loads its frames one by one as the visitor scrolls. Browsers keep them for a year, so a new cut goes into a folder with a new number.
 
 The studio's mail address is `MAIL` in `content.ts`. While it is empty, the page offers the form and Telegram only.
 

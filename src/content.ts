@@ -41,7 +41,140 @@ export interface Project {
   text: Record<Lang, ProjectText>;
 }
 
+/** The film about the watch, a page of its own in public/. A new cut goes into a new folder, because browsers keep these files. */
+export const WATCH_FILM = '/film/aureval-1/';
+
 export const projects: Project[] = [
+  {
+    slug: 'aureval',
+    film: '/v/watchx',
+    short: { en: 'A film about a watch', uk: 'Фільм про годинник' },
+    kind: 'live',
+    demo: WATCH_FILM,
+    video: true,
+    poster: 'aureval.webp',
+    onStage: true,
+    text: {
+      en: {
+        name: 'aureval',
+        title: ['A film about a watch', 'made of 83 parts.'],
+        line: 'A film you scroll: the Aureval watch comes apart into 83 parts, is built again and shows your own time. The brand is fictional, a studio concept.',
+        stage: '',
+        problem:
+          'An expensive object is hard to show on a page: photographs stand still, and an ordinary 3D model looks like a toy.',
+        built:
+          'A film driven by scrolling. Every part of the watch is separate, the light and materials are those of a photograph, and the hands follow the viewer’s time.',
+        proof: [
+          ['Parts, each one moves on its own', '83'],
+          ['Chapters from the main plate to the case', '16'],
+          ['Frames in photographic light for each screen shape', '276'],
+        ],
+        numbers: [
+          ['83', 'Parts, each one moves on its own'],
+          ['16', 'Chapters from the main plate to the case'],
+          ['276', 'Frames in photographic light for each screen shape'],
+        ],
+        facts: [
+          ['Built with', 'Three.js, Blender'],
+          ['Runs in', 'The browser, no app'],
+          ['Good fit for', 'Product launches, presentations, campaign pages'],
+        ],
+        study: {
+          plain:
+            'A film driven by scrolling. Every part of the watch is separate, the light and materials are those of a photograph, and the hands follow the viewer’s time.',
+          steps: [
+            ['Open it', 'The watch shows your own time at once. Turn on the sound and it ticks.'],
+            [
+              'Scroll',
+              'It comes apart, then is built again: the movement, the dial, the hands, the case.',
+            ],
+            [
+              'Pick a strap',
+              'It ends on three straps and a sample order. The brand is fictional, nothing is for sale.',
+            ],
+          ],
+          flow: [
+            { label: 'Model', note: '83 parts' },
+            { label: 'Frames', note: 'Rendered in Blender' },
+            { label: 'Browser', note: 'Movement, hands and sound' },
+          ],
+          decisions: [
+            [
+              'Light of a photograph',
+              'The frames are rendered in advance, and the browser lays them on the moving parts. So metal and leather look real at any scrolling speed.',
+            ],
+            [
+              'The hands are live',
+              'They are not in the rendered frames: the browser draws them by the viewer’s own clock.',
+            ],
+            [
+              'It loads in pieces',
+              'About a megabyte and a half is enough to start. The rest arrives as you scroll.',
+            ],
+          ],
+        },
+      },
+      uk: {
+        name: 'aureval',
+        title: ['Фільм про годинник', 'із 83 деталей.'],
+        line: 'Фільм, який гортають: годинник Aureval розбирається на 83 деталі, збирається знову й показує ваш час. Марка вигадана, це концепт студії.',
+        stage: '',
+        problem:
+          'Дорогу річ складно показати на сторінці: фотографії стоять на місці, а звичайна 3D-модель схожа на іграшку.',
+        built:
+          'Фільм, яким керує прокрутка. Кожна деталь годинника окрема, світло й матеріали як на фотографії, а стрілки йдуть за часом глядача.',
+        proof: [
+          ['Деталі, і кожна рухається окремо', '83'],
+          ['Розділів від головної платини до корпуса', '16'],
+          ['Кадрів зі світлом фотографії для кожної форми екрана', '276'],
+        ],
+        numbers: [
+          ['83', 'Деталі, і кожна рухається окремо'],
+          ['16', 'Розділів від головної платини до корпуса'],
+          ['276', 'Кадрів зі світлом фотографії для кожної форми екрана'],
+        ],
+        facts: [
+          ['Стек', 'Three.js, Blender'],
+          ['Де працює', 'У браузері, без застосунку'],
+          ['Підходить для', 'Запуску товару, презентацій, рекламних сторінок'],
+        ],
+        study: {
+          plain:
+            'Фільм, яким керує прокрутка. Кожна деталь годинника окрема, світло й матеріали як на фотографії, а стрілки йдуть за часом глядача.',
+          steps: [
+            ['Відкрийте', 'Годинник одразу показує ваш час. Увімкніть звук, і він цокає.'],
+            [
+              'Гортайте',
+              'Він розбирається на деталі, а тоді збирається знову: механізм, циферблат, стрілки, корпус.',
+            ],
+            [
+              'Виберіть ремінець',
+              'Наприкінці три ремінці й приклад замовлення. Марка вигадана, нічого не продається.',
+            ],
+          ],
+          flow: [
+            { label: 'Модель', note: '83 деталі' },
+            { label: 'Кадри', note: 'Прораховані в Blender' },
+            { label: 'Браузер', note: 'Рух, стрілки й звук' },
+          ],
+          decisions: [
+            [
+              'Світло як на фотографії',
+              'Кадри прораховано заздалегідь, а браузер накладає їх на рухомі деталі. Тому метал і шкіра виглядають справжніми, хоч як швидко гортати.',
+            ],
+            [
+              'Стрілки живі',
+              'Їх немає на прорахованих кадрах: браузер малює їх за годинником глядача.',
+            ],
+            [
+              'Вантажиться частинами',
+              'Щоб почати, досить близько півтора мегабайта. Решта приходить, коли гортаєте далі.',
+            ],
+          ],
+        },
+      },
+    },
+  },
   {
     slug: 'agent-dashboard',
     film: '/v/office',

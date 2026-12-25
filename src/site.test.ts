@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { createApp } from './app.js';
 import { formatBrief, parseBrief, RateLimiter } from './brief.js';
-import { projects, ui } from './content.js';
+import { projects, ui, WATCH_FILM } from './content.js';
 import { fill } from './layout.js';
 import { renderHome } from './render.js';
 
@@ -263,6 +263,31 @@ describe('pages', () => {
     expect((await fetch(`${base}/apple-touch-icon.png`)).status).toBe(200);
   });
 
+  it('serves the film about the watch under the same policy, with every file it asks for', async () => {
+    const res = await fetch(`${base}${WATCH_FILM}`);
+    expect(res.status).toBe(200);
+    const html = await res.text();
+    expect(html).not.toMatch(/https?:\/\//);
+    expect(html).not.toMatch(/<script(?![^>]* src=)/);
+    expect(html).toContain('<a href="/">BTW Studio</a>');
+    for (const file of ['film.js', 'photo.js', 'lib/three.module.min.js', 'style.css']) {
+      expect((await fetch(`${base}${WATCH_FILM}${file}`, { method: 'HEAD' })).status).toBe(200);
+    }
+    for (const shape of ['land', 'port']) {
+      for (const file of [`shots/000000-${shape}.webp`, `end/cognac-${shape}.webp`]) {
+        const head = await fetch(`${base}${WATCH_FILM}${file}`, { method: 'HEAD' });
+        expect(head.status, file).toBe(200);
+        expect(head.headers.get('cache-control')).toContain('immutable');
+      }
+    }
+    for (const [pre, words] of [
+      ['', 'Watch the film'],
+      ['/uk', 'Дивитися фільм'],
+    ]) {
+      const page = await (await fetch(`${base}${pre}/work/aureval`)).text();
+      expect(page).toContain(`<a class="btn" href="${WATCH_FILM}">${words} →</a>`);
+    }
+  });
   it('passes from project to project in one circle', async () => {
     const seen = new Set<string>();
     let path = '/work/crm-pro';

@@ -86,8 +86,8 @@ export function createApp(
     express.static(join(root, 'public'), {
       maxAge: '1h',
       setHeaders(res, file) {
-        // media, styles and scripts carry a per-deploy version in the URL; a changed font gets a new name
-        if (/[\\/](media|fonts)[\\/]|\.(css|js)$/.test(file)) {
+        // media, styles and scripts carry a per-deploy version in the URL; a changed font or film gets a new name
+        if (/[\\/](media|fonts)[\\/]|[\\/]film[\\/].*\.webp$|\.(css|js)$/.test(file)) {
           res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
         }
       },
