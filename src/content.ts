@@ -45,7 +45,7 @@ export const WATCH_FILM = '/film/aureval-3/';
 export const projects: Project[] = [
   {
     slug: 'aureval',
-    film: '/v/watchx',
+    film: '/v/watch-slow',
     short: { en: 'A film about a watch', uk: 'Фільм про годинник' },
     kind: 'live',
     demo: WATCH_FILM,
