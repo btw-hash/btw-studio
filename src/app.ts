@@ -91,9 +91,9 @@ export function createApp(
       maxAge: '1h',
       setHeaders(res, file) {
         // media, styles and scripts carry a per-deploy version in the URL; a changed font or film picture gets a new
-        // name. The film keeps its address, so its own scripts and styles are asked for again after an hour.
-        const film = /[\\/]film[\\/]/.test(file);
-        if (/[\\/](media|fonts)[\\/]/.test(file) || (film ? /\.webp$/ : /\.(css|js)$/).test(file)) {
+        // name. The film keeps its address: its page is asked for every time and names its scripts by their content.
+        if (/[\\/]film[\\/].*\.html$/.test(file)) res.setHeader('Cache-Control', 'no-cache');
+        else if (/[\\/](media|fonts)[\\/]|[\\/]film[\\/].*\.webp$|\.(css|js)$/.test(file)) {
           res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
         }
       },

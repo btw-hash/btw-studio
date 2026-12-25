@@ -11,7 +11,7 @@ const HEARD = [
 ];
 const rule = (name, big) => { if (!name) return big > 0.6 ? ['', 'touch', 0.8, 0.9] : ['', 'wheel', 0.8, 1.1]; return HEARD.find(([r]) => r.test(name)); };
 const bytes = (s) => { const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u.buffer; };
-const FILES = { piano: () => import('./sound/music-piano.js') };
+const FILES = { piano: () => import('./sound/music-piano.js?v=9d3c47e2') };
 
 export function sounds(ac, first = TRACK) {
   const G = (v, to) => { const g = ac.createGain(); g.gain.value = v; if (to) g.connect(to); return g; };
@@ -23,7 +23,7 @@ export function sounds(ac, first = TRACK) {
     room.buffer = r; small.connect(G(0.1)).connect(room); room.connect(lim);
   }
   let strip = null, MAP = null, track = first, watch = WATCH, src = null, on = false, beat = 0, last = -9, rest = 0, windTo = -9; const tunes = {}, was = {};
-  const ready = import('./sound/bench.js').then(async (m) => { MAP = m.MAP; strip = await ac.decodeAudioData(bytes(m.default)); });
+  const ready = import('./sound/bench.js?v=9d3c47e2').then(async (m) => { MAP = m.MAP; strip = await ac.decodeAudioData(bytes(m.default)); });
   function hit(kind, t, g = 1, pan = 0, take = -1) { // one take as it was recorded: no change of pitch, never the same one twice in a row
     if (!strip) return null; const l = MAP[kind]; let i = take; if (i < 0) { i = Math.floor(Math.random() * l.length); if (l.length > 1 && i === was[kind]) i = (i + 1) % l.length; } was[kind] = i;
     const [at, len, v] = l[i], s = ac.createBufferSource(), q = G(v * g * (0.88 + Math.random() * 0.24)); s.buffer = strip; s.connect(q);
