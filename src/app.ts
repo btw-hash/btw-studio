@@ -8,7 +8,7 @@ import {
   RateLimiter,
   type DeliveryConfig,
 } from './brief.js';
-import { findProject, type Lang } from './content.js';
+import { findProject, WATCH_FILM, type Lang } from './content.js';
 import {
   INLINE_JS,
   renderHome,
@@ -79,6 +79,10 @@ export function createApp(
   app.get('/sitemap.xml', (_req, res) => {
     res.type('application/xml').send(renderSitemap());
   });
+  // earlier addresses of the film about the watch
+  app.get(/^\/film\/aureval-[12](\/.*)?$/, (_req, res) => {
+    res.redirect(301, WATCH_FILM);
+  });
   app.get('/favicon.ico', (_req, res) => {
     res.redirect(301, '/favicon.svg');
   });
@@ -86,8 +90,10 @@ export function createApp(
     express.static(join(root, 'public'), {
       maxAge: '1h',
       setHeaders(res, file) {
-        // media, styles and scripts carry a per-deploy version in the URL; a changed font or film gets a new name
-        if (/[\\/](media|fonts)[\\/]|[\\/]film[\\/].*\.webp$|\.(css|js)$/.test(file)) {
+        // media, styles and scripts carry a per-deploy version in the URL; a changed font or film picture gets a new
+        // name. The film keeps its address, so its own scripts and styles are asked for again after an hour.
+        const film = /[\\/]film[\\/]/.test(file);
+        if (/[\\/](media|fonts)[\\/]/.test(file) || (film ? /\.webp$/ : /\.(css|js)$/).test(file)) {
           res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
         }
       },
