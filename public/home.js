@@ -571,6 +571,7 @@
   const eye = new IntersectionObserver(
     (es) => {
       seen = es.at(-1).isIntersecting;
+      hero.classList.toggle('away', !seen);
     },
     { threshold: 0.1 }
   );

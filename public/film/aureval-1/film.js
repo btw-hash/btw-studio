@@ -213,7 +213,7 @@ function frame() {
   const t = (performance.now() - t0) / 1000, raw = t - tPrev, dt = Math.min(0.1, raw); tPrev = t;
   if (playing) {
     if (Math.abs(scrollY / seg() - playPos) > 0.06) { playPos = scrollY / seg(); dwell = 0; }
-    if (playPos >= END) setPlay(false); else if (dwell > 0) dwell -= dt; else { const b = Math.floor(playPos + 1e-6); playPos = Math.min(END, playPos + dt / PACE[Math.min(END, b + 1)]); if (Math.floor(playPos + 1e-6) > b) { playPos = Math.min(b + 1, END); dwell = b + 1 === 1 ? 1.6 : 2.2; } scrollTo(0, playPos * seg()); onScroll(); }
+    if (playPos >= END) setPlay(false); else if (dwell > 0) dwell -= dt; else { const b = Math.floor(playPos + 1e-6); playPos = Math.min(END, playPos + dt / PACE[Math.min(END, b + 1)]); if (Math.floor(playPos + 1e-6) > b) { playPos = Math.min(b + 1, END); dwell = 0.5; } scrollTo(0, playPos * seg()); onScroll(); }
   }
   const w0 = W, p0 = P; P = reduced ? target : P + (target - P) * (1 - Math.exp(-dt * 5)); if (Math.abs(target - P) < 0.0004) P = target; if (P !== p0) dirX = P > p0 ? 1 : -1;
   $('arc').style.strokeDashoffset = 207.35 * (1 - P / END);

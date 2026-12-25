@@ -24,23 +24,38 @@
       } catch (e) {}
     });
 
-  // silent recordings load and play only while they are on the screen
+  // silent recordings are fetched a little ahead and play only while they can be seen
   const load = (v) => {
     if (!v.src) v.src = v.dataset.src;
   };
   const play = (v) => v.play().catch(() => {});
   const films = $$('video[data-src]');
-  const reel = new IntersectionObserver(
+  const near = new IntersectionObserver(
     (es) =>
       es.forEach(({ target: v, isIntersecting: on }) => {
+        if (!on) return;
+        v.preload = 'auto';
+        load(v);
+        near.unobserve(v);
+      }),
+    { rootMargin: '50% 0px' }
+  );
+  const reel = new IntersectionObserver(
+    (es) =>
+      es.forEach(({ target: v, isIntersecting, intersectionRatio: k }) => {
+        const on = isIntersecting && k >= 0.15;
+        if (on == !!v.on) return;
         v.on = on;
         if (on) load(v);
         if (calm) return;
         on && !v.stop ? play(v) : v.pause();
       }),
-    { rootMargin: '80px' }
+    { threshold: [0, 0.15] }
   );
-  for (const v of films) reel.observe(v);
+  for (const v of films) {
+    near.observe(v);
+    reel.observe(v);
+  }
   for (const b of $$('.pl')) {
     const v = b.previousElementSibling;
     b.classList.toggle('off', calm);
