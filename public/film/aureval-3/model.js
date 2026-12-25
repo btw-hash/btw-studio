@@ -3,8 +3,8 @@
 // parts list, order of assembly and the two plan views. 1 unit = 6 mm. Plan (x, y) is the bridge side seen from above
 // with the stem at +x; it maps to local (x, height, -y). The dial side is local -y; the movement turns over about the stem axis.
 import * as THREE from './lib/three.module.min.js';
-import { PI, TAU, clamp, fr, lerp, sm, out, V, at, small, MAT, draw, ext, gear, disc, spiral, partKit, layBench, TABLE, mergeGeometries, canvasOf, pixels, leatherNor } from './kit.js';
-import { buildBench } from './bench.js';
+import { PI, TAU, clamp, fr, lerp, sm, out, V, at, small, MAT, draw, ext, gear, disc, spiral, partKit, layBench, TABLE, mergeGeometries, canvasOf, pixels, leatherNor } from './kit.js?v=9d3c47e2';
+import { buildBench } from './bench.js?v=9d3c47e2';
 const LW = 0, LD = 0, LO = 0;
 
 export function watchFilm() {

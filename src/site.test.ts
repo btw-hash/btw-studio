@@ -219,9 +219,14 @@ describe('pages', () => {
       expect(res.status, old).toBe(301);
       expect(res.headers.get('location')).toBe(WATCH_FILM);
     }
-    const film = await fetch(`${base}${WATCH_FILM}film.js`);
-    expect(film.status).toBe(200);
-    expect(film.headers.get('cache-control')).not.toContain('immutable');
+    const film = await fetch(`${base}${WATCH_FILM}`);
+    expect(film.headers.get('cache-control')).toBe('no-cache');
+    const html = await film.text();
+    expect(html).not.toMatch(/<script(?![^>]*src=)/);
+    for (const [, file] of html.matchAll(/(?:src|href)="([\w.]+\.(?:js|css)[^"]*)"/g)) {
+      expect(file).toMatch(/\?v=[0-9a-f]{8}$/);
+      expect((await fetch(`${base}${WATCH_FILM}${file}`)).status, file).toBe(200);
+    }
   });
 
   it('answers an unknown project and an unknown path with 404', async () => {

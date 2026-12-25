@@ -1,6 +1,6 @@
 // The first chapter: the finished watch comes apart all at once, and every part lands where it lies on the bench.
 import * as THREE from './lib/three.module.min.js';
-import { PI, lerp } from './kit.js';
+import { PI, lerp } from './kit.js?v=9d3c47e2';
 // start, length and height of the rise, start and length of the flight, extra arc, and when it leaves its neighbours (parts under the plate).
 // Worked out so that no part passes through another.
 const PLAN = [

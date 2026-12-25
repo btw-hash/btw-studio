@@ -1,17 +1,20 @@
 // Aureval Calibre 01: scroll, camera, picture and captions.
 import * as THREE from './lib/three.module.min.js';
-import { PI, TAU, clamp, lerp, sm, out, V, small, studio, TABLE } from './kit.js';
-import { sounds, MUSIC } from './sound.js';
-import { apart } from './apart.js';
-import { frameFor, KEYFIT, KEYS, OVER, fileOf, rest, picture, develop } from './photo.js';
+import { PI, TAU, clamp, lerp, sm, out, V, small, studio, TABLE } from './kit.js?v=9d3c47e2';
+import { sounds, MUSIC } from './sound.js?v=9d3c47e2';
+import { apart } from './apart.js?v=9d3c47e2';
+import { frameFor, KEYFIT, KEYS, OVER, fileOf, rest, picture, develop } from './photo.js?v=9d3c47e2';
 
 const $ = (id) => document.getElementById(id), reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const canvas = $('stage');
+window.filmBegan = true; const still = (why) => { dead = true; window.still(why); }; let dead = false;
 let renderer;
-try { renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' }); } catch (e) { document.body.classList.add('nogl', 'ready'); throw e; }
+try { renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' }); } catch (e) { renderer = new THREE.WebGLRenderer({ canvas, antialias: false }); } // a second, humbler try
+const gl = renderer.getContext(), chip = (() => { const x = gl.getExtension('WEBGL_debug_renderer_info'); return String(gl.getParameter(x ? x.UNMASKED_RENDERER_WEBGL : gl.RENDERER)); })(), weak = !/full/.test(location.search) && (/swiftshader|llvmpipe|softpipe|basic render|software/i.test(chip) || renderer.capabilities.maxTextureSize < 8192);
+{ renderer.debug.checkShaderErrors = true; renderer.debug.onShaderError = (g, prog, v, f) => { console.error('shader', g.getProgramInfoLog(prog), g.getShaderInfoLog(v), g.getShaderInfoLog(f)); still('a shader does not compile'); }; }
 renderer.autoClear = false;
-await Promise.race([Promise.all(['500 96px "Cormorant Garamond"', '600 96px "Cormorant Garamond"', '500 44px "Inter Tight"', '600 44px "Inter Tight"'].map((f) => document.fonts.load(f))), new Promise((r) => setTimeout(r, 2500))]);
-const { watchFilm } = await import('./model.js');
+await Promise.race([Promise.all(['500 96px "Cormorant Garamond"', '600 96px "Cormorant Garamond"', '500 44px "Inter Tight"', '600 44px "Inter Tight"'].map((f) => document.fonts.load(f).catch(() => {}))), new Promise((r) => setTimeout(r, 2500))]);
+const { watchFilm } = await import('./model.js?v=9d3c47e2').catch(() => new Promise((r) => setTimeout(r, 1200)).then(() => import('./model.js?v=9d3c47e2&again=1')));
 const F = watchFilm(), { scene, g, parts, key } = F;
 // every part of a chapter is home before the chapter's stop
 for (let k = 1; k < 16; k++) { const q = parts.filter((p) => p.s0 >= k - 1 && p.s0 < k), e = Math.max(0, ...q.map((p) => p.s0 + p.len - k + 1)); if (e > 0.98) for (const p of q) { p.s0 = k - 1 + (p.s0 - k + 1) * 0.98 / e; p.len *= 0.98 / e; } }
@@ -132,7 +135,7 @@ function fly(P, t, fwd) {
 }
 
 /* ───────── the photographs, and the parts that live on their own: hands and date ───────── */
-let ratio = Math.min(devicePixelRatio || 1, small ? 2 : 1.75), dof = !small, strap = 'cognac', worn = 'cognac', was = 'cognac', wearK = 1, wipe = 0;
+let ratio = Math.min(devicePixelRatio || 1, small ? 2 : 1.75), dof = !small && !weak, strap = 'cognac', worn = 'cognac', was = 'cognac', wearK = 1, wipe = 0;
 const HIDE = 5, meshes = [], glassy = [];
 scene.traverse((o) => {
   if (o.isLight) o.layers.enable(1); if (!o.isMesh) return;
@@ -172,7 +175,7 @@ function castHands() {
 }
 const glassUp = () => { for (const o of glassy) o.layers.set(HIDE); }; // clear glass is never laid over the living hands: the picture behind it already holds its shine
 const pic = picture(renderer, scene, camera, { taps: small ? 20 : 44, vig: 0.3, meshes }), U = pic.U, LAST = KEYS.length - 1;
-const name = (i) => `${fileOf(KEYS[i])}-${port ? 'port' : 'land'}`, targets = () => pic.size(vw, vh, ratio);
+const name = (i) => `${fileOf(KEYS[i])}-${port ? 'port' : 'land'}`, targets = () => { const max = Math.min(gl.getParameter(gl.MAX_RENDERBUFFER_SIZE), renderer.capabilities.maxTextureSize); pic.size(vw, vh, Math.min(ratio, max / vw, max / vh, Math.sqrt((weak ? 1.1e6 : 9e6) / (vw * vh)))); }; // never more than the chip can hold
 const kcam = new THREE.PerspectiveCamera(28, 1, camera.near, camera.far); let nowQ = 0;
 // the scene and a camera, exactly as they stood for photograph i
 function pose(i, side = port) {
@@ -250,8 +253,15 @@ function ending(P) { const c = sm(17.9, 17.975, P); buy.style.opacity = c; buy.c
 
 /* ───────── every frame ───────── */
 const t0 = performance.now(); let sum = 0, cnt = 0, gave = 0, held = false, nf = 0; const full = ratio; let shown = null, dirX = 1;
+let bad = 0, slow = 0, lost = 0, away = 0;
 function frame() {
-  requestAnimationFrame(frame);
+  if (dead) return; requestAnimationFrame(frame); if (gl.isContextLost()) return;
+  try { step(); bad = 0; } catch (e) { if (!bad++) console.error(e); if (bad > 40) still(e); } // one bad frame is forgiven
+}
+// the graphics chip was taken away (sleep, a driver restart, too many tabs): wait for it, then light everything again
+canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); clearTimeout(away); away = setTimeout(() => still('the graphics chip is gone'), 9000); if (++lost > 3) still('the graphics chip is lost again and again'); else if (lost > 1) { dof = false; ratio = Math.min(ratio, 1); held = true; } });
+canvas.addEventListener('webglcontextrestored', () => { clearTimeout(away); if (dead) return; scene.environment = studio(renderer); pic.forget(); targets(); });
+function step() {
   const t = (performance.now() - t0) / 1000, raw = t - tPrev, dt = Math.min(0.1, raw); tPrev = t; frameT = dt;
   if (playing) {
     if (Math.abs(scrollY / seg() - playPos) > 0.06) { playPos = scrollY / seg(); dwell = 0; }
@@ -272,6 +282,8 @@ function frame() {
   if (s !== shown) { shown = s; const el = $('tx'); el.style.opacity = 0; setTimeout(() => { el.textContent = shown; el.style.opacity = shown ? 1 : 0; }, 180); }
   // keep it smooth: give up blur first, then resolution
   // and only as long as that really helps: a screen held at 30 frames keeps its sharp picture
+  // a chip that cannot carry the film at all shows the picture instead of a slide show
+  if (t > 3 && !document.hidden) { if (raw > 0.4 && raw < 5) { if (++slow === 6) { dof = false; ratio = Math.min(ratio, 0.6); targets(); } else if (slow > 16) still('too slow'); } else if (slow > 0) slow -= 0.5; }
   if (t > 3 && raw < 0.4 && !held) { sum += raw; if (++cnt === 60) { const m = sum / 60; sum = cnt = 0; if (gave && m > gave * 0.88) { held = true; if (ratio < full) { ratio = Math.min(full, ratio / 0.8); targets(); } } else if (m > 0.027) { gave = m; if (dof) dof = false; else if (ratio * 0.8 > (small ? 1.25 : 0.95)) { ratio *= 0.8; targets(); } else held = true; } else gave = 0; } }
 }
 const xp = $('xport'), pb = xp.querySelector('[data-x=play]'), I = { play: '<path d="M8 5l11 7-11 7z"/>', pause: '<path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/>', again: '<path d="M12 5a7 7 0 1 1-6.6 4.7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 1.6v6.8L7.6 5z"/>' };
@@ -299,4 +311,6 @@ addEventListener('keydown', (e) => { if (e.ctrlKey || e.metaKey || e.altKey || (
 window.__film = { pose, unpose, KEYS, meshes, pic, filmTime, seenKeys: () => [iA, iB],  go: (p) => { setPlay(false); scrollTo(0, p * seg()); target = P = clamp(p, 0, END); }, snap: () => { P = target; }, play: setPlay, get: () => ({ P, W, target, ratio, dof, iA, iB, stat: pic.stat }), scene, camera, F, THREE, renderer, PHOTO };
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 resize(); setPlay(false); scene.updateMatrixWorld(true);
-frame(); { const t1 = performance.now(), wait = () => { if (seen || performance.now() - t1 > 9000) { document.body.classList.add('ready'); if (!reduced) setTimeout(() => { if (scrollY < 4 && !playing) setPlay(true); }, 2600); } else setTimeout(wait, 60); }; wait(); }
+frame();
+// ready with the first picture; a hidden tab may take its time, and a slow line gets a minute
+{ let n = 0; const wait = () => { if (dead) return; if (seen) { document.body.classList.add('ready'); if (!reduced) setTimeout(() => { if (!dead && scrollY < 4 && !playing) setPlay(true); }, 2600); } else if (n > 1000) still('no pictures came'); else { if (!document.hidden) n++; setTimeout(wait, 60); } }; wait(); }

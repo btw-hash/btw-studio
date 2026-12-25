@@ -27,16 +27,16 @@ p=instanceMatrix*p;
 pa=uA*(uMA*p);pb=uB*(uMB*p);gl_Position=projectionMatrix*(viewMatrix*(modelMatrix*p));}`;
 const FS = `precision highp float;varying vec4 pa,pb;uniform sampler2D tA,tB,dA,dB,tA2;uniform float uF,uS,uHasB;uniform vec2 uNF,uPx;uniform float uWide,uW,uK;uniform vec2 uRes;uniform sampler2D tP,tW;uniform float uBias,uDay,uBen;
 float lin(float z){z=z*2.-1.;return 2.*uNF.x*uNF.y/(uNF.y+uNF.x-z*(uNF.y-uNF.x));}
-float hid(sampler2D d,vec2 u,float w,float e){return smoothstep(e*1.5,e*4.,w-lin(texture2D(d,u).x));}
+float hid(sampler2D d,vec2 u,float w,float e){return smoothstep(e*1.5,e*4.,w-lin(textureLod(d,u,0.).x));}
 // can this photograph see the point? near something that stood in front of it the answer fades, so no edge shows
 float see(sampler2D d,vec4 p,vec2 u,float s){
   if(p.w<=0.||u.x<0.||u.y<0.||u.x>1.||u.y>1.)return 0.;
-  float e=p.w*.0065+s*1.3,w=p.w,z=lin(texture2D(d,u).x),v=1.-smoothstep(e,e*2.2,w-z);if(v<=0.)return 0.;
+  float e=p.w*.0065+s*1.3,w=p.w,z=lin(textureLod(d,u,0.).x),v=1.-smoothstep(e,e*2.2,w-z);if(v<=0.)return 0.;
   vec2 q=uPx*1.6;float n=max(max(hid(d,u+vec2(q.x,0.),w,e),hid(d,u-vec2(q.x,0.),w,e)),max(hid(d,u+vec2(0.,q.y),w,e),hid(d,u-vec2(0.,q.y),w,e))),m=0.;
   for(int i=0;i<NT;i++){float a=float(i)*2.39996+.6;m+=hid(d,u+vec2(cos(a),sin(a))*uPx*uWide*(.3+.8*float(i)/float(NT)),w,e+w*.006);}
   vec2 b=min(u,1.-u);return v*mix(1.,.03,n)*pow(1.-m/float(NT),3.)*smoothstep(0.,.05,min(b.x,b.y))+1e-4*v;}
 // a place no photograph saw takes the look of the same surface next to it, never of the part that stood in front
-vec4 fill(sampler2D t,sampler2D d,vec4 p,vec2 u){vec4 s=vec4(0.);if(p.w<=0.)return s;for(int i=1;i<27;i++){float r=.012+.0105*float(i),a=float(i)*2.39996;vec2 q=u+vec2(cos(a),sin(a)*uRes.x/uRes.y)*r;if(q.x<.01||q.y<.01||q.x>.99||q.y>.99)continue;float z=lin(texture2D(d,q).x),k=smoothstep(p.w*.14,p.w*.05,abs(z-p.w))/(r*r);s+=vec4(textureLod(t,q,3.).rgb,1.)*k;}return s;}
+vec4 fill(sampler2D t,sampler2D d,vec4 p,vec2 u){vec4 s=vec4(0.);if(p.w<=0.)return s;for(int i=1;i<27;i++){float r=.012+.0105*float(i),a=float(i)*2.39996;vec2 q=u+vec2(cos(a),sin(a)*uRes.x/uRes.y)*r;if(q.x<.01||q.y<.01||q.x>.99||q.y>.99)continue;float z=lin(textureLod(d,q,0.).x),k=smoothstep(p.w*.14,p.w*.05,abs(z-p.w))/(r*r);s+=vec4(textureLod(t,q,3.).rgb,1.)*k;}return s;}
 // the product picture: the same watch in plain daylight, on the same leather, now light
 vec3 day(vec3 c){vec3 l=pow(c,vec3(2.2));float y=dot(l,vec3(.2126,.7152,.0722));
   if(uBen>.5){float g=.95*y/(y+.085);return pow(g*vec3(1.,.972,.935),vec3(.4545));}
@@ -55,7 +55,7 @@ export function picture(renderer, scene, camera, opt) {
   const N = opt.taps, U = { tC: { value: null }, tD: { value: null }, uRes: { value: new THREE.Vector2(1, 1) }, uNF: { value: new THREE.Vector2(camera.near, camera.far) }, uFocus: { value: 10 }, uAp: { value: 0 }, uMax: { value: 14 }, uFade: { value: 0 }, uVig: { value: opt.vig }, uCrisp: { value: 0 }, uPhoto: { value: 0 }, uTexel: { value: 1 } };
   const mat = new THREE.ShaderMaterial({ uniforms: U, vertexShader: 'varying vec2 u;void main(){u=position.xy*.5+.5;gl_Position=vec4(position.xy,0.,1.);}',
     fragmentShader: `varying vec2 u;uniform sampler2D tC,tD;uniform vec2 uRes,uNF;uniform float uFocus,uAp,uMax,uFade,uVig,uCrisp,uTexel,uPhoto;
-    float lin(vec2 p){float z=texture2D(tD,p).x*2.-1.;return 2.*uNF.x*uNF.y/(uNF.y+uNF.x-z*(uNF.y-uNF.x));}
+    float lin(vec2 p){float z=textureLod(tD,p,0.).x*2.-1.;return 2.*uNF.x*uNF.y/(uNF.y+uNF.x-z*(uNF.y-uNF.x));}
     // everything of the watch stays sharp, only the bench well behind it goes soft; while it comes apart the lens is open wider
     float coc(float z){float d=max(0.,abs(z-uFocus)-uFocus*.05),e=max(0.,z-uFocus-5.5);return min(uMax*mix(1.,.6,uCrisp),uAp*uRes.y*mix(.05*d,.035*e,uCrisp)/z);}
     vec3 crisp(vec2 p){vec3 c=texture2D(tC,p).rgb;if(uCrisp<=0.)return c;vec2 q=uTexel/uRes;vec3 a=textureLod(tC,p+vec2(q.x,0.),0.).rgb,b=textureLod(tC,p-vec2(q.x,0.),0.).rgb,d=textureLod(tC,p+vec2(0.,q.y),0.).rgb,e=textureLod(tC,p-vec2(0.,q.y),0.).rgb,m=min(c,min(min(a,b),min(d,e))),n=max(c,max(max(a,b),max(d,e)));float k=-.15*uCrisp*sqrt(clamp(min(min(m.r,min(m.g,m.b)),1.-max(n.r,max(n.g,n.b)))/max(.02,max(n.r,max(n.g,n.b))),0.,1.));return clamp((c+(a+b+d+e)*k)/(1.+4.*k),m,n);}
