@@ -111,7 +111,7 @@ function fly(P, t, fwd) {
   for (const p of parts) {
     const a = clamp((P - p.s0) / p.len, 0, 1), was = p.seated; p.seated = a >= 1; if (p.seated) n++;
     if (p.seated && !was && armed && fwd && !p.quiet) last = p;
-    if (p.seated && !was && armed && fwd) tap(p);
+    if (p.seated && !was && armed && fwd) tap(p); if (p.thread && a > 0.58 && p.a <= 0.58 && a < 1 && armed && fwd && live()) S.turn(ac.currentTime + 0.005);
     if (a === 1 && p.a === 1) continue;
     p.a = a;
     const hv = p.axial ? (p.drop ?? 2.2) : (p.hover ?? 0.55), L = p.thread || 0;
@@ -132,7 +132,7 @@ function fly(P, t, fwd) {
 }
 
 /* ───────── the photographs, and the parts that live on their own: hands and date ───────── */
-let ratio = Math.min(devicePixelRatio || 1, small ? 1.7 : 1.75), dof = !small, strap = 'cognac', worn = 'cognac', was = 'cognac', wearK = 1, wipe = 0;
+let ratio = Math.min(devicePixelRatio || 1, small ? 2 : 1.75), dof = !small, strap = 'cognac', worn = 'cognac', was = 'cognac', wearK = 1, wipe = 0;
 const HIDE = 5, meshes = [], glassy = [];
 scene.traverse((o) => {
   if (o.isLight) o.layers.enable(1); if (!o.isMesh) return;
@@ -152,7 +152,7 @@ if (!/raw/.test(location.search)) {
     const ps = new Float32Array(nv * 3), ix = nv > 65535 ? new Uint32Array(ni) : new Uint16Array(ni); let a = 0, b = 0;
     for (const o of q.l) { const p = o.geometry.attributes.position, x = o.geometry.index, n = p.count, c = o.isInstancedMesh ? o.count : 1; for (let j = 0; j < c; j++) { m4.multiplyMatrices(inv, o.matrixWorld); if (o.isInstancedMesh) { o.getMatrixAt(j, im); m4.multiply(im); } for (let i = 0; i < n; i++) v3.fromBufferAttribute(p, i).applyMatrix4(m4).toArray(ps, (a + i) * 3); if (x) for (let i = 0; i < x.count; i++) ix[b++] = a + x.getX(i); else for (let i = 0; i < n; i++) ix[b++] = a + i; a += n; } o.removeFromParent(); }
     const z = new THREE.BufferGeometry(); z.setAttribute('position', new THREE.BufferAttribute(ps, 3)); z.setIndex(new THREE.BufferAttribute(ix, 1)); z.computeBoundingSphere();
-    const w = new THREE.Mesh(z, Array.isArray(q.l[0].material) ? q.l[0].material[0] : q.l[0].material); w.matrixAutoUpdate = false; if (q.g) { w.name = 'glass'; w.layers.set(HIDE); glassy.push(w); } q.r.add(w); meshes.push(w);
+    const w = new THREE.Mesh(z, Array.isArray(q.l[0].material) ? q.l[0].material[0] : q.l[0].material); w.matrixAutoUpdate = false; if (q.g) { w.name = 'glass'; w.layers.set(HIDE); glassy.push(w); } q.r.add(w); w.userData.bench = q.r === scene; meshes.push(w);
   }
 }
 meshes.forEach((o, i) => (o.userData.id = i)); scene.updateMatrixWorld(true); scene.matrixWorldAutoUpdate = false;
@@ -170,7 +170,7 @@ function castHands() {
     c.setMatrixAt(i, shM.multiply(o.matrixWorld)); } c.instanceMatrix.needsUpdate = true;
   }
 }
-const pGlass = parts.find((p) => p.name === 'Crystal'), glassUp = (Q, first) => { const a = first ? 0 : (Q - pGlass.s0) / pGlass.len; for (const o of glassy) o.layers.set(a > 0.02 && a < 0.995 ? 0 : HIDE); };
+const glassUp = () => { for (const o of glassy) o.layers.set(HIDE); }; // clear glass is never laid over the living hands: the picture behind it already holds its shine
 const pic = picture(renderer, scene, camera, { taps: small ? 20 : 44, vig: 0.3, meshes }), U = pic.U, LAST = KEYS.length - 1;
 const name = (i) => `${fileOf(KEYS[i])}-${port ? 'port' : 'land'}`, targets = () => pic.size(vw, vh, ratio);
 const kcam = new THREE.PerspectiveCamera(28, 1, camera.near, camera.far); let nowQ = 0;
@@ -183,12 +183,13 @@ function pose(i, side = port) {
   port = p0; fit = f0; vw = a0; vh = b0; pose.info = out; if (!pose.held) { pose.gy = gy; pose.held = true; } return kcam;
 }
 function unpose() { g.position.y = pose.gy; pose.held = false; if (W < 1) { burst.put(W, tPrev, 0); glassUp(W, true); } else { F.update(nowQ, tPrev, 0); fly(nowQ, tPrev, false); glassUp(nowQ); } }
-let iA = -1, iB = -1, seen = false;
+let iA = -1, iB = -1, seen = false, photo = false, late = 0;
 // the two photographs around this moment, or the nearest that have arrived
 function around(w) {
   let i = 0; while (i < LAST && KEYS[i + 1] <= w + 1e-6) i++;
   const list = []; for (const d of dirX > 0 ? [0, 1, 2, 3, 4, 5, 6, -1, -2] : [0, 1, -1, -2, -3, -4, -5, 2]) if (i + d >= 0 && i + d <= LAST) list.push(name(i + d));
   if (w > 16.5) { list.push(finalOf(worn), finalOf(was), finalOf(strap)); for (const s of [worn, strap]) if (s !== 'cognac') list.push(filmOf(s)); if (w > 17.6) for (const s of ['cognac', 'black', 'navy']) list.push(finalOf(s)); } if (!seen) list.length = Math.min(list.length, 4); pic.near(list, seen ? 1 : 9); if (seen) pic.ahead(Array.from({ length: 14 }, (_, d) => i + (dirX > 0 ? 7 + d : -6 - d)).filter((q) => q >= 0 && q <= LAST).map(name));
+  late = pic.tex2(name(i)) && pic.tex2(name(Math.min(LAST, i + 1))) ? 0 : late + frameT;
   let a = i, b = i + 1; while (a >= 0 && i - a < 10 && !pic.tex2(name(a))) a--; while (b <= LAST && b - i < 10 && !pic.tex2(name(b))) b++;
   if (a < 0 || !pic.tex2(name(a))) a = -1; if (b > LAST || !pic.tex2(name(b))) b = -1; return [a, b];
 }
@@ -198,14 +199,16 @@ function render(w, Q) {
   const need = (i) => pic.look(i + (port ? 'p' : 'l'), () => { need.did = 1; return pose(i); }); const ka = need(a), kb = b >= 0 ? need(b) : null;
   if (!need.did && seen) { const n = dirX > 0 ? (b >= 0 ? b : a) + 1 : a - 1; if (n >= 0 && n <= LAST && Math.abs(n - iA) < 3 && pic.tex2(name(n))) need(n); } // the next one is measured before it is needed
   if (need.did) { unpose(); moveCamera(w, tPrev); }
-  iA = a; iB = b; U.uFocus.value = focus; U.uAp.value = dof ? aperture : 0; pic.sharp(!dof); seen = true;
-  // the last frame has two looks, the film's own and the final picture; an edge sweeps from one to the other over the same watch
+  iA = a; iB = b; U.uFocus.value = focus; U.uAp.value = dof ? aperture : 0; U.uCrisp.value = sm(0.97, 1.1, w); pic.sharp(!dof); seen = true;
+  // the last frame has two looks, the film's own and the final picture; one turns softly into the other over the same watch
   let fin = null, st = null, sk = 0;
   if (a === LAST) {
     const p = P - END + 1, to = pic.tex2(finalOf(worn)), from = pic.tex2(finalOf(was)); st = worn === 'cognac' ? null : pic.tex2(filmOf(worn)); sk = sm(0.735, 0.765, p);
     const e = to && from ? sm(0.768, 0.935, p) : 0; wipe += (e - wipe) * (1 - Math.exp(-frameT * 14)); if (Math.abs(e - wipe) < 0.0006) wipe = e;
-    if (wipe > 0 && to && from) fin = { edge: lerp(-0.12, 1.12, wipe), from, to, k: sm(0, 1, wearK) };
+    if (wipe > 0 && to && from) fin = { mix: sm(0.44, 0.56, wipe), from, to, k: sm(0, 1, wearK) };
   } else wipe = 0;
+  // a shutter: the light goes for a blink, and the film is a photograph of the watch, only its hands go on
+  const shot = fin ? fin.mix : 0; U.uPhoto.value = shot; U.uFade.value = sm(0.2, 0.46, wipe) * (1 - sm(0.54, 0.85, wipe)) * 0.94; if (photo !== shot > 0.5) { photo = !photo; document.body.classList.toggle('photo', photo); }
   // a strap is changed from the one on the watch to the chosen one, and only once its picture is here
   if (wearK < 1) wearK = Math.min(1, wearK + frameT * (strap === worn ? 2.2 : 5)); else if (strap !== worn && (a !== LAST || pic.tex2(finalOf(strap)))) { was = worn; worn = strap; wearK = a === LAST ? 0 : 1; }
   scene.updateMatrixWorld(); castHands();
@@ -214,14 +217,14 @@ function render(w, Q) {
 
 /* ───────── scroll, captions, controls ───────── */
 const cap = $('cap'), rail = $('rail'), seg = () => vh * 1.25;
-let wasEnd = false, target = 0, P = 0, W = 0, at0 = -1, lastY = 0, tPrev = 0, playing = false, playPos = 0, dwell = 0;
+let wasEnd = false, target = 0, P = 0, W = 0, at0 = -1, lastY = 0, tPrev = 0, playing = false, playPos = 0, dwell = 0, glide = null;
 CH.forEach((n, k) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', n || 'The portrait'); b.innerHTML = `<span>${n || 'The portrait'}</span><i></i>`; b.onclick = () => { setPlay(false); scrollTo({ top: k * seg(), behavior: reduced ? 'auto' : 'smooth' }); }; rail.append(b); });
 function setChapter(s) {
   at0 = s; cap.classList.add('sw');
   setTimeout(() => { $('no').textContent = ROM[at0]; $('h').textContent = CH[at0]; cap.classList.remove('sw'); }, reduced ? 0 : 240);
   [...rail.children].forEach((b, k) => b.classList.toggle('on', k === s));
 }
-function onScroll() { const y = scrollY, dy = y - lastY; lastY = y; target = clamp(y / seg(), 0, END); F.onScroll(dy, vh); const s = Math.round(target); if (s !== at0) setChapter(s); if (!playing && wasEnd !== atEnd()) { wasEnd = atEnd(); setPlay(false); } }
+function onScroll() { const y = scrollY, dy = y - lastY; lastY = y; target = clamp(y / seg(), 0, END); F.onScroll(dy, vh); const s = Math.round(target); if (s !== at0) setChapter(s); if (!playing && wasEnd !== atEnd()) { wasEnd = atEnd(); icon(); } }
 function resize() { const y = vh > 1 ? scrollY / seg() : 0; vw = innerWidth; vh = innerHeight; fit = frameFor(vw, vh); port = fit.port; document.body.classList.toggle('port', port); camera.aspect = vw / vh; $('track').style.height = `${END * 125 + 100}vh`; targets(); if (y) scrollTo(0, y * seg()); onScroll(); }
 addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', () => { if (small && innerWidth === vw && Math.abs(innerHeight - vh) < 130) return; resize(); });
 if (matchMedia('(pointer:fine)').matches && !reduced) addEventListener('pointermove', (e) => { tx = e.clientX / vw * 2 - 1; ty = e.clientY / vh * 2 - 1; });
@@ -230,7 +233,8 @@ if (matchMedia('(pointer:fine)').matches && !reduced) addEventListener('pointerm
 let ac = null, S = null, snd = false, tune = MUSIC, lastBeat = 0, barAt = 0, barN = 0;
 const live = () => ac && snd && ac.state === 'running';
 function tick(b) { if (live() && !(b & 1)) S.tick(ac.currentTime + 0.01, b & 2); } // one swing of the balance, one soft tick
-function tap(p) { if (live()) S.tap(ac.currentTime + 0.005, Math.min(1, p.bb.r / 3.2)); }
+function tap(p) { if (live()) S.tap(ac.currentTime + 0.005, Math.min(1, p.bb.r / 3.2), p.name); }
+let teeth = 0; function winding(w) { const n = Math.floor(w * 0.38 * 44 / TAU + 0.1); if (n > teeth && live()) S.wind(ac.currentTime + 0.005); teeth = n; } // the click falls into the next tooth
 function score() { if (!live() || !tune) return; const n = ac.currentTime; if (barAt < n) { barAt = n + 0.15; } if (barAt - n < 2) { S.bar(barAt, barN++); barAt += S.BAR; } }
 function voice() { $('snd').setAttribute('aria-pressed', snd); $('mus').setAttribute('aria-pressed', tune); $('mus').hidden = !MUSIC || !snd; if (!ac) return; if (snd) { ac.resume(); S.play(ac.currentTime, tune); } else { S.play(ac.currentTime, false); setTimeout(() => snd || ac.suspend(), 800); } }
 $('snd').onclick = () => { snd = !snd; if (snd && !ac) { ac = new (window.AudioContext || window.webkitAudioContext)(); S = sounds(ac); } voice(); };
@@ -241,17 +245,20 @@ document.addEventListener('visibilitychange', () => { if (ac && snd) document.hi
 const buy = $('buy');
 $('straps').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; [...$('straps').children].forEach((x) => x.setAttribute('aria-pressed', x === b)); strap = b.dataset.s; };
 $('cta').onclick = () => { $('cta').textContent = 'Demo only, nothing is ordered'; };
-$('again').onclick = () => { setPlay(false); scrollTo(0, 0); target = P = 0; setTimeout(() => setPlay(true), 900); };
-function ending(P) { const c = sm(17.9, 17.975, P); buy.style.opacity = c; buy.classList.toggle('on', c > 0.6); document.body.classList.toggle('end', P > 17.6); }
+let fin = false; // the shop is on the screen: the round button starts the film again
+function ending(P) { const c = sm(17.9, 17.975, P); buy.style.opacity = c; buy.classList.toggle('on', c > 0.6); if (fin !== c > 0.6) { fin = !fin; document.body.classList.toggle('fin', fin); icon(); } document.body.classList.toggle('end', P > 17.6); }
 
 /* ───────── every frame ───────── */
-const t0 = performance.now(); let slow = 0, nf = 0, shown = null, dirX = 1;
+const t0 = performance.now(); let sum = 0, cnt = 0, gave = 0, held = false, nf = 0; const full = ratio; let shown = null, dirX = 1;
 function frame() {
   requestAnimationFrame(frame);
   const t = (performance.now() - t0) / 1000, raw = t - tPrev, dt = Math.min(0.1, raw); tPrev = t; frameT = dt;
   if (playing) {
     if (Math.abs(scrollY / seg() - playPos) > 0.06) { playPos = scrollY / seg(); dwell = 0; }
-    if (playPos >= END) setPlay(false); else if (dwell > 0) dwell -= dt; else { const b = Math.floor(playPos + 1e-6); playPos = Math.min(END, playPos + dt / PACE[Math.min(END, b + 1)]); if (Math.floor(playPos + 1e-6) > b) { playPos = Math.min(b + 1, END); dwell = 0.5; } scrollTo(0, playPos * seg()); onScroll(); }
+    if (playPos >= END) setPlay(false); else if (dwell > 0) dwell -= dt; else if (late > 0 && late < 1.5) { /* the next picture is still on its way */ } else { const b = Math.floor(playPos + 1e-6); playPos = Math.min(END, playPos + dt / PACE[Math.min(END, b + 1)]); if (Math.floor(playPos + 1e-6) > b) { playPos = Math.min(b + 1, END); dwell = 0.5; } scrollTo(0, playPos * seg()); onScroll(); }
+  }
+  if (glide) { // one swipe, one chapter: it runs there by itself and stops
+    if (!(late > 0 && late < 1.5)) glide.u = Math.min(1, glide.u + dt / glide.dur); const u = glide.u, e = lerp(1 - (1 - u) ** 2, u * u * (3 - 2 * u), glide.soft); scrollTo(0, lerp(glide.from, glide.to, e) * seg()); onScroll(); if (u >= 1) glide = null;
   }
   const w0 = W, p0 = P; P = reduced ? target : P + (target - P) * (1 - Math.exp(-dt * 5)); if (Math.abs(target - P) < 0.0004) P = target; if (P !== p0) dirX = P > p0 ? 1 : -1;
   $('arc').style.strokeDashoffset = 207.35 * (1 - P / END);
@@ -260,18 +267,33 @@ function frame() {
   nowQ = Q; if (W < 1) { burst.put(W, t, dt); glassUp(W, true); } else { fly(Q, t, W > 1 && dirX > 0); F.update(Q, t, dt); glassUp(Q); } moveCamera(W, t);
   nf++; ending(P); render(W, Q);
   const st = F.state; if (st.ticking) { const b = Math.floor(st.beats); if (b !== lastBeat) { lastBeat = b; tick(b); } }
-  if (nf % 30 === 0) score();
+  winding(st.wind); if (nf % 30 === 0) score();
   const s = lastPart && t - lastT < 3 && P > 1.2 && P < 16 ? lastPart.name : P >= 0.9 && P < 1.2 ? 'taken apart, laid out, built again' : P < 0.2 ? 'It is running on your time' : '';
   if (s !== shown) { shown = s; const el = $('tx'); el.style.opacity = 0; setTimeout(() => { el.textContent = shown; el.style.opacity = shown ? 1 : 0; }, 180); }
   // keep it smooth: give up blur first, then resolution
-  if (t > 3 && raw < 0.4) { if (raw > 0.027) slow++; else if (slow > 0) slow -= 0.5; if (slow > 40) { slow = 0; if (dof) { dof = false; } else if (ratio > 0.8) { ratio *= 0.8; targets(); } } }
+  // and only as long as that really helps: a screen held at 30 frames keeps its sharp picture
+  if (t > 3 && raw < 0.4 && !held) { sum += raw; if (++cnt === 60) { const m = sum / 60; sum = cnt = 0; if (gave && m > gave * 0.88) { held = true; if (ratio < full) { ratio = Math.min(full, ratio / 0.8); targets(); } } else if (m > 0.027) { gave = m; if (dof) dof = false; else if (ratio * 0.8 > (small ? 1.25 : 0.95)) { ratio *= 0.8; targets(); } else held = true; } else gave = 0; } }
 }
 const xp = $('xport'), pb = xp.querySelector('[data-x=play]'), I = { play: '<path d="M8 5l11 7-11 7z"/>', pause: '<path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/>', again: '<path d="M12 5a7 7 0 1 1-6.6 4.7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 1.6v6.8L7.6 5z"/>' };
-const atEnd = () => scrollY >= END * seg() - 2;
-function setPlay(v) { if (v) { if (atEnd()) { scrollTo(0, 0); P = target = 0; } playPos = scrollY / seg(); dwell = playPos < 0.01 ? 1.8 : 0; } playing = v; pb.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${v ? I.pause : atEnd() ? I.again : I.play}</svg>`; pb.setAttribute('aria-pressed', v); }
-const stepTo = (d) => { const v = clamp(d > 0 ? Math.floor(target + 0.02) + 1 : Math.ceil(target - 0.02) - 1, 0, END); scrollTo({ top: v * seg(), behavior: reduced ? 'auto' : 'smooth' }); };
-xp.onclick = (e) => { const b = e.target.closest('button'); if (!b || !b.dataset.x) return; if (b.dataset.x === 'play') setPlay(!playing); else { setPlay(false); stepTo(b.dataset.x === 'next' ? 1 : -1); } };
-addEventListener('wheel', () => playing && setPlay(false), { passive: true }); addEventListener('touchstart', (e) => { if (playing && !e.target.closest('#xport,#buy')) setPlay(false); }, { passive: true });
+const atEnd = () => fin || scrollY >= END * seg() - 2;
+function icon() { const again = atEnd(); pb.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${again ? I.again : playing ? I.pause : I.play}</svg>`; pb.setAttribute('aria-label', again ? 'Watch again' : playing ? 'Pause' : 'Play'); pb.setAttribute('aria-pressed', playing && !again); }
+function setPlay(v) { glide = null; if (v) { if (atEnd()) { scrollTo(0, 0); P = target = 0; ending(0); } playPos = scrollY / seg(); dwell = playPos < 0.01 ? 1.8 : 0; } playing = v; icon(); }
+const stepTo = (d) => { const v = clamp(d > 0 ? Math.floor(target + 0.02) + 1 : Math.ceil(target - 0.02) - 1, 0, END); if (reduced) scrollTo(0, v * seg()); else glideTo(v); };
+xp.onclick = (e) => { const b = e.target.closest('button'); if (!b || !b.dataset.x) return; if (b.dataset.x === 'again' || b.dataset.x === 'play') setPlay(fin || !playing); else { setPlay(false); stepTo(b.dataset.x === 'next' ? 1 : -1); } };
+addEventListener('wheel', () => { glide = null; playing && setPlay(false); }, { passive: true });
+/* touch: the finger moves the film; a strong swipe leads to the next chapter and rests there, however strong it was */
+const time = (from, to) => Math.max(0.55, Math.abs(to - from) ** 0.7 * (Math.min(from, to) < 0.9 ? 3 : 1.9));
+function glideTo(to, soft = 0.7, dur = 0) { const from = scrollY / seg(); to = clamp(to, 0, END); if (Math.abs(to - from) < 0.002) return; glide = { from, to, u: 0, soft, dur: dur || time(from, to), chapter: to }; }
+{ let d = null; const on = (n, f, passive) => addEventListener(n, f, { passive });
+  on('touchstart', (e) => { if (e.touches.length > 1) { d = null; return; } const t = e.touches[0]; d = { x: t.clientX, y: t.clientY, at: scrollY / seg(), lock: 0, run: glide, l: [[e.timeStamp, t.clientY]] }; if (glide && glide.soft === 0) glide = d.run = null; }, true);
+  on('touchmove', (e) => { if (!d || e.touches.length > 1) return; const t = e.touches[0], dy = d.y - t.clientY, dx = d.x - t.clientX; if (!d.lock) { if (Math.hypot(dx, dy) < 6) return; d.lock = Math.abs(dy) >= Math.abs(dx) ? 1 : 2; } if (d.lock > 1) return; if (e.cancelable) e.preventDefault(); d.l.push([e.timeStamp, t.clientY]); if (d.l.length > 12) d.l.shift(); if (!glide) { scrollTo(0, clamp(d.at * seg() + dy, 0, END * seg())); onScroll(); } }, false);
+  const end = (e) => { if (!d || d.lock !== 1) { d = null; return; } const n = d.l[d.l.length - 1], o = d.l.find((q) => n[0] - q[0] < 110) || n, late = e.timeStamp - n[0] > 70, v = late || n[0] === o[0] ? 0 : (o[1] - n[1]) / (n[0] - o[0]), at = d.at, run = d.run; d = null; if (playing) return;
+    const dir = Math.sign(v), here = scrollY / seg();
+    if (glide) { if (Math.abs(v) > 0.45 && glide === run && glide.u > 0.6 && dir === Math.sign(glide.to - glide.from)) glideTo(glide.chapter + dir); return; } // the next swipe may come a little early
+    if (reduced) return;
+    if (Math.abs(v) > 0.45) { let to = dir > 0 ? Math.floor(at + 0.02) + 1 : Math.ceil(at - 0.02) - 1; if ((here - to) * dir > 0.1) to = dir > 0 ? Math.floor(here) + 1 : Math.ceil(here) - 1; glideTo(to, 0.35); }
+    else if (Math.abs(v) > 0.05) glideTo(clamp(here + v * 220 / seg(), Math.ceil(here) - 1, Math.floor(here) + 1), 0, 0.6); };
+  on('touchend', end, true); on('touchcancel', () => (d = null), true); } addEventListener('touchstart', (e) => { if (playing && !e.target.closest('#xport,#buy')) setPlay(false); }, { passive: true });
 addEventListener('keydown', (e) => { if (e.ctrlKey || e.metaKey || e.altKey || (e.target.closest && e.target.closest('button'))) return; if (e.code === 'Space') { e.preventDefault(); setPlay(!playing); } else if (e.code === 'ArrowRight') { e.preventDefault(); setPlay(false); stepTo(1); } else if (e.code === 'ArrowLeft') { e.preventDefault(); setPlay(false); stepTo(-1); } });
 { let x = null; canvas.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse') { x = e.clientX; canvas.setPointerCapture(e.pointerId); setPlay(false); } }); canvas.addEventListener('pointermove', (e) => { if (x != null) { scrollBy(0, (x - e.clientX) * 2.4); x = e.clientX; } }); for (const v of ['pointerup', 'pointercancel']) canvas.addEventListener(v, () => { x = null; }); }
 window.__film = { pose, unpose, KEYS, meshes, pic, filmTime, seenKeys: () => [iA, iB],  go: (p) => { setPlay(false); scrollTo(0, p * seg()); target = P = clamp(p, 0, END); }, snap: () => { P = target; }, play: setPlay, get: () => ({ P, W, target, ratio, dof, iA, iB, stat: pic.stat }), scene, camera, F, THREE, renderer, PHOTO };

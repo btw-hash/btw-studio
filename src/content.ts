@@ -40,7 +40,7 @@ export interface Project {
 }
 
 /** The film about the watch, a page of its own in public/. A new cut goes into a new folder, because browsers keep these files. */
-export const WATCH_FILM = '/film/aureval-2/';
+export const WATCH_FILM = '/film/aureval-3/';
 
 export const projects: Project[] = [
   {

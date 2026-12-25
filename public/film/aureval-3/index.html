@@ -20,16 +20,16 @@
   <div class="row"><b>€ 4,800</b><button type="button" id="cta">Reserve</button></div>
   <dl class="where"><div><dt>Online</dt><dd>Made to order, ships in five days</dd></div><div><dt>In person</dt><dd>At the atelier, by appointment</dd></div></dl>
   <p class="demo">A concept shop. Nothing is charged, nothing is sent.</p>
-  <button type="button" id="again">Watch it again</button>
 </section>
 <nav class="xport" id="xport" aria-label="Playback">
   <button type="button" id="snd" aria-label="Sound" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><g class="w" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M15 9.2a4 4 0 0 1 0 5.6"/><path d="M17.6 6.8a7.4 7.4 0 0 1 0 10.4"/></g><path class="x" d="M15.5 9.5l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
   <button type="button" id="mus" aria-label="Music" aria-pressed="true" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.6 17.2V6.4l8-1.7v10.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><ellipse cx="7.4" cy="17.3" rx="2.3" ry="1.8"/><ellipse cx="15.4" cy="15.5" rx="2.3" ry="1.8"/></svg></button>
   <button type="button" data-x="prev" aria-label="Previous chapter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
-  <span class="dial"><button type="button" data-x="play" aria-label="Play or pause" aria-pressed="false"></button><svg id="prog" viewBox="0 0 80 80" aria-hidden="true"><circle class="tr" cx="40" cy="40" r="33"/><circle id="arc" cx="40" cy="40" r="33" transform="rotate(-90 40 40)"/></svg></span>
+  <span class="dial"><button type="button" id="again" data-x="again" tabindex="-1" aria-hidden="true">Watch again</button><button type="button" data-x="play" aria-label="Play" aria-pressed="false"></button><svg id="prog" viewBox="0 0 80 80" aria-hidden="true"><circle class="tr" cx="40" cy="40" r="33"/><circle id="arc" cx="40" cy="40" r="33" transform="rotate(-90 40 40)"/></svg></span>
   <button type="button" data-x="next" aria-label="Next chapter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
 </nav>
 <div id="track"></div>
+<script src="guard.js"></script>
 <script type="module" src="film.js"></script>
 </body>
 </html>
