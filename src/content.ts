@@ -1419,7 +1419,7 @@ export const ui = {
 } as const;
 
 /** The studio's mail address. While it is empty, the page offers the form and Telegram only. */
-export const MAIL = '';
+export const MAIL = 'team@btwstudio.dev';
 
 /** The bot that takes briefs in Telegram; the running bot's own name wins when it is known. */
 export const BOT = 'btw_dev_bot';

@@ -80,10 +80,8 @@ describe('pages', () => {
       expect(html).toContain('<input id="contact" name="reply"');
       expect(html).toContain('<input id="website" name="website" tabindex="-1"');
       expect(html).not.toMatch(/одного речення|one sentence/i);
-      expect(html).not.toContain('mailto:');
-      expect(renderHome(lang, undefined, 'hello@studio.example')).toContain(
-        'href="mailto:hello@studio.example"'
-      );
+      expect(html).toContain('href="mailto:team@btwstudio.dev"');
+      expect(renderHome(lang, undefined, '')).not.toContain('mailto:');
     }
   });
 
