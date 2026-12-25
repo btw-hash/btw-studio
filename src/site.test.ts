@@ -213,6 +213,17 @@ describe('pages', () => {
     }
   });
 
+  it('leads the earlier addresses of the watch film to the film', async () => {
+    for (const old of ['/film/aureval-1/', '/film/aureval-2', '/film/aureval-2/']) {
+      const res = await fetch(`${base}${old}`, { redirect: 'manual' });
+      expect(res.status, old).toBe(301);
+      expect(res.headers.get('location')).toBe(WATCH_FILM);
+    }
+    const film = await fetch(`${base}${WATCH_FILM}film.js`);
+    expect(film.status).toBe(200);
+    expect(film.headers.get('cache-control')).not.toContain('immutable');
+  });
+
   it('answers an unknown project and an unknown path with 404', async () => {
     expect((await fetch(`${base}/work/nope`)).status).toBe(404);
     const res = await fetch(`${base}/uk/whatever`);

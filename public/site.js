@@ -28,11 +28,7 @@
   const load = (v) => {
     if (!v.src) v.src = v.dataset.src;
   };
-  // a recording that is easier to follow at a slower pace carries its own speed
-  const play = (v) => {
-    v.playbackRate = v.dataset.rate || 1;
-    return v.play().catch(() => {});
-  };
+  const play = (v) => v.play().catch(() => {});
   const films = $$('video[data-src]');
   const near = new IntersectionObserver(
     (es) =>

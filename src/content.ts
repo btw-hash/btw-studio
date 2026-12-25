@@ -39,7 +39,7 @@ export interface Project {
   text: Record<Lang, ProjectText>;
 }
 
-/** The film about the watch, a page of its own in public/. A new cut goes into a new folder, because browsers keep these files. */
+/** The film about the watch, a page of its own in public/. Its address is out in the world and stays; a changed picture in it gets a new file name. */
 export const WATCH_FILM = '/film/aureval-3/';
 
 export const projects: Project[] = [
