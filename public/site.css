@@ -411,7 +411,7 @@ h1 i {
   }
   .hero {
     min-height: 0;
-    padding-bottom: calc(101.7vw + 46px);
+    padding-bottom: calc(124vw + 46px);
   }
   .ask {
     width: 100%;
