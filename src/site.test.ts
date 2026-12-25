@@ -221,6 +221,8 @@ describe('pages', () => {
     }
     const film = await fetch(`${base}${WATCH_FILM}`);
     expect(film.headers.get('cache-control')).toBe('no-cache');
+    const lost = await fetch(`${base}${WATCH_FILM}lost.js`);
+    expect([lost.status, lost.headers.get('cache-control')]).toEqual([404, 'no-store']);
     const html = await film.text();
     expect(html).not.toMatch(/<script(?![^>]*src=)/);
     for (const [, file] of html.matchAll(/(?:src|href)="([\w.]+\.(?:js|css)[^"]*)"/g)) {

@@ -1,7 +1,7 @@
 // The watchmaker's bench: a stitched leather mat on a walnut top, tools around it, drawers and a lamp at the back.
 // Only shapes live here. Their look comes from the photographs of this same scene (photo.js puts it back on the shapes).
 import * as THREE from './lib/three.module.min.js';
-import { PI, TAU, TABLE, mergeGeometries } from './kit.js?v=9d3c47e2';
+import { PI, TAU, TABLE, mergeGeometries } from './kit.js?v=ffdc8c81';
 export const MATC = [-1.2, 0], MATS = [25.4, 16.4];
 export function buildBench() {
   const g = new THREE.Group(), put = {};
