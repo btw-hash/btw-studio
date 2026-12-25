@@ -3,7 +3,8 @@ import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { createApp } from './app.js';
 import { formatBrief, parseBrief, RateLimiter } from './brief.js';
-import { projects, ui } from './content.js';
+import { projects, ui, WATCH_FILM } from './content.js';
+import { fill } from './layout.js';
 import { renderHome } from './render.js';
 
 const root = join(import.meta.dirname, '..');
@@ -34,124 +35,106 @@ describe('pages', () => {
   it('serves the home page in both languages with the other language linked', async () => {
     const en = await (await fetch(`${base}/`)).text();
     const uk = await (await fetch(`${base}/uk`)).text();
-    expect(en).toContain(ui.en.hero[0]);
-    expect(en).toContain('hreflang="uk"');
-    expect(uk).toContain(ui.uk.hero[0]);
+    expect(en).toContain('We make work<br>faster with AI');
+    expect(en).toMatch(/<a class="lang" href="\/uk" hreflang="uk"/);
+    expect(uk).toContain('Робимо роботу<br>швидше');
     expect(uk).toContain('<html lang="uk">');
+    expect(uk).toMatch(/<a class="lang" href="\/" hreflang="en"/);
   });
 
-  it('leads to the brief from the first screen and keeps the accent for that button', async () => {
-    for (const lang of ['en', 'uk'] as const) {
-      const html = await (await fetch(`${base}${lang === 'uk' ? '/uk' : '/'}`)).text();
-      expect(html).toContain(`<a class="btn acc big" href="#brief">${ui[lang].cta.label}<i`);
-      expect(html).toContain(`<a class="btn acc" href="${lang === 'uk' ? '/uk' : '/'}#brief">`);
-      expect(html).toContain(ui[lang].workNote);
-      expect(html).toContain(`<b>${ui[lang].task.citewise}</b>`);
-      expect(html).not.toContain('downTg');
-    }
-  });
-
-  it('follows the order of the review: benefits, orders, steps, promises, questions, brief', async () => {
-    for (const lang of ['en', 'uk'] as const) {
-      const t = ui[lang];
-      const html = renderHome(lang, 'some_bot');
-      const at = [
-        t.tagline,
-        t.stageTitle,
-        t.benefits.title,
-        t.orders.title,
-        t.steps.title,
-        t.promises.title,
-        t.moreWork,
-        t.faq.title,
-        t.brief.title,
-        t.other.title,
-      ].map((x) => html.indexOf(x.replace(/'/g, '&#39;')));
-      expect(at.every((n) => n > 0)).toBe(true);
-      expect(at).toEqual([...at].sort((a, b) => a - b));
-      expect(html.match(/class="btn acc( big)?" href="#brief"/g)).toHaveLength(3);
-      expect(html).not.toMatch(/class="btn acc" href="https:/);
-      expect(html.match(/<a class="item rv/g)).toHaveLength(t.orders.items.length);
-      expect(html.match(/<a class="item proj/g)).toHaveLength(
-        projects.filter((x) => !x.onStage).length
-      );
-      expect(html.match(/<li><b>/g)).toHaveLength(t.promises.items.length);
-      expect(html).not.toContain('class="pill says"');
-      expect(html).toContain(`${t.faq.moreTg} →`);
-      for (const p of projects.filter((x) => !x.onStage)) {
-        expect(html).toContain(`${p.text[lang].name} →</i>`);
+  it('fills every language mark, path and named part of the pages', async () => {
+    for (const path of ['/', '/terms', '/work/nox', '/privacy', '/sample', '/nope']) {
+      for (const pre of ['', '/uk']) {
+        const html = await (await fetch(`${base}${pre}${path}`)).text();
+        expect(html, `${pre}${path}`).not.toMatch(/\{\{|\}\}|\[\[|"~\//);
       }
     }
-    expect(renderHome('en')).not.toContain(ui.en.faq.moreTg);
+    expect(fill('{{так|yes}} <a href="~/#write"> <a href="~/terms"> [[x]]', 'uk', { x: '1' })).toBe(
+      'так <a href="/uk#write"> <a href="/uk/terms"> 1'
+    );
+    expect(fill('{{так|yes}} <a href="~/#write"> <a href="~/terms">', 'en')).toBe(
+      'yes <a href="/#write"> <a href="/terms">'
+    );
   });
 
-  it('compares the three ways and keeps the order buttons at three', () => {
+  it('leads every Telegram link to the bot, in the language of the page', async () => {
+    for (const path of ['/', '/terms', '/work/nox', '/privacy', '/sample', '/nope']) {
+      for (const [pre, lang] of [
+        ['', 'en'],
+        ['/uk', 'uk'],
+      ] as const) {
+        const html = await (await fetch(`${base}${pre}${path}`)).text();
+        const links = html.match(/https:\/\/t\.me\/[^"]*/g) ?? [];
+        expect(links.length, `${pre}${path}`).toBeGreaterThan(0);
+        expect(new Set(links).size).toBe(1);
+        expect(links[0]).toBe(`https://t.me/btw_dev_bot?start=${lang}`);
+      }
+    }
+    expect(renderHome('en', 'some_bot')).toContain('https://t.me/some_bot?start=en');
+  });
+
+  it('asks for a full letter and shows a mail address only when there is one', () => {
     for (const lang of ['en', 'uk'] as const) {
-      const t = ui[lang];
-      const html = renderHome(lang, 'some_bot');
-      const at = [
-        t.benefits.title,
-        t.compare.title,
-        t.orders.title,
-        t.faq.title,
-        t.brief.title,
-      ].map((x) => html.indexOf(x));
-      expect(at.every((n) => n > 0)).toBe(true);
-      expect(at).toEqual([...at].sort((a, b) => a - b));
-      expect(html.match(/<th scope="row">/g)).toHaveLength(t.compare.rows.length);
-      expect(html.match(/<td class="us"/g)).toHaveLength(t.compare.rows.length);
-      expect(html.match(/class="btn acc( big)?" href="#brief"/g)).toHaveLength(3);
+      const html = renderHome(lang);
+      expect(html).toMatch(/<textarea id="task" name="what" [^>]*maxlength="2000"/);
+      expect(html).toContain('<input id="contact" name="reply"');
+      expect(html).toContain('<input id="website" name="website" tabindex="-1"');
+      expect(html).not.toMatch(/одного речення|one sentence/i);
+      expect(html).toContain('href="mailto:team@btwstudio.dev"');
+      expect(renderHome(lang, undefined, '')).not.toContain('mailto:');
     }
   });
 
-  it('replaces the sent form with what happens next, with Telegram only when the bot is on', () => {
-    const html = renderHome('uk', 'some_bot');
-    expect(html).toContain('id="brief-sent" role="status" tabindex="-1" hidden');
-    for (const x of ui.uk.brief.sent.items) expect(html).toContain(`<li>${x}</li>`);
-    expect(html).toContain(`${ui.uk.brief.sent.urgent} →`);
-    expect(renderHome('uk')).not.toContain(ui.uk.brief.sent.urgent);
-    expect(renderHome('uk')).toContain(ui.uk.brief.sent.again);
+  it('replaces the sent form with what happens next', () => {
+    const html = renderHome('uk');
+    expect(html).toContain('id="done" role="status" tabindex="-1" hidden');
+    expect(html.match(/<ol><li>[^\n]*/)![0].split('<li>')).toHaveLength(
+      ui.uk.brief.sent.items.length + 1
+    );
+    expect(html).toContain(ui.uk.brief.sent.urgent);
+    expect(html).toContain(ui.uk.brief.sent.again);
   });
 
-  it('serves a sample proposal without a price or a date, linked from the home page twice', async () => {
+  it('serves a sample proposal without a price or a date, linked from the terms', async () => {
     for (const lang of ['en', 'uk'] as const) {
       const pre = lang === 'uk' ? '/uk' : '';
-      const home = await (await fetch(`${base}${pre || '/'}`)).text();
-      expect(home.match(new RegExp(`<a class="more" href="${pre}/sample">`, 'g'))).toHaveLength(2);
+      expect(await (await fetch(`${base}${pre}/terms`)).text()).toContain(`href="${pre}/sample"`);
       const res = await fetch(`${base}${pre}/sample`);
       expect(res.status).toBe(200);
       const html = await res.text();
       const s = ui[lang].sample;
       expect(html).toContain(s.badge);
-      // the document is the page: it must not wait for a scroll to appear
-      expect(html).toContain('<article class="d doc seen">');
-      expect(html).toContain(`<blockquote>${ui[lang].brief.whatPh}</blockquote>`);
       expect(html.match(/<section/g)).toHaveLength(s.sections.length + 2);
-      expect(html).toContain(`<a class="btn acc big" href="${pre || '/'}#brief">`);
+      expect(html).toContain(`href="${pre || '/'}#write"`);
       expect(html).toContain(`href="${pre}/work/citewise"`);
       const doc = html.slice(html.indexOf('<article'), html.indexOf('</article>'));
       expect(doc).not.toMatch(/[$€₴]|\b\d+ (weeks?|days? to|тижн)/);
     }
   });
 
-  it('shows the promises, the questions and a privacy page linked from the form', async () => {
-    for (const lang of ['en', 'uk'] as const) {
-      const base2 = `${base}${lang === 'uk' ? '/uk' : ''}`;
-      const html = await (await fetch(`${base2}/`)).text();
-      expect(html).toContain(ui[lang].promises.title);
-      expect(html.match(/<details>/g)).toHaveLength(ui[lang].faq.items.length);
-      expect(html).toContain(`<a href="${lang === 'uk' ? '/uk' : ''}/privacy">`);
-      const res = await fetch(`${base2}/privacy`);
+  it('links the privacy page from the form, and serves it and the terms in both languages', async () => {
+    for (const pre of ['', '/uk'] as const) {
+      const lang = pre ? 'uk' : 'en';
+      expect(await (await fetch(`${base}${pre || '/'}`)).text()).toContain(
+        `<a href="${pre}/privacy">`
+      );
+      const res = await fetch(`${base}${pre}/privacy`);
       expect(res.status).toBe(200);
-      expect(await res.text()).toContain(ui[lang].privacy.items[4][0]);
+      expect(await res.text()).toContain('Cookies');
+      const terms = await (await fetch(`${base}${pre}/terms`)).text();
+      expect(terms).toContain(`<html lang="${lang}">`);
+      for (const id of ['agencies', 'faq', 'more']) expect(terms).toContain(`id="${id}"`);
     }
-    expect(await (await fetch(`${base}/sitemap.xml`)).text()).toContain('/uk/privacy');
+    const map = await (await fetch(`${base}/sitemap.xml`)).text();
+    expect(map).toContain('/uk/privacy');
+    expect(map).toContain('/uk/terms');
   });
 
-  it('points a failed form at Telegram only when the bot link is on the page', () => {
-    expect(renderHome('en')).toContain(ui.en.brief.errors.down);
-    expect(renderHome('en', 'some_bot')).toContain(ui.en.brief.errors.downTg);
-    expect(renderHome('en', 'some_bot')).not.toContain(ui.en.brief.errors.down);
+  it('points a failed form at Telegram', () => {
+    for (const lang of ['en', 'uk'] as const) {
+      expect(renderHome(lang)).toContain(ui[lang].brief.errors.down);
+      expect(ui[lang].brief.errors.down).toContain('Telegram');
+    }
   });
 
   it('sends a Ukrainian-language browser from the English home page to /uk unless a language was picked', async () => {
@@ -190,20 +173,31 @@ describe('pages', () => {
     expect(run({ referrer: 'https://www.google.com/' })).toBe('/uk');
     expect(run({ path: '/sample' })).toBeNull();
     expect(run({ path: '/uk' })).toBeNull();
-    const js = await (await fetch(`${base}/app.js`)).text();
+    const js = await (await fetch(`${base}/site.js`)).text();
     expect(js).toContain("localStorage.setItem('lang', a.getAttribute('hreflang'))");
-    expect(html).toMatch(/<a href="\/uk" hreflang="uk"/);
+    expect(html).toMatch(/hreflang="uk" lang="uk"/);
   });
 
-  it('offers a dark theme: the palette, the switch and the saved choice read before paint', async () => {
-    const html = await (await fetch(`${base}/uk`)).text();
-    expect(html).toContain(`id="theme" aria-pressed="false" aria-label="${ui.uk.theme}"`);
-    expect(html).toContain("localStorage.getItem('theme')");
-    expect(html).toContain('<meta name="color-scheme" content="light dark">');
-    const css = await (await fetch(`${base}/styles.css`)).text();
-    expect(css).toContain('@media (prefers-color-scheme: dark)');
-    expect(css).toContain(":root:not([data-theme='light'])");
-    expect(css).toContain(":root[data-theme='dark']");
+  it('has every picture, recording, script and font that its pages and styles name', async () => {
+    const files = new Set<string>();
+    const collect = (source: string) => {
+      for (const m of source.matchAll(/["'(`](\/(?:img|v|media|fonts)\/[\w.-]+\.\w+)/g))
+        files.add(m[1]!);
+    };
+    for (const pre of ['', '/uk']) {
+      for (const path of ['/', '/terms', '/privacy', ...projects.map((p) => `/work/${p.slug}`)]) {
+        collect(await (await fetch(`${base}${pre}${path}`)).text());
+      }
+    }
+    for (const file of ['/site.css', '/home.js', '/site.js']) {
+      const res = await fetch(`${base}${file}`);
+      expect(res.status, file).toBe(200);
+      collect(await res.text());
+    }
+    expect(files.size).toBeGreaterThan(50);
+    for (const file of files) {
+      expect((await fetch(`${base}${file}`, { method: 'HEAD' })).status, file).toBe(200);
+    }
   });
 
   it('serves every project page in both languages', async () => {
@@ -212,7 +206,9 @@ describe('pages', () => {
         const res = await fetch(`${base}${lang === 'uk' ? '/uk' : ''}/work/${p.slug}`);
         expect(res.status, `${lang} ${p.slug}`).toBe(200);
         const html = await res.text();
-        expect(html).toContain(p.text[lang].built.slice(0, 40).replace(/'/g, '&#39;'));
+        expect(html).toContain(p.film.replace('{lang}', lang));
+        expect(html.match(/<main class="view case">/g)).toHaveLength(1);
+        expect(html).toContain(`href="${lang === 'uk' ? '/uk' : '/'}#write"`);
       }
     }
   });
@@ -224,9 +220,23 @@ describe('pages', () => {
     expect(await res.text()).toContain(ui.uk.notFound.title);
   });
 
+  it('leads old links of the pages that are gone to the rest of the work', async () => {
+    for (const slug of ['ua-mcp', 'studio-site-v1']) {
+      for (const pre of ['', '/uk']) {
+        const res = await fetch(`${base}${pre}/work/${slug}`, { redirect: 'manual' });
+        expect(res.status).toBe(302);
+        expect(res.headers.get('location')).toBe(`${pre}/terms#more`);
+        for (const path of ['/', '/terms', '/work/vault-research-agent', '/work/benchmark-cc']) {
+          expect(await (await fetch(`${base}${pre}${path}`)).text()).not.toContain(slug);
+        }
+      }
+      expect(await (await fetch(`${base}/sitemap.xml`)).text()).not.toContain(slug);
+    }
+  });
+
   it('lists every page in the sitemap and names it in robots.txt', async () => {
     const map = await (await fetch(`${base}/sitemap.xml`)).text();
-    expect(map.match(/<loc>/g)?.length).toBe((projects.length + 3) * 2);
+    expect(map.match(/<loc>/g)?.length).toBe((projects.length + 4) * 2);
     expect(await (await fetch(`${base}/robots.txt`)).text()).toContain('/sitemap.xml');
   });
 
@@ -245,50 +255,92 @@ describe('pages', () => {
   it('gives each project page its own preview image and the site an icon', async () => {
     const html = await (await fetch(`${base}/work/citewise`)).text();
     expect(html).toContain('og:image" content="https://btwstudio.dev/media/citewise.webp"');
+    const home = await (await fetch(`${base}/uk`)).text();
+    expect(home).toContain('og:image" content="https://btwstudio.dev/img/share-uk.jpg"');
+    expect((await fetch(`${base}/img/share-uk.jpg`)).status).toBe(200);
+    expect((await fetch(`${base}/img/share-en.jpg`)).status).toBe(200);
     expect((await fetch(`${base}/favicon.svg`)).status).toBe(200);
     expect((await fetch(`${base}/apple-touch-icon.png`)).status).toBe(200);
   });
 
-  it('puts only projects with media on the stage', () => {
-    for (const p of projects.filter((x) => x.onStage)) {
-      expect(p.poster, p.slug).toBeTruthy();
-      expect(p.text.en.stage.length, p.slug).toBeGreaterThan(20);
+  it('serves the film about the watch under the same policy, with every file it asks for', async () => {
+    const res = await fetch(`${base}${WATCH_FILM}`);
+    expect(res.status).toBe(200);
+    const html = await res.text();
+    expect(html).not.toMatch(/https?:\/\//);
+    expect(html).not.toMatch(/<script(?![^>]* src=)/);
+    expect(html).toContain('<a href="/">BTW Studio</a>');
+    for (const file of ['film.js', 'photo.js', 'lib/three.module.min.js', 'style.css']) {
+      expect((await fetch(`${base}${WATCH_FILM}${file}`, { method: 'HEAD' })).status).toBe(200);
+    }
+    for (const shape of ['land', 'port']) {
+      for (const file of [`shots/000000-${shape}.webp`, `end/cognac-${shape}.webp`]) {
+        const head = await fetch(`${base}${WATCH_FILM}${file}`, { method: 'HEAD' });
+        expect(head.status, file).toBe(200);
+        expect(head.headers.get('cache-control')).toContain('immutable');
+      }
+    }
+    for (const [pre, words] of [
+      ['', 'Watch the film'],
+      ['/uk', 'Дивитися фільм'],
+    ]) {
+      const page = await (await fetch(`${base}${pre}/work/aureval`)).text();
+      expect(page).toContain(`<a class="btn" href="${WATCH_FILM}">${words} →</a>`);
     }
   });
-
-  it('shows every clip of a project with its caption, in both languages', async () => {
-    const nox = projects.find((x) => x.slug === 'nox')!;
-    expect(nox.clips?.length).toBe(10);
-    for (const [path, lang] of [
-      ['/work/nox', 'en'],
-      ['/uk/work/nox', 'uk'],
-    ] as const) {
+  it('passes from project to project in one circle', async () => {
+    const seen = new Set<string>();
+    let path = '/work/crm-pro';
+    while (!seen.has(path)) {
+      seen.add(path);
       const html = await (await fetch(`${base}${path}`)).text();
-      expect(html).toContain(`/media/${nox.tour!.file}.mp4`);
-      expect(html).toContain(nox.tour!.label[lang]);
-      expect((await fetch(`${base}/media/${nox.tour!.file}.mp4`, { method: 'HEAD' })).status).toBe(
-        200
-      );
-      for (const c of nox.clips!) {
-        expect(html).toContain(`/media/${c.file}.mp4`);
-        expect(html).toContain(c.label[lang]);
-        expect((await fetch(`${base}/media/${c.file}.mp4`, { method: 'HEAD' })).status).toBe(200);
+      path = /<a href="([^"]+)"><small>Next/.exec(html)![1]!;
+    }
+    expect(seen.size).toBe(projects.length);
+  });
+
+  it('plays the recording of every project in its own language', async () => {
+    for (const p of projects) {
+      for (const lang of ['en', 'uk'] as const) {
+        const film = p.film.replace('{lang}', lang);
+        const html = await (
+          await fetch(`${base}${lang === 'uk' ? '/uk' : ''}/work/${p.slug}`)
+        ).text();
+        expect(html).toContain(`data-src="${film}.mp4"`);
+        for (const file of [`${film}.mp4`, `${film}.webp`, `/media/${p.poster}`]) {
+          expect((await fetch(`${base}${file}`, { method: 'HEAD' })).status, file).toBe(200);
+        }
       }
     }
   });
 
-  it('renders every project as a layered case study, plain words before architecture', async () => {
+  it('leads every screen of the home page to a page of this site', async () => {
+    const script = await (await fetch(`${base}/home.js`)).text();
+    const pages = /const PAGE = \{(.*?)\};/s.exec(script)![1]!;
+    const slugs = [...pages.matchAll(/: '([^']+)'/g)].map((m) => m[1]!);
+    expect(slugs).toHaveLength(6);
+    for (const slug of slugs)
+      expect(
+        projects.some((p) => p.slug === slug),
+        slug
+      ).toBe(true);
+    for (const path of ['/', '/uk']) {
+      const html = await (await fetch(`${base}${path}`)).text();
+      for (const m of html.matchAll(/<a class="(?:pin|lb)[^>]*href="([^"]+)"/g)) {
+        expect(m[1]).toMatch(/^(\/uk)?\/work\//);
+      }
+    }
+  });
+
+  it('shows how each project works, its figures and how it is made', async () => {
     for (const p of projects) {
       for (const lang of ['en', 'uk'] as const) {
-        const study = p.text[lang].study;
-        expect(study, `${p.slug} ${lang}`).toBeTruthy();
         const path = `${lang === 'uk' ? '/uk' : ''}/work/${p.slug}`;
         const html = await (await fetch(`${base}${path}`)).text();
-        expect(html).toContain(ui[lang].project.plain);
-        expect(html).toContain(ui[lang].project.hood);
-        const alts = study!.flow.filter((n) => n.or).length;
-        expect(html.match(/class="node/g)?.length, path).toBe(study!.flow.length + alts);
-        expect(html.indexOf('class="plain')).toBeLessThan(html.indexOf('class="hood'));
+        const list = /<ol>(.*?)<\/ol>/s.exec(html)![1]!;
+        expect(list.match(/<li>/g), path).toHaveLength(p.text[lang].study!.steps.length);
+        const figures = /nums"><ul>(.*?)<\/ul>/s.exec(html)![1]!;
+        expect(figures.match(/<li>/g), path).toHaveLength(3);
       }
     }
   });
@@ -419,12 +471,13 @@ describe('hardening', () => {
     const { server, base } = start({});
     const res = await fetch(`${base}/`);
     const html = await res.text();
-    const font = await fetch(`${base}/fonts/inter-tight-latin.woff2`, { method: 'HEAD' });
+    const font = await fetch(`${base}/fonts/inter-tight-var-latin.woff2`, { method: 'HEAD' });
     server.close();
     const csp = res.headers.get('content-security-policy') ?? '';
     expect(csp).toContain("default-src 'self'");
     expect(csp).toMatch(/script-src 'self' 'sha256-[A-Za-z0-9+/=]+'/);
     expect(html.match(/<script>/g)).toHaveLength(1);
+    expect(html).not.toContain('<style');
     expect(html).not.toContain('fonts.googleapis.com');
     expect(html).not.toMatch(/ on[a-z]+="/);
     expect(font.status).toBe(200);

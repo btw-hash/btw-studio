@@ -18,6 +18,8 @@ export interface ProjectText {
   built: string;
   proof: [string, string][];
   proofNote?: string;
+  /** figure and caption for the big numbers; the first three lines of the proof when empty */
+  numbers?: [string, string][];
   facts: [string, string][];
   study?: CaseStudy;
 }
@@ -30,14 +32,151 @@ export interface Project {
   video: boolean;
   poster?: string;
   onStage: boolean;
-  clips?: { file: string; label: Record<Lang, string> }[];
-  tour?: { file: string; label: Record<Lang, string> };
+  /** the recording on the project page, without the extension; {lang} when there is one per language */
+  film: string;
+  /** the name in "Next" links */
+  short: Record<Lang, string>;
   text: Record<Lang, ProjectText>;
 }
 
+/** The film about the watch, a page of its own in public/. A new cut goes into a new folder, because browsers keep these files. */
+export const WATCH_FILM = '/film/aureval-2/';
+
 export const projects: Project[] = [
   {
+    slug: 'aureval',
+    film: '/v/watchx',
+    short: { en: 'A film about a watch', uk: 'Фільм про годинник' },
+    kind: 'live',
+    demo: WATCH_FILM,
+    video: true,
+    poster: 'aureval.webp',
+    onStage: true,
+    text: {
+      en: {
+        name: 'aureval',
+        title: ['A film about a watch', 'made of 90 parts.'],
+        line: 'A film you scroll: the Aureval watch comes apart into 90 parts, is built again and shows your own time. The brand is fictional, a studio concept.',
+        stage: '',
+        problem:
+          'An expensive object is hard to show on a page: photographs stand still, and an ordinary 3D model looks like a toy.',
+        built:
+          'A film driven by scrolling. Every part of the watch is separate, the light and materials are those of a photograph, and the hands follow the viewer’s time.',
+        proof: [
+          ['Parts, each one moves on its own', '90'],
+          ['Chapters from the main plate to the case', '16'],
+          ['Frames in photographic light for each screen shape', '292'],
+        ],
+        numbers: [
+          ['90', 'Parts, each one moves on its own'],
+          ['16', 'Chapters from the main plate to the case'],
+          ['292', 'Frames in photographic light for each screen shape'],
+        ],
+        facts: [
+          ['Built with', 'Three.js, Blender'],
+          ['Runs in', 'The browser, no app'],
+          ['Good fit for', 'Product launches, presentations, campaign pages'],
+        ],
+        study: {
+          plain:
+            'A film driven by scrolling. Every part of the watch is separate, the light and materials are those of a photograph, and the hands follow the viewer’s time.',
+          steps: [
+            ['Open it', 'The watch shows your own time at once. Turn on the sound and it ticks.'],
+            [
+              'Scroll',
+              'It comes apart, then is built again: the movement, the dial, the hands, the case.',
+            ],
+            [
+              'Pick a strap',
+              'It ends on three straps and a sample order. The brand is fictional, nothing is for sale.',
+            ],
+          ],
+          flow: [
+            { label: 'Model', note: '90 parts' },
+            { label: 'Frames', note: 'Rendered in Blender' },
+            { label: 'Browser', note: 'Movement, hands and sound' },
+          ],
+          decisions: [
+            [
+              'Light of a photograph',
+              'The frames are rendered in advance, and the browser lays them on the moving parts. So metal and leather look real at any scrolling speed.',
+            ],
+            [
+              'The hands are live',
+              'They are not in the rendered frames: the browser draws them by the viewer’s own clock.',
+            ],
+            [
+              'It loads in pieces',
+              'About a megabyte and a half is enough to start. The rest arrives as you scroll.',
+            ],
+          ],
+        },
+      },
+      uk: {
+        name: 'aureval',
+        title: ['Фільм про годинник', 'з 90 деталей.'],
+        line: 'Фільм, який гортають: годинник Aureval розбирається на 90 деталей, збирається знову й показує ваш час. Марка вигадана, це концепт студії.',
+        stage: '',
+        problem:
+          'Дорогу річ складно показати на сторінці: фотографії стоять на місці, а звичайна 3D-модель схожа на іграшку.',
+        built:
+          'Фільм, яким керує прокрутка. Кожна деталь годинника окрема, світло й матеріали як на фотографії, а стрілки йдуть за часом глядача.',
+        proof: [
+          ['Деталі, і кожна рухається окремо', '90'],
+          ['Розділів від головної платини до корпуса', '16'],
+          ['Кадрів зі світлом фотографії для кожної форми екрана', '292'],
+        ],
+        numbers: [
+          ['90', 'Деталі, і кожна рухається окремо'],
+          ['16', 'Розділів від головної платини до корпуса'],
+          ['292', 'Кадрів зі світлом фотографії для кожної форми екрана'],
+        ],
+        facts: [
+          ['Стек', 'Three.js, Blender'],
+          ['Де працює', 'У браузері, без застосунку'],
+          ['Підходить для', 'Запуску товару, презентацій, рекламних сторінок'],
+        ],
+        study: {
+          plain:
+            'Фільм, яким керує прокрутка. Кожна деталь годинника окрема, світло й матеріали як на фотографії, а стрілки йдуть за часом глядача.',
+          steps: [
+            ['Відкрийте', 'Годинник одразу показує ваш час. Увімкніть звук, і він цокає.'],
+            [
+              'Гортайте',
+              'Він розбирається на деталі, а тоді збирається знову: механізм, циферблат, стрілки, корпус.',
+            ],
+            [
+              'Виберіть ремінець',
+              'Наприкінці три ремінці й приклад замовлення. Марка вигадана, нічого не продається.',
+            ],
+          ],
+          flow: [
+            { label: 'Модель', note: '90 деталей' },
+            { label: 'Кадри', note: 'Прораховані в Blender' },
+            { label: 'Браузер', note: 'Рух, стрілки й звук' },
+          ],
+          decisions: [
+            [
+              'Світло як на фотографії',
+              'Кадри прораховано заздалегідь, а браузер накладає їх на рухомі деталі. Тому метал і шкіра виглядають справжніми, хоч як швидко гортати.',
+            ],
+            [
+              'Стрілки живі',
+              'Їх немає на прорахованих кадрах: браузер малює їх за годинником глядача.',
+            ],
+            [
+              'Вантажиться частинами',
+              'Щоб почати, досить близько півтора мегабайта. Решта приходить, коли гортаєте далі.',
+            ],
+          ],
+        },
+      },
+    },
+  },
+  {
     slug: 'agent-dashboard',
+    film: '/v/office',
+    short: { en: 'AI agents’ office', uk: 'Офіс ШІ-агентів' },
     kind: 'live',
     demo: 'https://office.btwstudio.dev',
     repo: 'https://github.com/btw-hash/agent-dashboard',
@@ -168,6 +307,8 @@ export const projects: Project[] = [
   },
   {
     slug: 'crm-pro',
+    film: '/v/crmx',
+    short: { en: 'Sales CRM', uk: 'CRM для продажів' },
     kind: 'live',
     demo: 'https://crm-pro.btwstudio.dev',
     repo: 'https://github.com/btw-hash/crm-pro',
@@ -314,139 +455,81 @@ export const projects: Project[] = [
   },
   {
     slug: 'nox',
+    film: '/v/nox.{lang}',
+    short: {
+      en: 'Personal assistant',
+      uk: 'Особистий асистент',
+    },
     kind: 'private',
-    repo: 'https://github.com/btw-hash/nox',
     video: true,
     poster: 'nox.webp',
     onStage: true,
-    tour: {
-      file: 'nox-tour-en',
-      label: {
-        en: 'The whole app in two and a half minutes, with the interface switched to English for the recording. Demo data; chat replies are replayed from a script.',
-        uk: 'Увесь застосунок за дві з половиною хвилини, інтерфейс для запису перемкнено на англійську. Демо-дані; відповіді чату відтворено зі сценарію.',
-      },
-    },
-    clips: [
-      {
-        file: 'nox-chat',
-        label: {
-          en: 'Chat: an answer with its steps, a result card, search across conversations',
-          uk: 'Чат: відповідь із кроками, картка результату, пошук у всіх розмовах',
-        },
-      },
-      {
-        file: 'nox-events',
-        label: {
-          en: 'Events: signals grouped by source, read on sight, archived with a swipe',
-          uk: 'Події: сигнали згруповані за джерелом, прочитане зникає саме, свайп прибирає в архів',
-        },
-      },
-      {
-        file: 'nox-watchdog',
-        label: {
-          en: 'Watchdog: one alert per outage, false alarms swallowed with a diagnosis',
-          uk: 'Сторож: одна тривога на відключення, хибні тривоги заглушено з діагнозом',
-        },
-      },
-      {
-        file: 'nox-tasks',
-        label: {
-          en: 'Tasks and projects: today, deadlines, progress per project',
-          uk: 'Задачі та проєкти: сьогодні, дедлайни, прогрес за проєктами',
-        },
-      },
-      {
-        file: 'nox-planner',
-        label: {
-          en: 'Planner: counters, checklists, a study journal, unfinished items carried over',
-          uk: 'Щоденник: лічильники, списки, журнал навчання, незроблене переноситься саме',
-        },
-      },
-      {
-        file: 'nox-money',
-        label: {
-          en: 'Finances: shared recurring payments, who pays, what is overdue',
-          uk: 'Фінанси: спільні регулярні платежі, хто платить, що прострочено',
-        },
-      },
-      {
-        file: 'nox-home',
-        label: {
-          en: 'Home: the power schedule, devices, the server and model limits',
-          uk: 'Дім: графік світла, пристрої, сервер і ліміти моделі',
-        },
-      },
-      {
-        file: 'nox-mail',
-        label: {
-          en: 'Mail: what matters first, phishing quarantined, the reason for each verdict',
-          uk: 'Пошта: важливе зверху, фішинг у карантині, причина кожного рішення',
-        },
-      },
-      {
-        file: 'nox-news',
-        label: {
-          en: 'News: a feed by topic with a short summary of each item',
-          uk: 'Новини: стрічка за темами з коротким переказом кожної',
-        },
-      },
-      {
-        file: 'nox-content',
-        label: {
-          en: 'Content: drafts and scheduled posts for a Telegram channel',
-          uk: 'Контент: чернетки та заплановані пости для Telegram-каналу',
-        },
-      },
-    ],
     text: {
       en: {
         name: 'nox',
         title: ['A personal assistant', 'in daily use.'],
-        line: 'A Telegram bot, an Android app and a background agent on a self-hosted server. It has run every day since April 2026.',
-        stage:
-          'A personal assistant in daily use: chat, events, a server watchdog and a planner in one phone app. Recorded on demo data.',
+        line: 'One phone app for the day: the power schedule, the devices at home, events and a diary, with a bot in Telegram beside it. In use every day since April 2026.',
+        stage: '',
         problem:
-          'Tasks, mail, client replies and server alerts arrive in different places, and most assistants are demos that nobody uses a month later.',
+          'The power schedule, the TV, the vacuum, letters and tasks each live in an app of their own, and most assistants are demos that nobody opens a month later.',
         built:
-          'One assistant reachable from a chat and a phone app. Incoming signals become cards with one notification per batch. A watchdog monitors the server it runs on: one outage produces one alert, and a narrow set of repairs happens without a human.',
+          'One app built like a device with real keys. It shows what matters now, runs the things at home and gathers signals into one short list. The same assistant answers in Telegram.',
         proof: [
           ['In daily use since', 'April 2026'],
           ['Releases shipped through pull requests', '60'],
           ['Side effects', 'smoke-tested against the live system'],
         ],
-        proofNote:
-          'The recordings use a fictional owner and seeded data; the app is used in Ukrainian, and its interface was switched to English for the recordings.',
+        proofNote: 'The screens in the recording show made-up data.',
+        numbers: [
+          ['60', 'Releases shipped through pull requests'],
+          ['April 2026', 'In daily use since'],
+          ['Checked live', 'Side effects are smoke-tested against the running system'],
+        ],
         facts: [
           ['Built with', 'TypeScript, grammY, SQLite, Claude Agent SDK'],
           ['Clients', 'Telegram, Android with over-the-air updates'],
-          ['Code', 'Private; the showcase repository describes the design'],
+          ['Code', 'Private'],
         ],
         study: {
           plain:
-            'One assistant for the small things that eat a day: tasks, mail that needs an answer, client messages, and the health of the server it runs on. It lives in Telegram and in a phone app, and it has been in daily use since April 2026.',
+            'One assistant for the small things that eat a day: when the power goes off, what is on at home, what came in and what is left to do.',
           steps: [
             [
-              'Talk to it',
-              'Ask in chat or by voice. The answer shows the steps it took and a result card.',
+              'See the day on one dial',
+              'When the power is on, when it goes off and how long is left. Press a part of the dial to read its hours.',
             ],
             [
-              'Let it sort the noise',
-              'Incoming signals arrive as grouped cards, one notification per batch.',
+              'Run the home from one screen',
+              'TV, volume, fans and the vacuum. Every key answers at once and shows whether the command got through.',
             ],
             [
-              'Let it watch the server',
-              'One outage gives one alert. A short list of repairs it carries out by itself.',
+              'Clear events and tasks',
+              'Signals are grouped by source, one notification per batch. The tasks of the day are one tap away.',
             ],
           ],
           flow: [
-            { label: 'Clients', note: 'Telegram bot and an Android app' },
-            { label: 'API', note: 'One door for every client' },
-            { label: 'Core', note: 'Tasks, mail, events, planner' },
-            { label: 'Memory and model', note: 'SQLite for state, Claude for reasoning' },
-            { label: 'Watchdog', note: 'On a schedule: checks the server, repairs a narrow list' },
+            {
+              label: 'Clients',
+              note: 'Telegram bot and an Android app',
+            },
+            {
+              label: 'API',
+              note: 'One door for every client',
+            },
+            {
+              label: 'Core',
+              note: 'Power, home, events, diary',
+            },
+            {
+              label: 'Memory and model',
+              note: 'SQLite for state, Claude for reasoning',
+            },
           ],
-          flowNote: 'Speech is transcribed locally on a GPU before it reaches the model.',
           decisions: [
+            [
+              'Keys that look like keys',
+              'A key goes down, lights up while the command is on its way and shows the result. You never press twice to make sure.',
+            ],
             [
               'One alert per outage',
               'While the server is known to be down, alerts about everything that depends on it are held back.',
@@ -454,10 +537,6 @@ export const projects: Project[] = [
             [
               'Repairs are a short, named list',
               'It may restart one named container. Anything wider waits for a person.',
-            ],
-            [
-              'Unused features get deleted',
-              'A usage audit over the full history retired ten modules that nobody opened.',
             ],
             [
               'The interface updates without reinstalling',
@@ -469,61 +548,75 @@ export const projects: Project[] = [
       uk: {
         name: 'nox',
         title: ['Особистий асистент', 'у щоденній роботі.'],
-        line: 'Telegram-бот, застосунок для Android і фоновий агент на власному сервері. Працює щодня з квітня 2026 року.',
-        stage:
-          'Особистий асистент у щоденній роботі: чат, події, сторож сервера і щоденник в одному застосунку. Записано на демо-даних.',
+        line: 'Один застосунок на весь день: графік світла, пристрої вдома, події та щоденник, а поруч бот у Telegram. Працює щодня з квітня 2026 року.',
+        stage: '',
         problem:
-          'Завдання, пошта, відповіді клієнтів і тривоги сервера приходять у різні місця, а більшість асистентів — це демо, яким за місяць ніхто не користується.',
+          'Графік світла, телевізор, пилосос, листи й справи живуть кожен у своєму застосунку, а більшість асистентів за місяць ніхто не відкриває.',
         built:
-          'Один асистент, доступний із чату та з телефона. Вхідні сигнали стають картками з одним сповіщенням на пачку. Сторож стежить за сервером, на якому працює: одне відключення дає одну тривогу, а вузький набір ремонтів виконується без людини.',
+          'Один застосунок, зроблений як прилад зі справжніми клавішами. Показує головне на зараз, керує речами вдома й збирає сигнали в короткий список. Той самий асистент відповідає в Telegram.',
         proof: [
           ['У щоденній роботі з', 'квітня 2026'],
           ['Релізи через pull request', '60'],
           ['Побічні дії', 'перевірені на живій системі'],
         ],
-        proofNote: 'Записи зроблено на вигаданому власникові та демо-даних.',
+        proofNote: 'На екранах у відео вигадані дані.',
+        numbers: [
+          ['60', 'Релізів через pull request'],
+          ['Квітень 2026', 'Відколи в щоденній роботі'],
+          ['Перевірено наживо', 'Побічні дії перевіряємо на живій системі'],
+        ],
         facts: [
           ['Стек', 'TypeScript, grammY, SQLite, Claude Agent SDK'],
           ['Клієнти', 'Telegram, Android з оновленням без перевстановлення'],
-          ['Код', 'Приватний; архітектуру описано в репозиторії-вітрині'],
+          ['Код', 'Закритий'],
         ],
         study: {
           plain:
-            'Один асистент для дрібниць, що з’їдають день: задачі, листи, які чекають відповіді, повідомлення клієнтів і стан сервера, на якому він сам працює. Живе в Telegram і в застосунку на телефоні, у щоденній роботі з квітня 2026 року.',
+            'Один асистент для дрібниць, що з’їдають день: коли вимкнуть світло, що ввімкнено вдома, що прийшло й що ще зробити.',
           steps: [
             [
-              'Поговоріть з ним',
-              'Запитайте в чаті або голосом. У відповіді видно кроки, які він зробив, і картку результату.',
+              'Бачте весь день на циферблаті',
+              'Коли світло є, коли його вимкнуть і скільки лишилось. Натисніть на частину кола, щоб прочитати години.',
             ],
             [
-              'Дайте йому розібрати шум',
-              'Вхідні сигнали приходять згрупованими картками, одне сповіщення на пачку.',
+              'Керуйте домом з одного екрана',
+              'Телевізор, гучність, вентилятори й пилосос. Кожна клавіша відповідає одразу й показує, чи дійшла команда.',
             ],
             [
-              'Дайте йому стежити за сервером',
-              'Одне відключення — одна тривога. Короткий перелік ремонтів він виконує сам.',
+              'Розбирайте події та справи',
+              'Сигнали зібрано за джерелом, одне сповіщення на пачку. Справи на день за один дотик.',
             ],
           ],
           flow: [
-            { label: 'Клієнти', note: 'Telegram-бот і застосунок для Android' },
-            { label: 'API', note: 'Одні двері для всіх клієнтів' },
-            { label: 'Ядро', note: 'Задачі, пошта, події, щоденник' },
-            { label: 'Пам’ять і модель', note: 'SQLite для стану, Claude для міркувань' },
-            { label: 'Сторож', note: 'За розкладом: перевіряє сервер, лагодить вузький перелік' },
+            {
+              label: 'Клієнти',
+              note: 'Telegram-бот і застосунок для Android',
+            },
+            {
+              label: 'API',
+              note: 'Одні двері для всіх клієнтів',
+            },
+            {
+              label: 'Ядро',
+              note: 'Світло, дім, події, щоденник',
+            },
+            {
+              label: 'Пам’ять і модель',
+              note: 'SQLite для стану, Claude для міркувань',
+            },
           ],
-          flowNote: 'Мовлення розпізнається локально на відеокарті, перш ніж потрапити до моделі.',
           decisions: [
+            [
+              'Клавіші, схожі на клавіші',
+              'Клавіша опускається, світиться, поки команда йде, і показує результат. Не треба тиснути вдруге, щоб упевнитись.',
+            ],
             [
               'Одна тривога на відключення',
               'Поки відомо, що сервер лежить, тривоги про все залежне від нього притримуються.',
             ],
             [
-              'Ремонти — короткий іменований перелік',
+              'Ремонти: короткий іменований перелік',
               'Він може перезапустити один названий контейнер. Усе ширше чекає на людину.',
-            ],
-            [
-              'Непотрібні функції видаляються',
-              'Аудит використання за всю історію прибрав десять модулів, які ніхто не відкривав.',
             ],
             [
               'Інтерфейс оновлюється без перевстановлення',
@@ -536,6 +629,8 @@ export const projects: Project[] = [
   },
   {
     slug: 'citewise',
+    film: '/v/citex',
+    short: { en: 'Answers from documents', uk: 'Відповіді з документів' },
     kind: 'live',
     demo: 'https://citewise.btwstudio.dev',
     repo: 'https://github.com/btw-hash/citewise',
@@ -697,6 +792,8 @@ export const projects: Project[] = [
   },
   {
     slug: 'docfields',
+    film: '/v/docx',
+    short: { en: 'Invoices, checked', uk: 'Рахунки без помилок' },
     kind: 'live',
     demo: 'https://docfields.btwstudio.dev',
     repo: 'https://github.com/btw-hash/docfields',
@@ -848,6 +945,8 @@ export const projects: Project[] = [
   },
   {
     slug: 'vault-research-agent',
+    film: '/v/vault.{lang}',
+    short: { en: 'Several agents, one answer', uk: 'Кілька агентів, одна відповідь' },
     kind: 'code',
     repo: 'https://github.com/btw-hash/vault-research-agent',
     video: true,
@@ -867,6 +966,11 @@ export const projects: Project[] = [
           ['Evaluation set', '15 questions'],
           ['Judged on', 'groundedness, relevance, completeness'],
           ['Regression gate', 'the run fails below a set score'],
+        ],
+        numbers: [
+          ['15', 'Questions in the set we test the agent with'],
+          ['0.70', 'Below this score the answer is rewritten'],
+          ['3', 'Scores from the judge: groundedness, relevance, completeness'],
         ],
         facts: [
           ['Built with', 'TypeScript, Claude, Model Context Protocol'],
@@ -927,6 +1031,11 @@ export const projects: Project[] = [
           ['Критерії судді', 'обґрунтованість, доречність, повнота'],
           ['Регресійний поріг', 'прогін падає нижче заданої оцінки'],
         ],
+        numbers: [
+          ['15', 'Запитань у наборі, яким перевіряємо агента'],
+          ['0,70', 'Нижче цієї оцінки відповідь переписується'],
+          ['3', 'Оцінки ставить суддя: обґрунтованість, доречність, повнота'],
+        ],
         facts: [
           ['Стек', 'TypeScript, Claude, Model Context Protocol'],
           ['Запуск', 'Інструмент командного рядка; демо-сховище в комплекті'],
@@ -975,154 +1084,9 @@ export const projects: Project[] = [
     },
   },
   {
-    slug: 'ua-mcp',
-    kind: 'code',
-    repo: 'https://github.com/btw-hash/ua-mcp',
-    video: true,
-    poster: 'ua-mcp.webp',
-    onStage: false,
-    text: {
-      en: {
-        name: 'ua-mcp',
-        title: ['Ask the post and the bank', 'in plain words.'],
-        line: 'One connector that lets an AI assistant track parcels, find a branch, price a delivery and read a bank statement across Nova Poshta, Ukrposhta and Monobank.',
-        stage: '',
-        problem:
-          'An assistant that can call a delivery or banking API still fails on the question a person asks. "How much to send two kilos from Kyiv to Odesa" takes four calls and internal ids the user never sees.',
-        built:
-          'A server for the Model Context Protocol with seven tools shaped around questions: where the parcel is, which branch is open, what delivery costs and when it arrives, what was spent. Every tool only reads; nothing creates a waybill or moves money.',
-        proof: [
-          ['Tool choice', '23 of 23 test questions'],
-          ['Live check', '5 calls to the real services pass'],
-          ['Writes', 'none, by design'],
-        ],
-        proofNote:
-          'The 23 questions and the tool descriptions were written by the same person, so that score is a regression check, not a field measurement. The Ukrposhta and personal Monobank tools are tested on saved answers only: no live token was used.',
-        facts: [
-          ['Built with', 'TypeScript, Model Context Protocol SDK'],
-          ['Runs as', 'A local process next to Claude or any MCP client'],
-          ['Good fit for', 'Shops, CRMs and support desks that ship in Ukraine'],
-        ],
-        study: {
-          plain:
-            'An AI assistant on its own cannot look up where a parcel is or what was paid yesterday. This connector gives it that ability for three Ukrainian services. You ask in ordinary words, in Ukrainian or English, and the assistant picks the right lookup itself.',
-          steps: [
-            [
-              'Connect it once',
-              'Add the server to Claude or another assistant; three lookups work with no keys at all.',
-            ],
-            [
-              'Ask a normal question',
-              '"Where is parcel 2045…?" or "What does two kilos to Odesa cost?"',
-            ],
-            [
-              'Get a checked answer',
-              'Status, address, price or total comes back as plain numbers, not codes.',
-            ],
-          ],
-          flow: [
-            { label: 'Question', note: 'In Ukrainian, Russian or English' },
-            { label: 'Assistant', note: 'Picks one of seven tools and fills its fields' },
-            { label: 'Connector', note: 'Turns city names into ids, checks limits' },
-            { label: 'Service', note: 'Nova Poshta, Ukrposhta or Monobank' },
-            { label: 'Answer', note: 'Hryvnias and dates, with "not found" said plainly' },
-          ],
-          flowNote:
-            'A tool appears only when it can work: with no keys the assistant sees four tools, and the other three show up when their token is set.',
-          decisions: [
-            [
-              'Questions, not endpoints',
-              'One tool takes two city names and returns price and arrival date; the assistant never carries internal ids between calls.',
-            ],
-            [
-              'Read-only',
-              'No tool can create a waybill or move money, so an assistant can run them without asking each time.',
-            ],
-            [
-              'Limits become advice',
-              'The bank allows one personal request a minute; the connector says "wait a minute" instead of failing.',
-            ],
-            [
-              'The live check earned its place',
-              'Calling the real service caught a bug the saved answers hid: parcel lockers were lost behind a page of branches.',
-            ],
-          ],
-        },
-      },
-      uk: {
-        name: 'ua-mcp',
-        title: ['Питайте пошту й банк', 'звичайними словами.'],
-        line: 'Один конектор, з яким ШІ-асистент відстежує посилки, знаходить відділення, рахує вартість доставки й читає банківську виписку: Нова Пошта, Укрпошта, Monobank.',
-        stage: '',
-        problem:
-          'Асистент, який уміє викликати API доставки чи банку, все одно спотикається на запитанні людини. «Скільки коштує відправити два кілограми з Києва до Одеси» — це чотири виклики й внутрішні ідентифікатори, яких користувач ніколи не бачить.',
-        built:
-          'Сервер для Model Context Protocol із сімома інструментами, побудованими навколо запитань: де посилка, яке відділення працює, скільки коштує доставка й коли вона приїде, на що витрачено гроші. Усі інструменти лише читають; жоден не створює накладну й не переказує гроші.',
-        proof: [
-          ['Вибір інструмента', '23 із 23 тестових запитань'],
-          ['Перевірка наживо', '5 викликів справжніх сервісів проходять'],
-          ['Запис', 'немає, так задумано'],
-        ],
-        proofNote:
-          'Ці 23 запитання й описи інструментів писала одна людина, тож результат є регресійною перевіркою, а не польовим вимірюванням. Інструменти Укрпошти й особистого Monobank перевірено лише на збережених відповідях: справжніх токенів не використовували.',
-        facts: [
-          ['Стек', 'TypeScript, Model Context Protocol SDK'],
-          ['Запуск', 'Локальний процес поруч із Claude чи іншим MCP-клієнтом'],
-          ['Кому підійде', 'Магазинам, CRM і підтримці, що доставляють по Україні'],
-        ],
-        study: {
-          plain:
-            'Сам по собі ШІ-асистент не може подивитися, де посилка чи що вчора списали з картки. Цей конектор дає йому таку можливість для трьох українських сервісів. Ви питаєте звичайними словами, українською чи англійською, а асистент сам обирає потрібний запит.',
-          steps: [
-            [
-              'Під’єднайте один раз',
-              'Додайте сервер до Claude чи іншого асистента; три запити працюють узагалі без ключів.',
-            ],
-            [
-              'Поставте звичайне запитання',
-              '«Де посилка 2045…?» або «Скільки коштує два кілограми до Одеси?»',
-            ],
-            [
-              'Отримайте перевірену відповідь',
-              'Статус, адреса, ціна чи сума повертаються звичайними числами, а не кодами.',
-            ],
-          ],
-          flow: [
-            { label: 'Запитання', note: 'Українською, російською чи англійською' },
-            { label: 'Асистент', note: 'Обирає один із семи інструментів і заповнює поля' },
-            {
-              label: 'Конектор',
-              note: 'Перетворює назви міст на ідентифікатори, перевіряє обмеження',
-            },
-            { label: 'Сервіс', note: 'Нова Пошта, Укрпошта або Monobank' },
-            { label: 'Відповідь', note: 'Гривні й дати, а «не знайдено» сказано прямо' },
-          ],
-          flowNote:
-            'Інструмент з’являється лише тоді, коли може працювати: без ключів асистент бачить чотири інструменти, а решта три додаються разом зі своїм токеном.',
-          decisions: [
-            [
-              'Запитання, а не методи API',
-              'Один інструмент приймає назви двох міст і повертає ціну й дату прибуття; асистент не переносить внутрішні ідентифікатори між викликами.',
-            ],
-            [
-              'Лише читання',
-              'Жоден інструмент не створює накладну й не переказує гроші, тож асистент може викликати їх без запиту щоразу.',
-            ],
-            [
-              'Обмеження стають порадою',
-              'Банк дозволяє один особистий запит на хвилину; конектор каже «зачекайте хвилину», а не падає.',
-            ],
-            [
-              'Перевірка наживо себе виправдала',
-              'Виклик справжнього сервісу виявив помилку, якої не було видно на збережених відповідях: поштомати губилися за сторінкою відділень.',
-            ],
-          ],
-        },
-      },
-    },
-  },
-  {
     slug: 'benchmark-cc',
+    film: '/v/bench.{lang}',
+    short: { en: 'What a setup really gives', uk: 'Скільки дають налаштування' },
     kind: 'code',
     repo: 'https://github.com/btw-hash/benchmark-cc',
     video: true,
@@ -1252,106 +1216,6 @@ export const projects: Project[] = [
       },
     },
   },
-  {
-    slug: 'studio-site-v1',
-    kind: 'live',
-    demo: 'https://v1.btwstudio.dev',
-    repo: 'https://github.com/btw-hash/btw-site',
-    video: false,
-    poster: 'studio-site-v1.webp',
-    onStage: false,
-    text: {
-      en: {
-        name: 'studio-site-v1',
-        title: ['Our previous site,', 'with a 3D scene.'],
-        line: 'The first version of the studio site: a live 3D shape in the hero, editorial layout and two languages. Kept online as an archive.',
-        stage: '',
-        problem:
-          'A studio site that has to stand out among template landing pages without turning into a slow tech demo.',
-        built:
-          'A dark editorial site with a three-dimensional iridescent shape rendered in the browser, motion tuned section by section, case studies and an English and Ukrainian version. It runs in a self-hosted container behind a tunnel.',
-        proof: [
-          ['3D scene', 'rendered live in the browser'],
-          ['Languages', 'English and Ukrainian'],
-          ['Status', 'archived version, still online'],
-        ],
-        facts: [
-          ['Built with', 'Next.js 15, React 19, react-three-fiber, Framer Motion'],
-          ['Runs as', 'A self-hosted container'],
-          ['Good fit for', 'Brand sites and launches that need a visual hook'],
-        ],
-        study: {
-          plain:
-            'The first version of this studio site, kept online as an archive. It bet on a visual hook: a live three-dimensional shape at the top and motion in every section.',
-          steps: [
-            ['Open it', 'The page loads with a 3D shape rendered live in the browser.'],
-            ['Scroll', 'Each section has its own motion.'],
-            ['Switch the language', 'There is an English and a Ukrainian version.'],
-          ],
-          flow: [
-            { label: 'Pages', note: 'Next.js, two languages' },
-            { label: '3D scene', note: 'react-three-fiber, rendered in the browser' },
-            { label: 'Motion', note: 'Framer Motion, tuned per section' },
-            { label: 'Container', note: 'Self-hosted' },
-            { label: 'Tunnel', note: 'A public address without open ports' },
-          ],
-          decisions: [
-            [
-              'Why it was replaced',
-              'The new site leads with recordings of working projects instead of a visual effect.',
-            ],
-            [
-              'Why it stays online',
-              'It is a piece of work in its own right: a 3D scene, motion and two languages.',
-            ],
-          ],
-        },
-      },
-      uk: {
-        name: 'studio-site-v1',
-        title: ['Наш попередній сайт', 'із 3D-сценою.'],
-        line: 'Перша версія сайту студії: жива 3D-фігура на головній, редакційна верстка і дві мови. Залишена онлайн як архів.',
-        stage: '',
-        problem:
-          'Сайт студії має вирізнятися серед шаблонних лендингів і при цьому не перетворитися на повільне техно-демо.',
-        built:
-          'Темний редакційний сайт із тривимірною райдужною фігурою, яку малює браузер, з анімацією, налаштованою для кожного розділу, кейсами та англійською й українською версіями. Працює у власному контейнері за тунелем.',
-        proof: [
-          ['3D-сцена', 'малюється наживо в браузері'],
-          ['Мови', 'англійська та українська'],
-          ['Стан', 'архівна версія, досі онлайн'],
-        ],
-        facts: [
-          ['Стек', 'Next.js 15, React 19, react-three-fiber, Framer Motion'],
-          ['Запуск', 'Власний контейнер'],
-          ['Кому підійде', 'Сайти брендів і запуски, яким потрібен візуальний гачок'],
-        ],
-        study: {
-          plain:
-            'Перша версія сайту студії, збережена онлайн як архів. Вона робила ставку на візуальний гачок: жива тривимірна фігура вгорі та рух у кожній секції.',
-          steps: [
-            ['Відкрийте', 'Сторінка завантажується з 3D-фігурою, яку браузер малює наживо.'],
-            ['Прокрутіть', 'У кожної секції власний рух.'],
-            ['Перемкніть мову', 'Є англійська та українська версії.'],
-          ],
-          flow: [
-            { label: 'Сторінки', note: 'Next.js, дві мови' },
-            { label: '3D-сцена', note: 'react-three-fiber, малюється в браузері' },
-            { label: 'Рух', note: 'Framer Motion, налаштований для кожної секції' },
-            { label: 'Контейнер', note: 'На власному сервері' },
-            { label: 'Тунель', note: 'Публічна адреса без відкритих портів' },
-          ],
-          decisions: [
-            [
-              'Чому його замінили',
-              'Новий сайт починає із записів робочих проєктів, а не з візуального ефекту.',
-            ],
-            ['Чому він лишається онлайн', 'Це самостійна робота: 3D-сцена, рух і дві мови.'],
-          ],
-        },
-      },
-    },
-  },
 ];
 
 export const ui = {
@@ -1360,78 +1224,12 @@ export const ui = {
     siteTitle: 'BTW Studio — AI subcontractor for agencies and studios',
     siteDesc:
       'We build assistants, document automation and agents for agencies and their clients, under the agency brand. Live demos you can open.',
-    tagline: 'White-label AI for agencies',
-    nav: { work: 'Work', method: 'How it works', brief: 'Get a proposal' },
-    hero: ['Your client asked for AI.', 'We build that part.'],
-    sub: 'You sell the project and run the client. We build the assistant, the document automation or the agent and hand it over tested and deployed.',
     cta: {
       label: 'Get a proposal',
       note: 'Scope, timeline and price in one working day.',
     },
-    stageTitle: 'Open what we built and try it yourself',
-    task: {
-      'crm-pro': 'Sales CRM with an assistant',
-      citewise: 'Answers from company documents',
-      docfields: 'Invoices into checked data',
-      'agent-dashboard': 'Live view of AI agents',
-      nox: 'Personal assistant',
-    },
-    stageGroup: 'Project',
-    kind: { live: 'live demo', code: 'open source', private: 'private code' },
-    open: 'Open the demo',
-    code: 'Read the code',
-    how: 'How it was built',
-    benefits: {
-      title: 'Your brand, your client, your invoice',
-      items: [
-        ['Your brand only', 'We work under NDA and never contact your client.'],
-        [
-          'Fixed price before we start',
-          'Scope and price are agreed in writing, so you know your margin on day one.',
-        ],
-        [
-          'Tested and deployed',
-          'A working feature, not a prototype: the tests pass and we have run it live.',
-        ],
-        [
-          'No lock-in to one AI provider',
-          'If prices or quality change, we swap the model without rebuilding the project.',
-        ],
-      ],
-    },
-    compare: {
-      title: 'Three ways to deliver the AI part',
-      cols: ['Subcontract it to us', 'Hire an engineer', 'Buy a ready-made platform'],
-      rows: [
-        [
-          'Start',
-          'As soon as the scope is agreed',
-          'After you find and onboard the person',
-          'The same day',
-        ],
-        [
-          'Cost',
-          'One fixed price for the project',
-          'A salary every month, with or without AI work',
-          'A subscription for as long as the client uses it',
-        ],
-        [
-          'Fit to the task',
-          "Built around the client's task and data",
-          'Whatever one person can build',
-          'What the platform allows',
-        ],
-        [
-          'What stays with you',
-          'The code, in your repository',
-          'The code and a role to keep filled',
-          'An account with the vendor',
-        ],
-      ],
-      note: 'A platform is the right choice for a standard task. Hiring pays off when AI work comes every month. We are for the projects in between.',
-    },
     sample: {
-      link: 'See a sample proposal',
+      example: 'Working example',
       title: ['A sample proposal.', 'This is what you get.'],
       desc: 'What a BTW Studio proposal contains: the task, what we build, what is left out, stages, acceptance and handover.',
       lead: 'You get a document like this within one working day after you write to us. The client and the project below are invented. The structure is the one we use.',
@@ -1490,103 +1288,6 @@ export const ui = {
       ],
       cta: 'Get a proposal for your project',
     },
-    orders: {
-      title: 'See what your client could order',
-      example: 'Working example',
-      note: "Don't see your case? Describe it in two sentences.",
-      items: [
-        {
-          tag: 'Assistant',
-          title: "An assistant on the client's site",
-          text: 'It answers from the price list and company documents, and shows the source of every answer.',
-          slug: 'citewise',
-        },
-        {
-          tag: 'Document automation',
-          title: 'Documents into checked data',
-          text: 'Invoices are read into fields. Every total is re-computed and shown next to the line it came from.',
-          slug: 'docfields',
-        },
-        {
-          tag: 'Agent',
-          title: 'An agent for a routine job',
-          text: 'It works in the background, and the team sees who is working, on what, and who is stuck.',
-          slug: 'agent-dashboard',
-        },
-      ],
-    },
-    steps: {
-      title: 'From your brief to a deployed feature in four steps',
-      note: 'Step one takes a sentence.',
-      items: [
-        [
-          'You send the request',
-          'A sentence is enough. Within one working day you get scope, timeline and price in writing.',
-        ],
-        [
-          'We agree the scope',
-          'What we build and what we leave out is written down first. Half is paid before the start.',
-        ],
-        [
-          'We build and test',
-          'We work in your repository. Every week you get a written report you can forward to your client.',
-        ],
-        [
-          'We hand it over',
-          'All rights to the code pass to your agency. The second half is paid at handover.',
-        ],
-      ],
-    },
-    other: {
-      title: 'Not an agency?',
-      text: 'Product teams hire us for the same work. We build the feature in your repository and leave it with tests and notes your engineers can follow.',
-    },
-    moreWork: 'More of our work',
-    workNote:
-      'These are our own products. We built them so you can test our work before you hire us.',
-    promises: {
-      title: 'Four promises in writing',
-      items: [
-        ['The price holds', 'After we agree on the scope, it does not change.'],
-        [
-          'The deadline is in writing',
-          'If it is at risk, we tell you in advance and name a new date.',
-        ],
-        ['30 days of fixes', 'Any defect found within 30 days of handover is fixed at no cost.'],
-        ['Your client stays yours', 'We never contact your client.'],
-      ],
-    },
-    faq: {
-      more: 'Still have a question?',
-      moreTg: 'Ask us in Telegram',
-      title: 'Questions agencies ask first',
-      items: [
-        [
-          'Who owns the code?',
-          'You do. The code is in your repository from the first day, and after payment all rights to it pass to your agency.',
-        ],
-        [
-          "Where does our client's data go?",
-          'Only to the AI provider we agree on with you. We do not keep client data after the project is handed over.',
-        ],
-        [
-          'How is payment arranged?',
-          'Half after we agree on the scope, half at handover. We invoice your agency, never your client.',
-        ],
-        [
-          'What if the client changes the task midway?',
-          'We estimate the change in writing before any work on it starts.',
-        ],
-        [
-          'Who supports the project after handover?',
-          'Fixes are free for 30 days. After that, support and new features go by a separate written agreement.',
-        ],
-        [
-          'What if you cannot continue mid-project?',
-          'One engineer leads the work and brings in contractors for separate parts. The code is in your repository from the first day, so everything built is already yours. If we cannot continue, we tell you the same day.',
-        ],
-      ],
-    },
     privacy: {
       link: 'Privacy',
       title: 'Privacy',
@@ -1595,11 +1296,11 @@ export const ui = {
       items: [
         [
           'What we receive',
-          'The text of your message, the email or Telegram handle you leave for the reply, the language of the page and the time of sending. The same applies when you write to our Telegram bot.',
+          'The form passes on the text of your message, the email or Telegram handle for the reply, the language of the page and the time of sending. The Telegram bot passes on the same, your public username and the date you name.',
         ],
         [
           'Where it goes',
-          'The message is delivered to us through Telegram, and a copy is kept on our own server. Nobody else gets it.',
+          'Messages from the form and the bot reach us through Telegram, and a copy may be kept on our server. Mail to team@btwstudio.dev passes through the mail services of Cloudflare and Google. We do not sell your data or share it for advertising.',
         ],
         [
           'What we use it for',
@@ -1607,25 +1308,18 @@ export const ui = {
         ],
         [
           'Cookies and counting',
-          'The site sets no cookies. Visits are counted by Cloudflare Web Analytics, which works without cookies. Your address is used for a few minutes to limit repeated sends and is not saved.',
+          'Our code sets no cookies. Your browser remembers the language you pick. The site runs through Cloudflare: that service sees your IP address, may count visits and may set technical cookies for protection. To limit repeated sends, the form holds the IP address in the memory of the server and does not write it down.',
         ],
         [
-          'How to have it deleted',
-          'Reply to our answer or write to the Telegram bot, and we delete your message and contact from the server copy.',
+          'How long we keep it and how to have it deleted',
+          'We keep it until you ask us to delete it. Write to team@btwstudio.dev or to the Telegram bot, and we delete your message and contact from Telegram, the mailbox and the server.',
         ],
       ],
       back: 'Back to the home page',
     },
     brief: {
-      title: 'What do you need built?',
-      promise:
-        'You get a written reply within one working day: what we would build, how long it takes and what it costs.',
-      what: 'What you need',
       whatPh:
         'Our client runs three clinics and wants an assistant on the site that books visits and answers from their price list.',
-      reply: 'Email or Telegram for the reply',
-      replyPh: 'name@yourstudio.com',
-      send: 'Get a proposal',
       sending: 'Sending…',
       sent: {
         title: 'Received. Here is what happens next',
@@ -1637,17 +1331,11 @@ export const ui = {
         urgent: 'Urgent? Write to us in Telegram',
         again: 'Send another message',
       },
-      tg: 'Or write to us in Telegram',
-      data: 'We use your message only to reply to you.',
-      aboutTitle: 'Who you are writing to',
-      about:
-        'BTW Studio works on Eastern European Time (UTC+2, UTC+3 in summer) and replies in English and Ukrainian. Your message goes to the people who build the work.',
       errors: {
-        what: 'Describe what to build in at least a sentence.',
-        reply: 'Leave an email or a messenger handle so we can answer.',
+        what: 'Tell us a little more about the task.',
+        reply: 'Leave an email or a Telegram handle that starts with @, so we can answer.',
         rate: 'Too many messages from this address. Try again in a few minutes.',
-        down: 'The form is not connected right now. Please reach us through GitHub below.',
-        downTg: 'The form is not connected right now. Please use the Telegram link below.',
+        down: 'The form is not working right now. Please write to us in Telegram.',
         fail: 'Could not send. Please try again in a minute.',
       },
     },
@@ -1663,96 +1351,19 @@ export const ui = {
       done: 'Thanks. You will get a written scope, timeline and price within one working day.',
       textOnly: 'I can only read text for now. Paste the brief as a message.',
     },
-    project: {
-      back: 'All work',
-      problem: 'The problem',
-      built: 'What we built',
-      proof: 'How we know it works',
-      next: 'Next',
-      cta: 'Need something like this? Send a brief',
-      plain: 'In plain words',
-      steps: 'How it works',
-      hood: 'Under the hood',
-      decisions: 'Decisions and why',
-      or: 'or',
-    },
-    footer: { rights: 'BTW Studio', github: 'GitHub' },
-    notFound: { title: 'This page does not exist.', back: 'Back to the work' },
-    langName: 'Українською',
-    theme: 'Dark theme',
+    notFound: { title: 'This page does not exist.', back: 'To the home page' },
   },
   uk: {
     htmlLang: 'uk',
     siteTitle: 'BTW Studio — ШІ-субпідрядник для агенцій і студій',
     siteDesc:
       'Робимо асистентів, обробку документів і агентів для агенцій та їхніх клієнтів, під брендом агенції. Живі демо, які можна відкрити.',
-    tagline: 'ШІ під брендом вашої агенції',
-    nav: { work: 'Роботи', method: 'Як це працює', brief: 'Отримати пропозицію' },
-    hero: ['Клієнт попросив ШІ.', 'Цю частину зробимо ми.'],
-    sub: 'Ви продаєте проєкт і ведете клієнта. Ми робимо асистента, обробку документів чи агента й передаємо вам протестованим і розгорнутим.',
     cta: {
       label: 'Отримати пропозицію',
       note: 'Обсяг, термін і ціна за один робочий день.',
     },
-    stageTitle: 'Відкрийте те, що ми зробили, і спробуйте самі',
-    task: {
-      'crm-pro': 'CRM для продажів з асистентом',
-      citewise: 'Відповіді за документами компанії',
-      docfields: 'Рахунки в перевірені дані',
-      'agent-dashboard': 'ШІ-агенти в реальному часі',
-      nox: 'Особистий асистент',
-    },
-    stageGroup: 'Проєкт',
-    kind: { live: 'живе демо', code: 'відкритий код', private: 'приватний код' },
-    open: 'Відкрити демо',
-    code: 'Переглянути код',
-    how: 'Як це зроблено',
-    benefits: {
-      title: 'Ваш бренд, ваш клієнт, ваш рахунок',
-      items: [
-        ['Лише ваш бренд', 'Працюємо з NDA і ніколи не пишемо вашому клієнтові.'],
-        [
-          'Фіксована ціна до старту',
-          'Обсяг і ціну погоджуємо письмово, тож свою маржу ви знаєте з першого дня.',
-        ],
-        [
-          'Протестовано й розгорнуто',
-          'Робоча функція, а не прототип: тести проходять, і ми запустили її наживо.',
-        ],
-        [
-          "Без прив'язки до одного постачальника ШІ",
-          'Якщо зміняться ціни чи якість, модель замінюємо без переробки проєкту.',
-        ],
-      ],
-    },
-    compare: {
-      title: 'Три способи зробити ШІ-частину',
-      cols: ['Передати нам', 'Найняти інженера', 'Купити готову платформу'],
-      rows: [
-        ['Старт', 'Щойно погоджено обсяг', 'Після пошуку й адаптації людини', 'Того ж дня'],
-        [
-          'Вартість',
-          'Одна фіксована ціна за проєкт',
-          'Зарплата щомісяця, є ШІ-робота чи ні',
-          'Підписка, доки клієнт користується',
-        ],
-        [
-          'Відповідність завданню',
-          'Зроблено під завдання й дані клієнта',
-          'Те, що вміє одна людина',
-          'Те, що дозволяє платформа',
-        ],
-        [
-          'Що лишається у вас',
-          'Код у вашому репозиторії',
-          'Код і посада, яку треба закривати',
-          'Обліковий запис у постачальника',
-        ],
-      ],
-      note: 'Платформа підходить для типового завдання. Найм виправданий, коли ШІ-робота є щомісяця. Ми робимо проєкти між цими двома випадками.',
-    },
     sample: {
-      link: 'Подивитися зразок пропозиції',
+      example: 'Робочий приклад',
       title: ['Зразок пропозиції.', 'Ось що ви отримаєте.'],
       desc: 'Що містить пропозиція BTW Studio: завдання, що ми робимо, що лишається поза межами, етапи, приймання й передача.',
       lead: 'Такий документ ви отримаєте протягом одного робочого дня після того, як напишете нам. Клієнт і проєкт нижче вигадані. Структура та сама, якою ми користуємося.',
@@ -1811,106 +1422,6 @@ export const ui = {
       ],
       cta: 'Отримати пропозицію для вашого проєкту',
     },
-    orders: {
-      title: 'Подивіться, що міг би замовити ваш клієнт',
-      example: 'Робочий приклад',
-      note: 'Не знайшли свій випадок? Опишіть його двома реченнями.',
-      items: [
-        {
-          tag: 'Асистент',
-          title: 'Асистент на сайті клієнта',
-          text: 'Відповідає за прайсом і документами компанії та показує джерело кожної відповіді.',
-          slug: 'citewise',
-        },
-        {
-          tag: 'Обробка документів',
-          title: 'Документи в перевірені дані',
-          text: 'Рахунки зчитуються в поля. Кожен підсумок перераховано й показано поруч із рядком-джерелом.',
-          slug: 'docfields',
-        },
-        {
-          tag: 'Агент',
-          title: 'Агент для рутинної роботи',
-          text: 'Працює у фоні, а команда бачить, хто працює, над чим і хто завис.',
-          slug: 'agent-dashboard',
-        },
-      ],
-    },
-    steps: {
-      title: 'Від вашого запиту до розгорнутої функції за чотири кроки',
-      note: 'Для першого кроку досить одного речення.',
-      items: [
-        [
-          'Ви надсилаєте запит',
-          'Досить одного речення. Протягом робочого дня отримаєте обсяг, термін і ціну письмово.',
-        ],
-        [
-          'Погоджуємо обсяг',
-          'Що будуємо і що лишаємо поза межами, записуємо спершу. Половину сплачуєте до старту.',
-        ],
-        [
-          'Будуємо й тестуємо',
-          'Працюємо у вашому репозиторії. Щотижня ви отримуєте письмовий звіт, який можна переслати клієнтові.',
-        ],
-        [
-          'Передаємо вам',
-          'Усі права на код переходять вашій агенції. Другу половину сплачуєте під час передачі.',
-        ],
-      ],
-    },
-    other: {
-      title: 'Ви не агенція?',
-      text: 'Продуктові команди замовляють у нас ту саму роботу. Робимо функцію у вашому репозиторії й залишаємо її з тестами та нотатками, зрозумілими вашим інженерам.',
-    },
-    moreWork: 'Інші наші роботи',
-    workNote:
-      'Це наші власні продукти. Ми зробили їх, щоб ви могли перевірити нашу роботу до замовлення.',
-    promises: {
-      title: 'Чотири письмові обіцянки',
-      items: [
-        ['Ціна не змінюється', 'Після погодження обсягу вона лишається тією самою.'],
-        [
-          'Термін зафіксовано письмово',
-          'Якщо він під загрозою, попереджаємо заздалегідь і називаємо нову дату.',
-        ],
-        [
-          '30 днів виправлень',
-          'Будь-який дефект, знайдений протягом 30 днів після передачі, виправляємо безкоштовно.',
-        ],
-        ['Ваш клієнт лишається вашим', 'Ми ніколи не пишемо вашому клієнтові.'],
-      ],
-    },
-    faq: {
-      more: 'Лишилося запитання?',
-      moreTg: 'Запитайте в Telegram',
-      title: 'Що агенції питають насамперед',
-      items: [
-        [
-          'Кому належить код?',
-          'Вам. Код від першого дня лежить у вашому репозиторії, а після оплати всі права на нього переходять вашій агенції.',
-        ],
-        [
-          'Куди потрапляють дані нашого клієнта?',
-          'Лише до постачальника ШІ, якого ми погодили з вами. Після передачі проєкту ми не зберігаємо дані клієнта.',
-        ],
-        [
-          'Як відбувається оплата?',
-          'Половина після погодження обсягу, половина під час передачі. Рахунок виставляємо вашій агенції, а не клієнтові.',
-        ],
-        [
-          'Що, як клієнт змінить завдання посеред роботи?',
-          'Зміну оцінюємо письмово до початку роботи над нею.',
-        ],
-        [
-          'Хто підтримує проєкт після передачі?',
-          'Виправлення безкоштовні 30 днів. Далі підтримка й нові функції йдуть за окремою письмовою домовленістю.',
-        ],
-        [
-          'Що, як ви не зможете продовжити посеред проєкту?',
-          'Роботу веде один інженер і залучає підрядників на окремі частини. Код від першого дня лежить у вашому репозиторії, тож усе зроблене вже ваше. Якщо ми не можемо продовжити, повідомляємо того ж дня.',
-        ],
-      ],
-    },
     privacy: {
       link: 'Конфіденційність',
       title: 'Конфіденційність',
@@ -1919,11 +1430,11 @@ export const ui = {
       items: [
         [
           'Що ми отримуємо',
-          'Текст вашого повідомлення, пошту або нік у Telegram для відповіді, мову сторінки й час надсилання. Те саме стосується повідомлень нашому Telegram-боту.',
+          'Форма передає текст повідомлення, пошту або нік у Telegram для відповіді, мову сторінки й час надсилання. Telegram-бот передає те саме, ваш публічний нік і термін, який ви назвете.',
         ],
         [
           'Куди це потрапляє',
-          'Повідомлення надходить до нас через Telegram, а копія зберігається на нашому власному сервері. Більше ніхто його не отримує.',
+          'Повідомлення з форми й бота приходять до нас через Telegram, а копія може зберігатися на нашому сервері. Листи на team@btwstudio.dev проходять через поштові сервіси Cloudflare і Google. Ми не продаємо ваші дані й не передаємо їх для реклами.',
         ],
         [
           'Для чого ми це використовуємо',
@@ -1931,25 +1442,18 @@ export const ui = {
         ],
         [
           'Cookies і лічильник',
-          'Сайт не ставить cookies. Відвідування рахує Cloudflare Web Analytics, який працює без cookies. Вашу адресу використовуємо кілька хвилин, щоб обмежити повторні надсилання, і не зберігаємо.',
+          'Наш код не ставить cookies. Вибрану мову запам’ятовує ваш браузер. Сайт працює через Cloudflare: цей сервіс бачить вашу IP-адресу, може рахувати відвідування і ставити технічні cookies для захисту. Щоб обмежити повторні надсилання, форма тримає IP-адресу в пам’яті сервера й не записує її.',
         ],
         [
-          'Як це видалити',
-          'Дайте відповідь на наш лист або напишіть Telegram-боту, і ми видалимо ваше повідомлення та контакт із копії на сервері.',
+          'Скільки зберігаємо і як видалити',
+          'Зберігаємо, доки ви не попросите видалити. Напишіть на team@btwstudio.dev або Telegram-боту, і ми видалимо ваше повідомлення та контакт із Telegram, пошти й сервера.',
         ],
       ],
       back: 'Повернутися на головну',
     },
     brief: {
-      title: 'Що вам потрібно зробити?',
-      promise:
-        'Протягом робочого дня ви отримаєте письмову відповідь: що ми зробимо, скільки це триватиме і скільки коштуватиме.',
-      what: 'Що вам потрібно',
       whatPh:
         'Наш клієнт має три клініки і хоче асистента на сайті, який записує на прийом і відповідає за прайсом.',
-      reply: 'Email або Telegram для відповіді',
-      replyPh: 'name@yourstudio.com',
-      send: 'Отримати пропозицію',
       sending: 'Надсилаємо…',
       sent: {
         title: 'Отримали. Ось що буде далі',
@@ -1961,17 +1465,11 @@ export const ui = {
         urgent: 'Терміново? Напишіть нам у Telegram',
         again: 'Надіслати ще одне повідомлення',
       },
-      tg: 'Або напишіть нам у Telegram',
-      data: 'Ваше повідомлення використовуємо лише для відповіді вам.',
-      aboutTitle: 'Кому ви пишете',
-      about:
-        'BTW Studio працює за східноєвропейським часом (UTC+2, влітку UTC+3) і відповідає англійською та українською. Ваше повідомлення читають ті, хто виконує роботу.',
       errors: {
-        what: 'Опишіть завдання хоча б одним реченням.',
-        reply: 'Залиште пошту або нік у месенджері, щоб ми могли відповісти.',
+        what: 'Розкажіть про задачу трохи докладніше.',
+        reply: 'Залиште пошту або нік у Telegram, що починається з @, щоб ми могли відповісти.',
         rate: 'Забагато повідомлень із цієї адреси. Спробуйте за кілька хвилин.',
-        down: "Форма зараз не під'єднана. Напишіть нам через GitHub нижче.",
-        downTg: "Форма зараз не під'єднана. Скористайтеся посиланням на Telegram нижче.",
+        down: 'Форма зараз не працює. Напишіть нам, будь ласка, у Telegram.',
         fail: 'Не вдалося надіслати. Спробуйте ще раз за хвилину.',
       },
     },
@@ -1987,25 +1485,15 @@ export const ui = {
       done: 'Дякуємо. Письмову оцінку з обсягом, терміном і ціною ви отримаєте протягом робочого дня.',
       textOnly: 'Поки що я читаю лише текст. Вставте бриф повідомленням.',
     },
-    project: {
-      back: 'Усі роботи',
-      problem: 'Проблема',
-      built: 'Що ми зробили',
-      proof: 'Звідки відомо, що це працює',
-      next: 'Далі',
-      cta: 'Потрібне щось подібне? Надішліть бриф',
-      plain: 'Простими словами',
-      steps: 'Як це працює',
-      hood: 'Як це влаштовано',
-      decisions: 'Рішення і чому',
-      or: 'або',
-    },
-    footer: { rights: 'BTW Studio', github: 'GitHub' },
-    notFound: { title: 'Такої сторінки немає.', back: 'Повернутися до робіт' },
-    langName: 'English',
-    theme: 'Темна тема',
+    notFound: { title: 'Такої сторінки немає.', back: 'На головну' },
   },
 } as const;
+
+/** The studio's mail address. While it is empty, the page offers the form and Telegram only. */
+export const MAIL = 'team@btwstudio.dev';
+
+/** The bot that takes briefs in Telegram; the running bot's own name wins when it is known. */
+export const BOT = 'btw_dev_bot';
 
 export type Ui = (typeof ui)[Lang];
 

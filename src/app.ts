@@ -17,6 +17,7 @@ import {
   renderProject,
   renderSample,
   renderSitemap,
+  renderTerms,
 } from './render.js';
 
 const CSP = [
@@ -85,8 +86,8 @@ export function createApp(
     express.static(join(root, 'public'), {
       maxAge: '1h',
       setHeaders(res, file) {
-        // media, styles and scripts carry a per-deploy version in the URL; a changed font gets a new name
-        if (/[\\/](media|fonts)[\\/]|\.(css|js)$/.test(file)) {
+        // media, styles and scripts carry a per-deploy version in the URL; a changed font or film gets a new name
+        if (/[\\/](media|fonts)[\\/]|[\\/]film[\\/].*\.webp$|\.(css|js)$/.test(file)) {
           res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
         }
       },
@@ -130,18 +131,25 @@ export function createApp(
       res.type('html').send(renderHome(lang, options.site?.botUsername));
     });
     app.get(`${base}/privacy`, (_req, res) => {
-      res.type('html').send(renderPrivacy(lang));
+      res.type('html').send(renderPrivacy(lang, options.site?.botUsername));
+    });
+    app.get(`${base}/terms`, (_req, res) => {
+      res.type('html').send(renderTerms(lang, options.site?.botUsername));
     });
     app.get(`${base}/sample`, (_req, res) => {
-      res.type('html').send(renderSample(lang));
+      res.type('html').send(renderSample(lang, options.site?.botUsername));
+    });
+    // pages that were on the earlier site: old links lead to the rest of the work
+    app.get([`${base}/work/ua-mcp`, `${base}/work/studio-site-v1`], (_req, res) => {
+      res.redirect(302, `${base}/terms#more`);
     });
     app.get(`${base}/work/:slug`, (req, res) => {
       const project = findProject(req.params.slug);
       if (!project) {
-        res.status(404).type('html').send(renderNotFound(lang));
+        res.status(404).type('html').send(renderNotFound(lang, options.site?.botUsername));
         return;
       }
-      res.type('html').send(renderProject(lang, project));
+      res.type('html').send(renderProject(lang, project, options.site?.botUsername));
     });
   };
   page('en');
@@ -151,7 +159,7 @@ export function createApp(
     res
       .status(404)
       .type('html')
-      .send(renderNotFound(req.path.startsWith('/uk') ? 'uk' : 'en'));
+      .send(renderNotFound(req.path.startsWith('/uk') ? 'uk' : 'en', options.site?.botUsername));
   });
 
   return app;
