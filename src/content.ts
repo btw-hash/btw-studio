@@ -20,6 +20,11 @@ export interface ProjectText {
   proofNote?: string;
   /** figure and caption for the big numbers; the first three lines of the proof when empty */
   numbers?: [string, string][];
+  /** the first words under the screen: the trouble and what the work does about it */
+  lead?: string;
+  /** who it is good for, and what exactly opens behind the button */
+  who?: string;
+  state?: string;
   facts: [string, string][];
   study?: CaseStudy;
 }
@@ -34,6 +39,8 @@ export interface Project {
   video: boolean;
   poster?: string;
   onStage: boolean;
+  /** the big numbers are the result of checks, not the size of the work */
+  checked?: boolean;
   /** the recording on the project page, without the extension; {lang} when there is one per language */
   film: string;
   /** the name in "Next" links */
@@ -58,6 +65,9 @@ export const projects: Project[] = [
       en: {
         name: 'aureval',
         title: ['A film about a watch', 'made of 90 parts.'],
+        lead: 'An expensive object is hard to show on a page: photographs stand still, and an ordinary 3D model looks like a toy. Here you take it apart and build it again yourself, and it looks like a photograph.',
+        who: 'Product launches, presentations, campaign pages',
+        state: 'A studio concept, the brand is fictional',
         line: 'A film you scroll: the Aureval watch comes apart into 90 parts, is built again and shows your own time. The brand is fictional, a studio concept.',
         stage: '',
         problem:
@@ -71,8 +81,8 @@ export const projects: Project[] = [
         ],
         numbers: [
           ['90', 'Parts, each one moves on its own'],
-          ['16', 'Chapters from the main plate to the case'],
-          ['292', 'Frames in photographic light for each screen shape'],
+          ['16', 'Chapters from the base of the movement to the case'],
+          ['292', 'Frames for each screen shape, lit like a photograph'],
         ],
         facts: [
           ['Built with', 'Three.js, Blender'],
@@ -117,6 +127,9 @@ export const projects: Project[] = [
       uk: {
         name: 'aureval',
         title: ['Фільм про годинник', 'з 90 деталей.'],
+        lead: 'Дорогу річ складно показати на сторінці: фотографії стоять на місці, а звичайна 3D-модель схожа на іграшку. Тут річ можна розібрати й зібрати самому, а вигляд у неї як на фотографії.',
+        who: 'Запуск товару, презентація, рекламна сторінка',
+        state: 'Концепт студії, марка вигадана',
         line: 'Фільм, який гортають: годинник Aureval розбирається на 90 деталей, збирається знову й показує ваш час. Марка вигадана, це концепт студії.',
         stage: '',
         problem:
@@ -129,9 +142,9 @@ export const projects: Project[] = [
           ['Кадрів зі світлом фотографії для кожної форми екрана', '292'],
         ],
         numbers: [
-          ['90', 'Деталі, і кожна рухається окремо'],
-          ['16', 'Розділів від головної платини до корпуса'],
-          ['292', 'Кадрів зі світлом фотографії для кожної форми екрана'],
+          ['90', 'Деталей, і кожна рухається окремо'],
+          ['16', 'Розділів від основи механізму до корпуса'],
+          ['292', 'Кадри для кожної форми екрана, світло як на фотографії'],
         ],
         facts: [
           ['Стек', 'Three.js, Blender'],
@@ -192,6 +205,9 @@ export const projects: Project[] = [
       en: {
         name: 'lineblade',
         title: ['LineBlade,', 'a game about one cut.'],
+        lead: 'Browser games often hold you for a minute. We made one that is good to look at and gives you something to think about. It opens from a link, with nothing to install.',
+        who: 'A game or an interactive page, 3D in the browser',
+        state: 'Our own game, version 1.0',
         line: 'A browser game of our own: draw a line, the blade cuts the stone exactly there, and the rest is up to gravity. Eight worlds, each with its own boss.',
         stage: '',
         problem:
@@ -204,7 +220,7 @@ export const projects: Project[] = [
           ['Where it runs', 'in the browser'],
         ],
         numbers: [
-          ['8', 'Worlds, each with its own stone, light and law'],
+          ['8', 'Worlds, each with its own look and rules'],
           ['96', 'Levels, and a boss at the end of every world'],
           ['In the browser', 'Nothing to install'],
         ],
@@ -263,6 +279,9 @@ export const projects: Project[] = [
       uk: {
         name: 'lineblade',
         title: ['LineBlade,', 'гра про один розріз.'],
+        lead: 'Ігри в браузері часто цікаві хіба на хвилину. Ми зробили таку, на яку приємно дивитись і в якій є над чим подумати. Вона відкривається за посиланням, без встановлення.',
+        who: 'Гра або інтерактив на сайті, 3D у браузері',
+        state: 'Власна гра студії, версія 1.0',
         line: 'Наша власна гра в браузері: проводите лінію, клинок розрізає камінь саме там, а решту робить тяжіння. Вісім світів, у кожному свій бос.',
         stage: '',
         problem:
@@ -275,7 +294,7 @@ export const projects: Project[] = [
           ['Де працює', 'у браузері'],
         ],
         numbers: [
-          ['8', 'Світів, у кожному свій камінь, світло й закон'],
+          ['8', 'Світів, у кожного свій вигляд і свої правила'],
           ['96', 'Рівнів, а наприкінці кожного світу бос'],
           ['У браузері', 'Нічого не треба встановлювати'],
         ],
@@ -345,7 +364,10 @@ export const projects: Project[] = [
     text: {
       en: {
         name: 'agent-dashboard',
-        title: ['See your agents', 'at work.'],
+        title: ['A live office', 'for your AI agents.'],
+        lead: 'When several AI agents run at once, a wall of logs does not tell you who is busy and who stopped an hour ago. Here every agent has a desk in an office, and one look is enough.',
+        who: 'Teams that run several AI agents at once',
+        state: 'A live demo, the code is open',
         line: 'A real-time office for running AI coding agents: who is working, on what, and who has been idle too long.',
         stage:
           'A real-time office for running AI agents: who is working, on what, and who is stuck.',
@@ -358,6 +380,11 @@ export const projects: Project[] = [
           ['Leaves your machine', 'no project names, paths or message text'],
           ['Source', 'open'],
         ],
+        numbers: [
+          ['0', 'Changes to the agents: the office only reads the logs they already write'],
+          ['0', 'Project names, file paths or texts in the browser'],
+          ['Live', 'Changes show at once, no page to refresh'],
+        ],
         facts: [
           ['Built with', 'Node.js, Canvas 2D, WebSocket'],
           ['Runs as', 'A local server next to your agents'],
@@ -368,16 +395,16 @@ export const projects: Project[] = [
             'When several AI coding agents run at once, it is hard to tell who is busy. Here each agent is a small character in a pixel office: at a desk while it works, wandering off when it is idle. One look tells you who stopped.',
           steps: [
             [
-              'Start it next to your agents',
-              'A small local server finds the running sessions by itself.',
+              'See who is working',
+              'Whoever is at a desk is busy. Whoever walked off to the break rooms is idle.',
             ],
             [
-              'Watch the office',
-              'A character sits down when its agent uses a tool and gets up when the agent goes quiet.',
-            ],
-            [
-              'Click a person',
+              'Click a character',
               'A card shows what the agent is doing right now: reading a file, running a command, thinking.',
+            ],
+            [
+              'Connect your own',
+              'The office starts next to your agents and finds their sessions by itself. Other bots can be added too.',
             ],
           ],
           flow: [
@@ -405,7 +432,10 @@ export const projects: Project[] = [
       },
       uk: {
         name: 'agent-dashboard',
-        title: ['Бачте, як працюють', 'ваші агенти.'],
+        title: ['Живий офіс', 'ваших ШІ-агентів.'],
+        lead: 'Коли кілька ШІ-агентів працюють одночасно, зі стіни журналів не видно, хто зайнятий, а хто зупинився годину тому. Тут кожен агент має стіл в офісі, і вистачає одного погляду.',
+        who: 'Команди, де одночасно працює кілька ШІ-агентів',
+        state: 'Живе демо англійською, код відкритий',
         line: 'Офіс у реальному часі для ШІ-агентів, що пишуть код: хто працює, над чим і хто надто довго простоює.',
         stage: 'Офіс у реальному часі для ШІ-агентів: хто працює, над чим і хто завис.',
         problem:
@@ -417,6 +447,11 @@ export const projects: Project[] = [
           ['Назовні', 'жодних назв проєктів, шляхів чи тексту повідомлень'],
           ['Код', 'відкритий'],
         ],
+        numbers: [
+          ['0', 'Змін в агентах: офіс лише читає журнали, які вони й так пишуть'],
+          ['0', 'Назв проєктів, адрес файлів і текстів у браузері'],
+          ['Наживо', 'Зміни видно одразу, сторінку не треба оновлювати'],
+        ],
         facts: [
           ['Стек', 'Node.js, Canvas 2D, WebSocket'],
           ['Запуск', 'Локальний сервер поруч з агентами'],
@@ -427,16 +462,16 @@ export const projects: Project[] = [
             'Коли кілька ШІ-агентів пишуть код одночасно, важко зрозуміти, хто зайнятий. Тут кожен агент — маленький персонаж у піксельному офісі: за столом, поки працює, і блукає, коли простоює. Одного погляду досить, щоб побачити, хто зупинився.',
           steps: [
             [
-              'Запустіть поруч з агентами',
-              'Невеликий локальний сервер сам знаходить активні сесії.',
+              'Подивіться, хто працює',
+              'Хто за столом, той зайнятий. Хто пішов до кімнат відпочинку, той простоює.',
             ],
             [
-              'Дивіться на офіс',
-              'Персонаж сідає, коли його агент викликає інструмент, і встає, коли агент затих.',
-            ],
-            [
-              'Клацніть людину',
+              'Клацніть персонажа',
               'Картка показує, що агент робить просто зараз: читає файл, виконує команду, думає.',
+            ],
+            [
+              'Підключіть своїх',
+              'Офіс запускається поруч з агентами й сам знаходить їхні сесії. Інших ботів теж можна додати.',
             ],
           ],
           flow: [
@@ -474,10 +509,14 @@ export const projects: Project[] = [
     video: true,
     poster: 'crm-pro.webp',
     onStage: true,
+    checked: true,
     text: {
       en: {
         name: 'crm-pro',
         title: ['A sales CRM with', 'an AI assistant.'],
+        lead: 'A sales team lives in spreadsheets, the manager cannot see stalled deals, and nobody trusts a chatbot that invents figures. Here everyone has a workspace, and the assistant takes its numbers from the same data as the screens.',
+        who: 'Sales teams and distributors',
+        state: 'A live demo, the company and the data are invented',
         line: 'A CRM for a B2B sales department: six role workspaces, a deal board, analytics and an assistant that reads the same numbers the team does.',
         stage:
           'A sales CRM with an AI assistant: six role workspaces, a deal board, analytics and an ERP layer.',
@@ -489,6 +528,11 @@ export const projects: Project[] = [
           ['Automated tests', '1,031'],
           ['Role workspaces', '6'],
           ['Checks before every merge', 'types, lint, tests, build'],
+        ],
+        numbers: [
+          ['1,031', 'Automated tests make sure nothing breaks'],
+          ['4', 'Checks every change passes before it gets into the system'],
+          ['Code does the math', 'The AI only puts the answer into words'],
         ],
         facts: [
           ['Built with', 'Next.js 16, React 19, Prisma, PostgreSQL'],
@@ -510,7 +554,7 @@ export const projects: Project[] = [
             ],
             [
               'Ask the assistant',
-              'It answers from calculations over the live data, so a figure in the chat matches the figure on the dashboard.',
+              'It takes its numbers from the same CRM, so a figure in the chat matches the figure on the screen.',
             ],
           ],
           flow: [
@@ -546,7 +590,10 @@ export const projects: Project[] = [
       },
       uk: {
         name: 'crm-pro',
-        title: ['CRM для відділу продажів', 'з ШІ-асистентом.'],
+        title: ['CRM для продажів', 'із ШІ-асистентом.'],
+        lead: 'Відділ продажів живе в таблицях, керівник не бачить завислих угод, а боту, який вигадує цифри, ніхто не вірить. Тут кожен має свій кабінет, а асистент бере числа з тих самих даних, що й екрани.',
+        who: 'Відділи продажів і дистриб’ютори',
+        state: 'Живе демо англійською, компанія й дані вигадані',
         line: 'CRM для B2B-продажів: шість рольових кабінетів, дошка угод, аналітика й асистент, який бачить ті самі цифри, що й команда.',
         stage:
           'CRM для продажів із ШІ-асистентом: шість рольових кабінетів, дошка угод, аналітика та шар обліку.',
@@ -558,6 +605,11 @@ export const projects: Project[] = [
           ['Автоматичні тести', '1 031'],
           ['Рольові кабінети', '6'],
           ['Перевірки перед кожним злиттям', 'типи, лінтер, тести, збірка'],
+        ],
+        numbers: [
+          ['1 031', 'Автоматичний тест стежить, щоб нічого не зламалося'],
+          ['4', 'Перевірки проходить кожна зміна, перш ніж потрапити в систему'],
+          ['Цифри рахує код', 'ШІ лише складає з них відповідь'],
         ],
         facts: [
           ['Стек', 'Next.js 16, React 19, Prisma, PostgreSQL'],
@@ -579,7 +631,7 @@ export const projects: Project[] = [
             ],
             [
               'Запитайте асистента',
-              'Він відповідає з розрахунків за живими даними, тож цифра в чаті збігається з цифрою на панелі.',
+              'Він бере числа з даних цієї ж CRM, тож цифра в чаті збігається з цифрою на екрані.',
             ],
           ],
           flow: [
@@ -788,7 +840,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'citewise',
-    film: '/v/citex',
+    film: '/v/citex-b',
     short: { en: 'Answers from documents', uk: 'Відповіді з документів' },
     kind: 'live',
     demo: 'https://citewise.btwstudio.dev',
@@ -796,10 +848,14 @@ export const projects: Project[] = [
     video: true,
     poster: 'citewise.webp',
     onStage: true,
+    checked: true,
     text: {
       en: {
         name: 'citewise',
         title: ['Answers that show', 'their source.'],
+        lead: 'AI often sounds right and points at a passage that says something else. This one shows the line every sentence was taken from. When the documents hold no answer, it says so.',
+        who: 'Help centers, internal company rules',
+        state: 'A live demo, the handbook of an invented company',
         line: 'Citewise answers questions from company documents. Every sentence carries a citation, and every citation is checked against the document before anyone sees it.',
         stage:
           'Answers from your documents where every sentence shows its source, checked in code.',
@@ -815,7 +871,12 @@ export const projects: Project[] = [
           ['Citations that passed the check', '100%'],
         ],
         proofNote:
-          'Two questions are missed and stay listed on the demo page: keyword search does not connect "lose my laptop" with "lost device".',
+          'It gets two questions wrong, and we show them on the demo page: keyword search does not connect "lose my laptop" with "lost device".',
+        numbers: [
+          ['100%', 'Of questions outside the documents got an honest “I do not know”'],
+          ['88.9%', 'Of questions on the documents got an answer with the right source'],
+          ['22', 'Questions in the test, its result is shown in the demo'],
+        ],
         facts: [
           ['Built with', 'TypeScript, Express, own BM25 search'],
           ['Model', 'Any OpenAI-compatible endpoint; runs without one'],
@@ -826,17 +887,14 @@ export const projects: Project[] = [
           plain:
             'You ask a question about your company documents and get a short answer. Next to each sentence is the exact line it came from. When the documents do not hold the answer, it says so instead of guessing.',
           steps: [
+            ['Click a ready question', 'Or type your own, in plain words, as in a help chat.'],
             [
-              'Ask in your own words',
-              'The question goes in the way a person would type it into a help chat.',
+              'Open the source',
+              'Click the number next to a sentence, and the line it came from lights up.',
             ],
             [
-              'Get an answer with its sources',
-              'Each sentence links to the passage it rests on. One click highlights the quoted line in the document.',
-            ],
-            [
-              'Or an honest "I do not know"',
-              'A question the documents do not cover is refused. Nothing is filled in from general knowledge.',
+              'Ask about something else',
+              'When the handbook does not cover it, the system says “I do not know” and makes nothing up.',
             ],
           ],
           flow: [
@@ -874,7 +932,10 @@ export const projects: Project[] = [
       },
       uk: {
         name: 'citewise',
-        title: ['Відповіді, які показують', 'своє джерело.'],
+        title: ['Відповіді, які', 'показують джерело.'],
+        lead: 'ШІ часто відповідає переконливо, а посилається на абзац, де сказано інше. Цей показує рядок, з якого взято кожне речення. Коли відповіді в документах немає, він так і каже.',
+        who: 'Довідкові центри, внутрішні правила компанії',
+        state: 'Живе демо англійською, довідник вигаданої компанії',
         line: 'Citewise відповідає на запитання за документами компанії. Кожне речення має цитату, і кожну цитату звіряє з документом код, перш ніж її побачить людина.',
         stage:
           'Відповіді за вашими документами, де кожне речення показує джерело, перевірене кодом.',
@@ -890,7 +951,12 @@ export const projects: Project[] = [
           ['Цитати, що пройшли перевірку', '100%'],
         ],
         proofNote:
-          "Два запитання система пропускає, і вони чесно показані на сторінці демо: пошук за словами не пов'язує «загубив ноутбук» із «втраченим пристроєм».",
+          'На двох запитаннях система помиляється, і ми показуємо їх на сторінці демо: пошук за словами не пов’язує «загубив ноутбук» із «втраченим пристроєм».',
+        numbers: [
+          ['100%', 'Запитань поза документами отримали чесне «не знаю»'],
+          ['88,9%', 'Запитань за документами отримали відповідь із правильним джерелом'],
+          ['22', 'Запитання в тесті, його підсумок видно в самому демо'],
+        ],
         facts: [
           ['Стек', 'TypeScript, Express, власний пошук BM25'],
           ['Модель', 'Будь-яка OpenAI-сумісна; працює і без неї'],
@@ -902,16 +968,16 @@ export const projects: Project[] = [
             'Ви ставите запитання за документами компанії й отримуєте коротку відповідь. Поруч із кожним реченням видно рядок, з якого воно взяте. Якщо в документах відповіді немає, система так і каже, а не вигадує.',
           steps: [
             [
-              'Запитайте своїми словами',
-              'Запитання вводять так, як людина написала б у чат підтримки.',
+              'Натисніть готове запитання',
+              'Або поставте своє, звичайними словами, як у чаті підтримки.',
             ],
             [
-              'Отримайте відповідь із джерелами',
-              'Кожне речення веде до фрагмента, на який спирається. Один клік підсвічує процитований рядок у документі.',
+              'Відкрийте джерело',
+              'Клацніть номер біля речення, і рядок, з якого воно взяте, підсвітиться.',
             ],
             [
-              'Або чесне «не знаю»',
-              'На запитання поза документами система відмовляє. Із загальних знань нічого не додається.',
+              'Запитайте про інше',
+              'Коли в довіднику цього немає, система каже «не знаю» й нічого не вигадує.',
             ],
           ],
           flow: [
@@ -959,10 +1025,14 @@ export const projects: Project[] = [
     video: true,
     poster: 'docfields.webp',
     onStage: true,
+    checked: true,
     text: {
       en: {
         name: 'docfields',
-        title: ['Invoices into', 'validated data.'],
+        title: ['Invoices that', 'add up.'],
+        lead: 'Mistakes in a copied invoice are easy to miss: a dropped line, two swapped digits. Here code re-computes every sum, and a doubtful place shows at once, next to the line it was read from.',
+        who: 'Accounting, logistics, back office',
+        state: 'A live demo, the invoices are invented',
         line: 'Upload an invoice and get structured fields. Every number is re-computed in code and reviewed next to the line it was read from.',
         stage:
           'Invoices turned into data, with every total re-computed and reviewed next to the source line.',
@@ -977,7 +1047,12 @@ export const projects: Project[] = [
           ['Automated tests', '34'],
         ],
         proofNote:
-          'The samples and the rules were written together, so this is a regression check, not a benchmark. Known limits are listed in the repository.',
+          'We wrote both the samples and the rules, so these numbers do not yet prove accuracy on your invoices. The known limits are listed next to the code.',
+        numbers: [
+          ['64 of 64', 'Fields read correctly on eight samples'],
+          ['2 of 2', 'Broken invoices were caught'],
+          ['34', 'Automated tests'],
+        ],
         facts: [
           ['Built with', 'TypeScript, Express, PDF text extraction'],
           ['Model', 'Optional; a rule-based reader runs by default'],
@@ -989,16 +1064,16 @@ export const projects: Project[] = [
             'You upload an invoice and get its fields as data: vendor, dates, amounts, line items. Before you see them, code re-does the arithmetic. Anything that does not add up is marked with the reason, next to the line of the document it was read from.',
           steps: [
             [
-              'Upload a PDF or paste text',
-              'A sample invoice opens by default, one where the lines do not add up.',
+              'Look at the mistake',
+              'The first invoice is broken on purpose: its lines do not add up to the subtotal.',
             ],
             [
-              'See what was read and what failed',
-              'Every field has a status: ok, missing or inconsistent, with the reason in plain words.',
+              'Correct the number',
+              'The check runs again as you type and shows what still does not add up.',
             ],
             [
-              'Fix it and export',
-              'Editing a value re-runs the checks at once. The checked result is copied as JSON.',
+              'Take another invoice',
+              'Open one more sample or upload a PDF. The finished data is copied with one click.',
             ],
           ],
           flow: [
@@ -1032,7 +1107,10 @@ export const projects: Project[] = [
       },
       uk: {
         name: 'docfields',
-        title: ['Рахунки, що стають', 'перевіреними даними.'],
+        title: ['Рахунки, в яких', 'усе сходиться.'],
+        lead: 'Помилку в перенесеному рахунку легко не помітити: загублений рядок, переставлені цифри. Тут усі суми перераховує код, а сумнівне місце видно одразу, поруч із рядком, звідки його взято.',
+        who: 'Бухгалтерія, логістика, бек-офіс',
+        state: 'Живе демо англійською, рахунки вигадані',
         line: 'Завантажте рахунок і отримайте структуровані поля. Кожне число перераховує код, а людина перевіряє його поруч із рядком, звідки його взято.',
         stage:
           'Рахунки перетворюються на дані: кожен підсумок перераховано й показано поруч із рядком-джерелом.',
@@ -1047,7 +1125,12 @@ export const projects: Project[] = [
           ['Автоматичні тести', '34'],
         ],
         proofNote:
-          'Зразки та правила писалися разом, тому це регресійна перевірка, а не бенчмарк. Відомі обмеження перелічені в репозиторії.',
+          'І зразки, і правила писали ми самі, тож ці числа ще не доводять точності на ваших рахунках. Відомі обмеження перелічено поруч із кодом.',
+        numbers: [
+          ['64 із 64', 'Полів прочитано правильно на восьми зразках'],
+          ['2 із 2', 'Зіпсованих рахунків система помітила'],
+          ['34', 'Автоматичні тести'],
+        ],
         facts: [
           ['Стек', 'TypeScript, Express, читання тексту з PDF'],
           ['Модель', "Необов'язкова; типово працюють правила"],
@@ -1059,16 +1142,16 @@ export const projects: Project[] = [
             'Ви завантажуєте рахунок і отримуєте його поля як дані: постачальник, дати, суми, рядки. Перш ніж ви їх побачите, код перераховує арифметику. Усе, що не сходиться, позначено з причиною — поруч із рядком документа, з якого це прочитано.',
           steps: [
             [
-              'Завантажте PDF або вставте текст',
-              'За замовчуванням відкривається зразок рахунку, у якому рядки не сходяться.',
+              'Подивіться на помилку',
+              'Перший рахунок навмисно зіпсовано: рядки в ньому не сходяться із сумою до податку.',
             ],
             [
-              'Подивіться, що прочитано і що не пройшло',
-              'Кожне поле має статус: гаразд, відсутнє або не сходиться, з поясненням простими словами.',
+              'Виправте число',
+              'Перевірка повторюється, поки ви пишете, і показує, що ще не сходиться.',
             ],
             [
-              'Виправте й експортуйте',
-              'Зміна значення одразу запускає перевірки знову. Перевірений результат копіюється як JSON.',
+              'Візьміть інший рахунок',
+              'Відкрийте ще один зразок або завантажте PDF. Готові дані копіюються одним кліком.',
             ],
           ],
           flow: [
@@ -1104,17 +1187,21 @@ export const projects: Project[] = [
   },
   {
     slug: 'vault-research-agent',
-    film: '/v/vault.{lang}',
+    film: '/v/vault-b.{lang}',
     short: { en: 'Several agents, one answer', uk: 'Кілька агентів, одна відповідь' },
     kind: 'code',
     repo: 'https://github.com/btw-hash/vault-research-agent',
     video: true,
     poster: 'vault-research-agent.webp',
     onStage: false,
+    checked: true,
     text: {
       en: {
         name: 'vault-research-agent',
         title: ['Several agents,', 'one cited answer.'],
+        lead: 'Ask one question of a big pile of notes, and AI often answers with confidence and misses half. Here several agents search in parallel, and one more AI sends a weak answer back for another pass.',
+        who: 'Research over internal notes and documents',
+        state: 'A command-line tool, the code is open',
         line: 'A command-line research pipeline over a notes vault: a planner splits the question, workers search in parallel, and a judge sends weak answers back.',
         stage: '',
         problem:
@@ -1128,8 +1215,8 @@ export const projects: Project[] = [
         ],
         numbers: [
           ['15', 'Questions in the set we test the agent with'],
-          ['0.70', 'Below this score the answer is rewritten'],
-          ['3', 'Scores from the judge: groundedness, relevance, completeness'],
+          ['0.70', 'A score out of one, and below it the answer is rewritten'],
+          ['3', 'Scores: backed by sources, on the point, complete'],
         ],
         facts: [
           ['Built with', 'TypeScript, Claude, Model Context Protocol'],
@@ -1179,6 +1266,9 @@ export const projects: Project[] = [
       uk: {
         name: 'vault-research-agent',
         title: ['Кілька агентів,', 'одна відповідь із джерелами.'],
+        lead: 'На одне запитання до великої купи нотаток ШІ часто відповідає впевнено, але пропускає половину. Тут кілька агентів шукають паралельно, а ще один ШІ повертає слабку відповідь на доопрацювання.',
+        who: 'Дослідження за внутрішніми нотатками й документами',
+        state: 'Інструмент для командного рядка, код відкритий',
         line: 'Дослідницький конвеєр у командному рядку над сховищем нотаток: планувальник ділить запитання, виконавці шукають паралельно, суддя повертає слабкі відповіді.',
         stage: '',
         problem:
@@ -1192,8 +1282,8 @@ export const projects: Project[] = [
         ],
         numbers: [
           ['15', 'Запитань у наборі, яким перевіряємо агента'],
-          ['0,70', 'Нижче цієї оцінки відповідь переписується'],
-          ['3', 'Оцінки ставить суддя: обґрунтованість, доречність, повнота'],
+          ['0,70', 'Бал з одиниці, нижче якого відповідь переписується'],
+          ['3', 'Оцінки: чи є опора на джерела, чи по суті, чи повно'],
         ],
         facts: [
           ['Стек', 'TypeScript, Claude, Model Context Protocol'],
@@ -1205,7 +1295,7 @@ export const projects: Project[] = [
             'Якщо поставити одне запитання великій купі нотаток, за один прохід половину буде пропущено. Цей інструмент розбиває запитання на частини, досліджує кожну окремо, пише одну відповідь із джерелами, а потім сам її оцінює. Слабку відповідь повертає на доопрацювання.',
           steps: [
             ['Поставте запитання', 'У командному рядку, звичайною мовою.'],
-            ['Дивіться, як він працює', 'План, паралельні пошуки й чернетка з’являються наживо.'],
+            ['Стежте за роботою', 'План, паралельні пошуки й чернетка з’являються наживо.'],
             [
               'Отримайте відповідь із джерелами',
               'Спершу її оцінюють; нижче прохідного бала вона переписується ще до того, як ви її побачите.',
@@ -1245,16 +1335,20 @@ export const projects: Project[] = [
   {
     slug: 'benchmark-cc',
     film: '/v/bench.{lang}',
-    short: { en: 'What a setup really gives', uk: 'Скільки дають налаштування' },
+    short: { en: 'What a setup really adds', uk: 'Скільки дають налаштування' },
     kind: 'code',
     repo: 'https://github.com/btw-hash/benchmark-cc',
     video: true,
     poster: 'benchmark-cc.webp',
     onStage: false,
+    checked: true,
     text: {
       en: {
         name: 'benchmark-cc',
-        title: ['Measure the setup,', "don't argue about it."],
+        title: ['What an AI setup', 'really adds.'],
+        lead: 'Teams give their AI assistant more and more instructions and agents and judge the result by eye. We gave the same tasks to seven setups: the quality is almost the same, and the richest setup costs 20% more.',
+        who: 'Teams that write code with AI agents',
+        state: 'A study of ours, the code and the report are open',
         line: 'An A/B harness that shows what each layer of an AI coding setup adds in quality, time and cost.',
         stage: '',
         problem:
@@ -1267,8 +1361,11 @@ export const projects: Project[] = [
           ['Tasks', '13'],
           ['Judged quality across setups', '9.3 to 9.5 of 10'],
         ],
-        proofNote:
-          'The finding is unglamorous: on isolated tasks configuration barely moved quality, while the richest setup cost about 20% more per run.',
+        numbers: [
+          ['390', 'Runs, the same 13 tasks for every setup'],
+          ['7', 'Setups, from an empty one to a full one'],
+          ['9.3–9.5', 'Quality out of 10 in every setup, a hardly visible difference'],
+        ],
         facts: [
           ['Built with', 'Node.js, Claude Code'],
           ['Output', 'A report with per-task tables'],
@@ -1279,16 +1376,16 @@ export const projects: Project[] = [
             'People add instructions, agents and skills to their AI coding assistant and judge the result by feel. This harness runs the same tasks under each setup and measures what actually changed: quality, time and cost.',
           steps: [
             [
-              'Define the setups',
-              'From an empty baseline to a full stack of instructions, agents and skills.',
+              'Took seven setups',
+              'From a bare AI with no setup to a full set of instructions and agents.',
             ],
             [
-              'Run the same tasks under each',
-              'Every run is isolated, and its tokens, time and cost are recorded.',
+              'Gave each the same tasks',
+              'Every run starts clean. We record the time, the cost and the result.',
             ],
             [
-              'Read the report',
-              'A model judges the quality, and the report puts the setups side by side.',
+              'Compared them',
+              'One more AI judges the quality, and the report puts the setups side by side.',
             ],
           ],
           flow: [
@@ -1316,7 +1413,10 @@ export const projects: Project[] = [
       },
       uk: {
         name: 'benchmark-cc',
-        title: ['Вимірюйте налаштування,', 'а не сперечайтеся.'],
+        title: ['Скільки насправді дають', 'налаштування ШІ.'],
+        lead: 'Команди додають ШІ-асистентові все більше інструкцій і агентів, а результат оцінюють на око. Ми дали однакові завдання семи наборам налаштувань: якість майже та сама, а найбагатший набір на 20% дорожчий.',
+        who: 'Команди, що пишуть код із ШІ-агентами',
+        state: 'Дослідження студії, код і звіт відкриті',
         line: 'Стенд A/B-порівняння, який показує, що додає кожен шар налаштувань ШІ-асистента для коду: якість, час і вартість.',
         stage: '',
         problem:
@@ -1329,8 +1429,11 @@ export const projects: Project[] = [
           ['Завдання', '13'],
           ['Оцінка якості за конфігураціями', 'від 9,3 до 9,5 з 10'],
         ],
-        proofNote:
-          'Висновок непоказний: на ізольованих завданнях налаштування майже не змінили якість, а найбагатша конфігурація коштувала приблизно на 20% більше за прогін.',
+        numbers: [
+          ['390', 'Запусків, для кожного набору ті самі 13 завдань'],
+          ['7', 'Наборів налаштувань, від порожнього до повного'],
+          ['9,3–9,5', 'Оцінка якості з 10 у всіх наборів, різниця майже непомітна'],
+        ],
         facts: [
           ['Стек', 'Node.js, Claude Code'],
           ['Результат', 'Звіт із таблицями за кожним завданням'],
@@ -1341,14 +1444,14 @@ export const projects: Project[] = [
             'Люди додають до свого ШІ-асистента для коду інструкції, агентів і навички, а результат оцінюють на око. Цей стенд запускає ті самі задачі на кожній конфігурації й вимірює, що насправді змінилося: якість, час і вартість.',
           steps: [
             [
-              'Опишіть конфігурації',
-              'Від порожньої бази до повного набору інструкцій, агентів і навичок.',
+              'Узяли сім наборів',
+              'Від чистого ШІ без налаштувань до повного набору інструкцій і агентів.',
             ],
             [
-              'Запустіть ті самі задачі на кожній',
-              'Кожен запуск ізольований; записуються токени, час і вартість.',
+              'Дали кожному ті самі завдання',
+              'Кожен запуск починається з чистого стану. Записуємо час, вартість і результат.',
             ],
-            ['Прочитайте звіт', 'Якість оцінює модель, а звіт ставить конфігурації поруч.'],
+            ['Порівняли', 'Якість оцінює ще один ШІ, а звіт ставить набори поруч.'],
           ],
           flow: [
             { label: 'Задачі', note: '13, кожна ізольована' },

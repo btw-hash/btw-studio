@@ -386,6 +386,12 @@ h1 i {
     font-size: 6vw;
   }
 }
+/* on squarer screens the first screen is a little shorter, so the orange set stays whole */
+@media (min-aspect-ratio: 23/20) and (max-aspect-ratio: 3/2) {
+  .hero {
+    min-height: max(calc(40vw + 250px), calc(48vw + 150px));
+  }
+}
 @media (max-height: 500px) and (min-aspect-ratio: 23/20) {
   .hero {
     min-height: calc(23.4vw + 352px);
@@ -467,7 +473,7 @@ h1 i {
 .wood:before {
   content: '';
   position: absolute;
-  inset: 0;
+  inset: 0 0 -2px;
   z-index: 1;
   background:
     linear-gradient(var(--bg), #0000) 0 0 / 100% calc(var(--u) * 170) no-repeat,
@@ -1081,6 +1087,39 @@ a.pin {
   color: var(--dim);
   margin-bottom: 8px;
 }
+/* what trouble the work takes away and who it is for */
+.why {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 28px clamp(24px, 3.4vw, 64px);
+  align-items: start;
+  padding-top: clamp(20px, 2vw, 40px);
+}
+.why > p {
+  font-size: clamp(20px, 1.9vw, 34px);
+  line-height: 1.36;
+  font-weight: 500;
+  letter-spacing: -0.012em;
+  max-width: 34em;
+}
+.why dl {
+  margin: 0;
+  display: grid;
+  gap: 18px;
+  font-size: clamp(16px, 1vw, 20px);
+}
+.why dt {
+  color: var(--dim);
+}
+.why dd {
+  margin: 2px 0 0;
+  font-weight: 600;
+  text-wrap: balance;
+}
+.pg3 h2 {
+  font-size: clamp(29px, 2.7vw, 48px);
+  margin-bottom: clamp(20px, 1.9vw, 34px);
+}
 /* terms */
 .top:before {
   content: '';
@@ -1100,7 +1139,7 @@ a.pin {
   padding: clamp(120px, 13vw, 220px) var(--pad) 0;
 }
 .top h1 {
-  font-size: clamp(40px, 6vw, 104px);
+  font-size: clamp(min(40px, 10.4vw), 6vw, 104px);
 }
 .sec.first {
   padding-top: clamp(36px, 4.6vw, 72px);
@@ -1233,6 +1272,9 @@ details p {
   padding: 0 44px 24px 0;
   max-width: 62ch;
 }
+body:not(:has(.hero)) header {
+  padding: 0 var(--pad);
+}
 footer {
   display: flex;
   flex-wrap: wrap;
@@ -1344,6 +1386,11 @@ footer a:hover {
     font-size: clamp(30px, 3.3vw, 56px);
   }
 }
+@media (min-aspect-ratio: 23/20) and (max-width: 1200px) {
+  .sh h1 {
+    font-size: clamp(27px, 3.2vw, 38px);
+  }
+}
 @media (max-width: 380px) {
   header {
     gap: 2px;
@@ -1354,6 +1401,15 @@ footer a:hover {
   header .btn {
     padding: 0 14px;
     margin-right: 4px;
+  }
+}
+@media (min-width: 2100px) {
+  body {
+    font-size: 19px;
+  }
+  footer,
+  .more small {
+    font-size: 17px;
   }
 }
 @media (max-width: 480px) {
@@ -1416,26 +1472,50 @@ footer a:hover {
   .scene {
     margin-top: 0;
     --u: calc(100vw/780);
-    height: calc(var(--u) * 1010);
+    height: auto;
+    padding-bottom: calc(var(--u) * 558);
   }
   .bgs {
+    top: auto;
+    bottom: calc(var(--u) * -70);
     width: 100%;
     height: calc(var(--u) * 1080);
   }
   .scene picture:after {
-    top: calc(var(--u) * 886);
+    top: auto;
+    bottom: 0;
     height: calc(var(--u) * 140);
   }
+  .scene picture:before {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    left: 0;
+    right: 0;
+    bottom: calc(var(--u) * 890);
+    height: 1000px;
+    background: linear-gradient(var(--bg), var(--bg) 860px, #0000);
+  }
   .sh {
+    position: relative;
+    z-index: 2;
     left: calc(32 * var(--u));
     width: calc(716 * var(--u));
-    bottom: calc((1010 - 452) * var(--u));
+    bottom: auto;
+    min-height: calc(452 * var(--u));
+    padding-top: 78px;
     flex-direction: column;
     align-items: flex-start;
+    justify-content: flex-end;
     gap: 14px;
   }
   .sh h1 {
-    font-size: clamp(28px, 8vw, 62px);
+    flex: none;
+    font-size: clamp(26px, 8vw, 62px);
+  }
+  .why {
+    grid-template-columns: 1fr;
+    padding-top: 12px;
   }
   .go2 {
     justify-content: flex-start;
@@ -1445,7 +1525,8 @@ footer a:hover {
   }
   .scr2 {
     left: calc(32 * var(--u));
-    top: calc(487.3 * var(--u));
+    top: auto;
+    bottom: calc((1010 - 487.3 - 446.9) * var(--u));
     width: calc(716 * var(--u));
     height: calc(446.9 * var(--u));
   }
@@ -1467,6 +1548,7 @@ footer a:hover {
   }
   .all-l {
     justify-content: flex-start;
+    font-size: clamp(16px, 3vw, 26px);
   }
   .brief {
     width: min(100%, 620px);
@@ -1594,6 +1676,12 @@ footer a:hover {
 }
 .text .btn {
   margin-top: 36px;
+  max-width: 100%;
+  padding-block: 10px;
+  white-space: normal;
+  text-wrap: balance;
+  text-align: center;
+  line-height: 1.2;
 }
 .paper {
   margin-top: 36px;

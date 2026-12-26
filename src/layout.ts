@@ -43,7 +43,7 @@ export function fill(source: string, lang: Lang, parts: Record<string, string> =
 /** Text from content.ts as it is set on a page: no dashes, a short Ukrainian word stays with the next one. */
 export function text(value: string): string {
   return esc(value.replace(/ — /g, ', ')).replace(
-    /(?<=^|\s)([ЙйІіЗзУуВвАа]|не|до|за|із|на|та|для|від|про|під|[Щщ]о,|як|ви) (?=[а-яіїєґ])/g,
+    /(?<=^|\s)([ЙйІіЗзУуВвАа]|не|до|за|із|на|та|для|від|про|під|[Щщ]о,|як|ви) (?=[а-яіїєґ«\d]|ШІ|PDF)/g,
     '$1\u00a0'
   );
 }

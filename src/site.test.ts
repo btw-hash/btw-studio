@@ -371,7 +371,7 @@ describe('pages', () => {
         const html = await (await fetch(`${base}${path}`)).text();
         const list = /<ol>(.*?)<\/ol>/s.exec(html)![1]!;
         expect(list.match(/<li>/g), path).toHaveLength(p.text[lang].study!.steps.length);
-        const figures = /nums"><ul>(.*?)<\/ul>/s.exec(html)![1]!;
+        const figures = /nums">(?:<h2>.*?<\/h2>)?<ul>(.*?)<\/ul>/s.exec(html)![1]!;
         expect(figures.match(/<li>/g), path).toHaveLength(3);
       }
     }
