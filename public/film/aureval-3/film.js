@@ -1,9 +1,9 @@
 // Aureval Calibre 01: scroll, camera, picture and captions.
 import * as THREE from './lib/three.module.min.js';
-import { PI, TAU, clamp, lerp, sm, out, V, small, studio, TABLE } from './kit.js?v=ea65206e';
-import { sounds, MUSIC } from './sound.js?v=ea65206e';
-import { apart } from './apart.js?v=ea65206e';
-import { frameFor, KEYFIT, KEYS, OVER, fileOf, rest, picture, develop } from './photo.js?v=ea65206e';
+import { PI, TAU, clamp, lerp, sm, out, V, small, studio, TABLE } from './kit.js?v=1824357b';
+import { sounds, MUSIC } from './sound.js?v=1824357b';
+import { apart } from './apart.js?v=1824357b';
+import { frameFor, KEYFIT, KEYS, OVER, fileOf, rest, picture, develop } from './photo.js?v=1824357b';
 
 const $ = (id) => document.getElementById(id), reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const canvas = $('stage');
@@ -14,7 +14,7 @@ const gl = renderer.getContext(), chip = (() => { const x = gl.getExtension('WEB
 { renderer.debug.checkShaderErrors = true; renderer.debug.onShaderError = (g, prog, v, f) => { console.error('shader', g.getProgramInfoLog(prog), g.getShaderInfoLog(v), g.getShaderInfoLog(f)); still('a shader does not compile'); }; }
 renderer.autoClear = false;
 await Promise.race([Promise.all(['500 96px "Cormorant Garamond"', '600 96px "Cormorant Garamond"', '500 44px "Inter Tight"', '600 44px "Inter Tight"'].map((f) => document.fonts.load(f).catch(() => {}))), new Promise((r) => setTimeout(r, 2500))]);
-const { watchFilm } = await import('./model.js?v=ea65206e').catch(() => new Promise((r) => setTimeout(r, 1200)).then(() => import('./model.js?v=ea65206e&again=1')));
+const { watchFilm } = await import('./model.js?v=1824357b').catch(() => new Promise((r) => setTimeout(r, 1200)).then(() => import('./model.js?v=1824357b&again=1')));
 const F = watchFilm(), { scene, g, parts, key } = F;
 // every part of a chapter is home before the chapter's stop
 for (let k = 1; k < 16; k++) { const q = parts.filter((p) => p.s0 >= k - 1 && p.s0 < k), e = Math.max(0, ...q.map((p) => p.s0 + p.len - k + 1)); if (e > 0.98) for (const p of q) { p.s0 = k - 1 + (p.s0 - k + 1) * 0.98 / e; p.len *= 0.98 / e; } }
@@ -158,7 +158,7 @@ if (!/raw/.test(location.search)) {
     const w = new THREE.Mesh(z, Array.isArray(q.l[0].material) ? q.l[0].material[0] : q.l[0].material); w.matrixAutoUpdate = false; if (q.g) { w.name = 'glass'; w.layers.set(HIDE); glassy.push(w); } q.r.add(w); w.userData.bench = q.r === scene; meshes.push(w);
   }
 }
-meshes.forEach((o, i) => (o.userData.id = i)); scene.updateMatrixWorld(true); scene.matrixWorldAutoUpdate = false;
+meshes.forEach((o, i) => (o.userData.id = i)); for (const p of parts) if (p.name === 'Case' || p.name === 'Crown' || p.name === 'Crystal') p.o.traverse((o) => (o.userData.shine = true)); scene.updateMatrixWorld(true); scene.matrixWorldAutoUpdate = false;
 renderer.setOpaqueSort((a, b) => a.renderOrder - b.renderOrder || a.z - b.z || a.id - b.id);
 // soft shadows of the hands: thin copies laid on the dial (or the mat) from many points of the lamp
 const SHN = 9, shade = [], shMat = new THREE.MeshBasicMaterial({ color: 0x05060a, transparent: true, opacity: 0.095, depthWrite: false, side: THREE.FrontSide }), shM = new THREE.Matrix4(), shD = V(0, 0, 0);
@@ -186,7 +186,7 @@ function pose(i, side = port) {
   port = p0; fit = f0; vw = a0; vh = b0; pose.info = out; if (!pose.held) { pose.gy = gy; pose.held = true; } return kcam;
 }
 function unpose() { g.position.y = pose.gy; pose.held = false; if (W < 1) { burst.put(W, tPrev, 0); glassUp(W, true); } else { F.update(nowQ, tPrev, 0); fly(nowQ, tPrev, false); glassUp(nowQ); } }
-let iA = -1, iB = -1, seen = false, photo = false, late = 0;
+let iA = -1, iB = -1, alone = -1, from1 = -1, soft = 1, seen = false, photo = false, late = 0;
 // the two photographs around this moment, or the nearest that have arrived
 function around(w) {
   let i = 0; while (i < LAST && KEYS[i + 1] <= w + 1e-6) i++;
@@ -201,6 +201,10 @@ function render(w, Q) {
   let [a, b] = around(w); if (a < 0 && b < 0) { a = iA; b = -1; if (a < 0 || !pic.tex2(name(a))) return; } else if (a < 0) { a = b; b = -1; }
   const need = (i) => pic.look(i + (port ? 'p' : 'l'), () => { need.did = 1; return pose(i); }); const ka = need(a), kb = b >= 0 ? need(b) : null;
   if (!need.did && seen) { const n = dirX > 0 ? (b >= 0 ? b : a) + 1 : a - 1; if (n >= 0 && n <= LAST && Math.abs(n - iA) < 3 && pic.tex2(name(n))) need(n); } // the next one is measured before it is needed
+  // a picture that comes late (a slow line, a quick scroll) is faded in, so the light never jumps
+  let f = kb ? (w - KEYS[a]) / (KEYS[b] - KEYS[a]) : 0, s0 = null; if (soft < 1) soft = Math.min(1, soft + frameT * 3.5);
+  if (kb) { if (alone >= 0) { soft = 0; from1 = alone; alone = -1; } if (soft < 1) { if (from1 === a) f *= soft; else if (from1 === b) f = 1 - (1 - f) * soft; } }
+  else if (a !== LAST) { if (alone >= 0 && alone !== a) { soft = 0; from1 = alone; } alone = a; if (soft < 1 && from1 !== a && pic.tex2(name(from1))) { s0 = need(from1); } } else alone = -1;
   if (need.did) { unpose(); moveCamera(w, tPrev); }
   iA = a; iB = b; U.uFocus.value = focus; U.uAp.value = dof ? aperture : 0; U.uCrisp.value = sm(0.97, 1.1, w); pic.sharp(!dof); seen = true;
   // the last frame has two looks, the film's own and the final picture; one turns softly into the other over the same watch
@@ -215,7 +219,8 @@ function render(w, Q) {
   // a strap is changed from the one on the watch to the chosen one, and only once its picture is here
   if (wearK < 1) wearK = Math.min(1, wearK + frameT * (strap === worn ? 2.2 : 5)); else if (strap !== worn && (a !== LAST || pic.tex2(finalOf(strap)))) { was = worn; worn = strap; wearK = a === LAST ? 0 : 1; }
   scene.updateMatrixWorld(); castHands();
-  pic.render({ key: ka, tex: pic.tex(name(a)) }, kb && { key: kb, tex: pic.tex(name(b)) }, kb ? (w - KEYS[a]) / (KEYS[b] - KEYS[a]) : 0, st, sk, fin);
+  if (s0) pic.render({ key: s0, tex: pic.tex(name(from1)) }, { key: ka, tex: pic.tex(name(a)) }, soft, st, sk, fin); else
+  pic.render({ key: ka, tex: pic.tex(name(a)) }, kb && { key: kb, tex: pic.tex(name(b)) }, f, st, sk, fin);
 }
 
 /* ───────── scroll, captions, controls ───────── */
