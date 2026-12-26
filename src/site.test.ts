@@ -299,11 +299,25 @@ describe('pages', () => {
       }
     }
     for (const [pre, words] of [
-      ['', 'Watch the film'],
-      ['/uk', 'Дивитися фільм'],
+      ['', 'Open in 3D'],
+      ['/uk', 'Відкрити в 3D'],
     ]) {
       const page = await (await fetch(`${base}${pre}/work/aureval`)).text();
       expect(page).toContain(`<a class="btn" href="${WATCH_FILM}">${words} →</a>`);
+    }
+  });
+  it('puts the game after the watch and opens it with a button of its own', async () => {
+    for (const [pre, words] of [
+      ['', 'Play'],
+      ['/uk', 'Грати'],
+    ]) {
+      const front = await (await fetch(`${base}${pre || '/'}`)).text();
+      const pins = [...front.matchAll(/<a class="pin"[^>]*href="[^"]*\/work\/([\w-]+)"/g)];
+      expect(pins.slice(0, 2).map((m) => m[1])).toEqual(['aureval', 'lineblade']);
+      const page = await (await fetch(`${base}${pre}/work/lineblade`)).text();
+      expect(page).toContain(
+        `<a class="btn" href="https://lineblade.btwstudio.dev" target="_blank" rel="noopener">${words} ↗</a>`
+      );
     }
   });
   it('passes from project to project in one circle', async () => {
@@ -357,7 +371,7 @@ describe('pages', () => {
         const html = await (await fetch(`${base}${path}`)).text();
         const list = /<ol>(.*?)<\/ol>/s.exec(html)![1]!;
         expect(list.match(/<li>/g), path).toHaveLength(p.text[lang].study!.steps.length);
-        const figures = /nums"><ul>(.*?)<\/ul>/s.exec(html)![1]!;
+        const figures = /nums">(?:<h2>.*?<\/h2>)?<ul>(.*?)<\/ul>/s.exec(html)![1]!;
         expect(figures.match(/<li>/g), path).toHaveLength(3);
       }
     }

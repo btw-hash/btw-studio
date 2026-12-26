@@ -3,8 +3,8 @@
 // parts list, order of assembly and the two plan views. 1 unit = 6 mm. Plan (x, y) is the bridge side seen from above
 // with the stem at +x; it maps to local (x, height, -y). The dial side is local -y; the movement turns over about the stem axis.
 import * as THREE from './lib/three.module.min.js';
-import { PI, TAU, clamp, fr, lerp, sm, out, V, at, small, MAT, draw, ext, gear, disc, spiral, partKit, layBench, TABLE, mergeGeometries, canvasOf, pixels, leatherNor } from './kit.js?v=ffdc8c81';
-import { buildBench } from './bench.js?v=ffdc8c81';
+import { PI, TAU, clamp, fr, lerp, sm, out, V, at, small, MAT, draw, ext, gear, disc, spiral, partKit, layBench, TABLE, mergeGeometries, canvasOf, pixels, leatherNor } from './kit.js?v=1824357b';
+import { buildBench } from './bench.js?v=1824357b';
 const LW = 0, LD = 0, LO = 0;
 
 export function watchFilm() {
@@ -868,7 +868,7 @@ export function watchFilm() {
     dateR.add(draw(ext(q, 0.008, 0.002), 0, 0, 'ring'));
     print(0, 0, -0.0035, 4.6, small ? 1024 : 2048, (c) => { for (let n = 1; n <= N; n++) { const a = da - (n - 1) / N * TAU; c.save(); c.translate(Math.sin(a) * 1.93, -Math.cos(a) * 1.93); c.rotate(a - da); text(c, String(n), 0, 0.01, 0.245, '600 $px "Inter Tight",sans-serif'); c.restore(); } }, dateR);
   }
-  const dateNum = dateR.children[dateR.children.length - 1]; dateNum.receiveShadow = false;
+  const dateNum = dateR.children[dateR.children.length - 1], dateN = new THREE.Group(); dateNum.receiveShadow = false; dateG.add(dateN); dateN.add(dateNum); // only the numbers pass under the window: the plain disc keeps the light of its photograph
   part('Date disc', 'thirty-one days, one jump at midnight', dateG, 10, 0, 0.1).len = 0.36;
   {
     const ds = new THREE.Shape(); ds.absarc(0, 0, R, 0, TAU, false);
@@ -1058,10 +1058,10 @@ export function watchFilm() {
 
   const bench = buildBench(); scene.add(bench);
 
-  let dateSet = 1, ribDone = 0, power = 0.82, wind = 0, beats = 0, escFree = 0, amp = 0, lag = 0, spinW = 0, curP = 0, ticks = 0, idle = 9;
+  let dateSet = 1, ribDone = 0, power = 0.82, wind = 0, turn = 0, beats = 0, escFree = 0, amp = 0, lag = 0, spinW = 0, curP = 0, ticks = 0, idle = 9;
   for (const o of [hH, hM, hS]) o.set = 1;
   return {
-    scene, parts, NP, g, laneStep, key, bench, glass, top: 0, LTH, live: [hH, hM, hS, hC, hR, hD, dateNum], swing: [bal, hair], catcher, movers: [...arb.map((a) => a.w), fork, bal, hair, crown, stem, stemG.wp, stemG.sp, ratchet, cwheel, click, cannon, minW, hourW, sw1, sw2, sFw, sIw, sSw, rPw, rRw, dDw, dIw, dateR, ...[hH, hM, hS, hC, hR, hD].map((o) => o.h)], alive: [ribGeo],
+    scene, parts, NP, g, laneStep, key, bench, glass, top: 0, LTH, live: [hH, hM, hS, hC, hR, hD, dateNum], swing: [bal, hair], catcher, movers: [...arb.map((a) => a.w), fork, bal, hair, crown, stem, stemG.wp, stemG.sp, ratchet, cwheel, click, cannon, minW, hourW, sw1, sw2, sFw, sIw, sSw, rPw, rRw, dDw, dIw, dateR, dateN, ...[hH, hM, hS, hC, hR, hD].map((o) => o.h)], alive: [ribGeo],
     onScroll(dy, vh) { if (dy > 0 && pRat.seated && pCw.seated && pClick.seated && pSpring.seated) { power = Math.min(1, power + (dy / vh) * 0.32); if (curP > 4.4 && curP < 5.7) { wind += dy * 0.012; idle = 0; } } },
     get state() { return { power, beats, ticking: ticks, wind }; },
     // the exact pose a photograph was taken in: nothing swings, nothing runs. Put everything back with a normal update.
@@ -1095,7 +1095,9 @@ export function watchFilm() {
       const ba = amp * Math.sin(PI * beats);
       bal.rotation.y = ba; hair.rotation.y = ba * 0.4; { const s = 1 + 0.03 * amp * Math.sin(PI * beats); hair.scale.set(s, 1, s); }
       if (!still && (idle += dt) > 0.12) { const q = TAU / 44 / 0.38; wind += (Math.floor(wind / q + 0.135) * q - wind) * (1 - Math.exp(-dt * 16)); } // the ratchet falls back until the click holds it
-      crown.rotation.x = stem.rotation.x = stemG.wp.rotation.x = stemG.sp.rotation.x = wind;
+      { // one tooth of the crown looks like the next: it turns within a tooth, so its photographed side stays in view, and at rest it stands as photographed
+        turn = still ? 0 : turn + ((idle < 0.3 ? 1 : 0) - turn) * (1 - Math.exp(-dt * 10)); const in1 = (n) => (wind - Math.round(wind * n / TAU) * TAU / n) * turn;
+        crown.rotation.x = in1(40); stem.rotation.x = in1(4); stemG.wp.rotation.x = in1(16); stemG.sp.rotation.x = in1(14); }
       ratchet.rotation.y = -wind * 0.38; cwheel.rotation.y = wind * 0.6 + 0.11; { // the beak climbs a tooth, stands on its tip, snaps into the next gap
         const u = fr(wind * 0.38 * 44 / TAU + 1e-6); click.rotation.y = 0.235 * clamp((u - 0.085) / 0.41, 0, 1) * (1 - sm(0.865, 0.9, u)); }
       if (P < 5.3 && !ribDone) { ribDone = 1; // the mainspring breathes only while it can be seen
@@ -1116,7 +1118,7 @@ export function watchFilm() {
       }
       { // the date wheel runs from the first to today once the dial is on, and rests there
         if (!still) dateSet = pDial.seated ? Math.min(1, dateSet + dt / 2.4) : 0;
-        const n = (day0() - 1) * sm(0.1, 1, dateSet), m = Math.floor(n + 1e-6), z = Math.min(m + sm(0.4, 1, n - m), day0() - 1); dateR.rotation.y = still ? 0 : z / 31 * TAU; }
+        const n = (day0() - 1) * sm(0.1, 1, dateSet), m = Math.floor(n + 1e-6), z = Math.min(m + sm(0.4, 1, n - m), day0() - 1); dateN.rotation.y = still ? 0 : z / 31 * TAU; }
     },
   };
 }
