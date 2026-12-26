@@ -866,6 +866,12 @@ a.pin {
 }
 .brief .done .btn {
   margin-top: 6px;
+  max-width: 100%;
+  padding-block: 10px;
+  white-space: normal;
+  text-wrap: balance;
+  text-align: center;
+  line-height: 1.2;
 }
 .tgp {
   display: flex;
