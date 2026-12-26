@@ -166,7 +166,7 @@
     },
   };
   const NAME = {
-    watch: { uk: 'Фільм про годинник', en: 'A film about a watch' },
+    watch: { uk: 'Демо товару в 3D', en: 'Product demo in 3D' },
     crm: { uk: 'CRM з асистентом', en: 'CRM with an assistant' },
     cite: { uk: 'Відповіді з документів', en: 'Answers from documents' },
     doc: { uk: 'Рахунки в перевірені дані', en: 'Invoices into checked data' },

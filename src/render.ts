@@ -87,7 +87,7 @@ export function renderProject(lang: Lang, p: Project, bot?: string): string {
   const links = [
     p.demo
       ? p.demo.startsWith('/')
-        ? `<a class="btn" href="${p.demo}">{{Дивитися фільм|Watch the film}} →</a>`
+        ? `<a class="btn" href="${p.demo}">{{Відкрити в 3D|Open in 3D}} →</a>`
         : `<a class="btn" href="${p.demo}" target="_blank" rel="noopener">${p.action ? esc(p.action[lang]) : '{{Спробувати|Try it}}'} ↗</a>`
       : '',
     p.repo

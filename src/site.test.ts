@@ -299,8 +299,8 @@ describe('pages', () => {
       }
     }
     for (const [pre, words] of [
-      ['', 'Watch the film'],
-      ['/uk', 'Дивитися фільм'],
+      ['', 'Open in 3D'],
+      ['/uk', 'Відкрити в 3D'],
     ]) {
       const page = await (await fetch(`${base}${pre}/work/aureval`)).text();
       expect(page).toContain(`<a class="btn" href="${WATCH_FILM}">${words} →</a>`);

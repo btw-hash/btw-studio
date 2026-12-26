@@ -55,7 +55,7 @@ export const projects: Project[] = [
   {
     slug: 'aureval',
     film: '/v/watch-slow',
-    short: { en: 'A film about a watch', uk: 'Фільм про годинник' },
+    short: { en: 'Product demo in 3D', uk: 'Демо товару в 3D' },
     kind: 'live',
     demo: WATCH_FILM,
     video: true,
@@ -64,16 +64,16 @@ export const projects: Project[] = [
     text: {
       en: {
         name: 'aureval',
-        title: ['A film about a watch', 'made of 90 parts.'],
+        title: ['Product demo:', 'a watch in 3D'],
         lead: 'An expensive object is hard to show on a page: photographs stand still, and an ordinary 3D model looks like a toy. Here you take it apart and build it again yourself, and it looks like a photograph.',
         who: 'Product launches, presentations, campaign pages',
         state: 'A studio concept, the brand is fictional',
-        line: 'A film you scroll: the Aureval watch comes apart into 90 parts, is built again and shows your own time. The brand is fictional, a studio concept.',
+        line: 'A product demo in 3D: the Aureval watch comes apart into 90 parts, is built again and shows your own time. The brand is fictional, a studio concept.',
         stage: '',
         problem:
           'An expensive object is hard to show on a page: photographs stand still, and an ordinary 3D model looks like a toy.',
         built:
-          'A film driven by scrolling. Every part of the watch is separate, the light and materials are those of a photograph, and the hands follow the viewer’s time.',
+          'A demo driven by scrolling. Every part of the watch is separate, the light and materials are those of a photograph, and the hands follow the viewer’s time.',
         proof: [
           ['Parts, each one moves on its own', '90'],
           ['Chapters from the main plate to the case', '16'],
@@ -91,7 +91,7 @@ export const projects: Project[] = [
         ],
         study: {
           plain:
-            'A film driven by scrolling. Every part of the watch is separate, the light and materials are those of a photograph, and the hands follow the viewer’s time.',
+            'A demo driven by scrolling. Every part of the watch is separate, the light and materials are those of a photograph, and the hands follow the viewer’s time.',
           steps: [
             ['Open it', 'The watch shows your own time at once. Turn on the sound and it ticks.'],
             [
@@ -126,16 +126,16 @@ export const projects: Project[] = [
       },
       uk: {
         name: 'aureval',
-        title: ['Фільм про годинник', 'з 90 деталей.'],
+        title: ['Демо товару:', 'годинник у 3D'],
         lead: 'Дорогу річ складно показати на сторінці: фотографії стоять на місці, а звичайна 3D-модель схожа на іграшку. Тут річ можна розібрати й зібрати самому, а вигляд у неї як на фотографії.',
         who: 'Запуск товару, презентація, рекламна сторінка',
         state: 'Концепт студії, марка вигадана',
-        line: 'Фільм, який гортають: годинник Aureval розбирається на 90 деталей, збирається знову й показує ваш час. Марка вигадана, це концепт студії.',
+        line: 'Демо товару в 3D: годинник Aureval розбирається на 90 деталей, збирається знову й показує ваш час. Марка вигадана, це концепт студії.',
         stage: '',
         problem:
           'Дорогу річ складно показати на сторінці: фотографії стоять на місці, а звичайна 3D-модель схожа на іграшку.',
         built:
-          'Фільм, яким керує прокрутка. Кожна деталь годинника окрема, світло й матеріали як на фотографії, а стрілки йдуть за часом глядача.',
+          'Демо, яким керує прокрутка. Кожна деталь годинника окрема, світло й матеріали як на фотографії, а стрілки йдуть за часом глядача.',
         proof: [
           ['Деталі, і кожна рухається окремо', '90'],
           ['Розділів від головної платини до корпуса', '16'],
@@ -153,7 +153,7 @@ export const projects: Project[] = [
         ],
         study: {
           plain:
-            'Фільм, яким керує прокрутка. Кожна деталь годинника окрема, світло й матеріали як на фотографії, а стрілки йдуть за часом глядача.',
+            'Демо, яким керує прокрутка. Кожна деталь годинника окрема, світло й матеріали як на фотографії, а стрілки йдуть за часом глядача.',
           steps: [
             ['Відкрийте', 'Годинник одразу показує ваш час. Увімкніть звук, і він цокає.'],
             [
