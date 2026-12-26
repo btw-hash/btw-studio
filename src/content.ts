@@ -28,6 +28,8 @@ export interface Project {
   slug: string;
   kind: 'live' | 'code' | 'private';
   demo?: string;
+  /** the words on the button that opens the demo; "Try it" when empty */
+  action?: Record<Lang, string>;
   repo?: string;
   video: boolean;
   poster?: string;
@@ -167,6 +169,163 @@ export const projects: Project[] = [
             [
               'Вантажиться частинами',
               'Щоб почати, досить близько півтора мегабайта. Решта приходить, коли гортаєте далі.',
+            ],
+          ],
+        },
+      },
+    },
+  },
+  {
+    slug: 'lineblade',
+    film: '/v/lineblade',
+    short: {
+      en: 'A game about one cut',
+      uk: 'Гра про один розріз',
+    },
+    kind: 'live',
+    demo: 'https://lineblade.btwstudio.dev',
+    action: { en: 'Play', uk: 'Грати' },
+    video: true,
+    poster: 'lineblade.webp',
+    onStage: true,
+    text: {
+      en: {
+        name: 'lineblade',
+        title: ['LineBlade,', 'a game about one cut.'],
+        line: 'A browser game of our own: draw a line, the blade cuts the stone exactly there, and the rest is up to gravity. Eight worlds, each with its own boss.',
+        stage: '',
+        problem:
+          'Games in the browser often look like a pastime for a minute. We wanted one that is a pleasure to look at and has something to think about.',
+        built:
+          'Our own game: eight worlds drawn in 3D, towers that are cut along any line and fall by the laws of physics, and bosses that are puzzles.',
+        proof: [
+          ['Worlds, each with its own stone, light and law', '8'],
+          ['Bosses, each one is a puzzle of its own', '8'],
+          ['Where it runs', 'in the browser'],
+        ],
+        numbers: [
+          ['8', 'Worlds, each with its own stone, light and law'],
+          ['96', 'Levels, and a boss at the end of every world'],
+          ['In the browser', 'Nothing to install'],
+        ],
+        facts: [
+          ['Built with', 'TypeScript, Three.js, Blender'],
+          ['Runs in', 'The browser, on a computer and a phone'],
+          ['State', 'Version 1.0 is out'],
+        ],
+        study: {
+          plain:
+            'Draw a line, the blade cuts the stone exactly there, and the rest is up to gravity.',
+          steps: [
+            [
+              'Draw a line',
+              'The blade cuts exactly where your finger went, not along a seam made in advance.',
+            ],
+            [
+              'Bring the tower down',
+              'The pieces fall by the laws of physics. The figures standing nearby have to stay whole.',
+            ],
+            [
+              'Beat the boss',
+              'At the end of every world stands a giant. Strength is no help there, first find where to cut.',
+            ],
+          ],
+          flow: [
+            {
+              label: 'Worlds',
+              note: 'Modelled in Blender',
+            },
+            {
+              label: 'Cut',
+              note: 'Any line, any place',
+            },
+            {
+              label: 'Physics',
+              note: 'Pieces fall by themselves',
+            },
+          ],
+          decisions: [
+            [
+              'A real cut',
+              'The stone is divided along the line that the player drew, so no two falls are the same.',
+            ],
+            [
+              'A boss is a puzzle',
+              'Each one has its own rule and a small number of strokes: you look, you think and only then you cut.',
+            ],
+            [
+              'Every world has its own law',
+              'On ice everything slides, in the forest what you cut floats, over the storm what falls off is gone.',
+            ],
+          ],
+        },
+      },
+      uk: {
+        name: 'lineblade',
+        title: ['LineBlade,', 'гра про один розріз.'],
+        line: 'Наша власна гра в браузері: проводите лінію, клинок розрізає камінь саме там, а решту робить тяжіння. Вісім світів, у кожному свій бос.',
+        stage: '',
+        problem:
+          'Ігри в браузері часто схожі на забавку на хвилину. Ми хотіли таку, на яку приємно дивитись і в якій є над чим подумати.',
+        built:
+          'Наша власна гра: вісім світів у 3D, вежі, які ріжуться по будь-якій лінії й падають за законами фізики, і боси-головоломки.',
+        proof: [
+          ['Світів, у кожному свій камінь, світло й закон', '8'],
+          ['Босів, і кожен окрема головоломка', '8'],
+          ['Де працює', 'у браузері'],
+        ],
+        numbers: [
+          ['8', 'Світів, у кожному свій камінь, світло й закон'],
+          ['96', 'Рівнів, а наприкінці кожного світу бос'],
+          ['У браузері', 'Нічого не треба встановлювати'],
+        ],
+        facts: [
+          ['Стек', 'TypeScript, Three.js, Blender'],
+          ['Де працює', 'У браузері на комп’ютері й телефоні'],
+          ['Стан', 'Вийшла версія 1.0'],
+        ],
+        study: {
+          plain: 'Проводите лінію, клинок розрізає камінь саме там, а решту робить тяжіння.',
+          steps: [
+            [
+              'Проведіть лінію',
+              'Клинок розрізає саме там, де пройшов палець, а не по готовому шву.',
+            ],
+            [
+              'Заваліть вежу',
+              'Уламки падають за законами фізики. Фігурки поруч мають лишитися цілими.',
+            ],
+            [
+              'Здолайте боса',
+              'Наприкінці кожного світу стоїть велетень. Сила не допоможе, спершу знайдіть, де різати.',
+            ],
+          ],
+          flow: [
+            {
+              label: 'Світи',
+              note: 'Змодельовані в Blender',
+            },
+            {
+              label: 'Розріз',
+              note: 'Будь-яка лінія, будь-де',
+            },
+            {
+              label: 'Фізика',
+              note: 'Уламки падають самі',
+            },
+          ],
+          decisions: [
+            [
+              'Справжній розріз',
+              'Камінь ділиться по лінії, яку провів гравець, тому двох однакових падінь не буває.',
+            ],
+            [
+              'Бос як головоломка',
+              'У кожного своє правило й мало ударів: дивишся, думаєш і лише тоді ріжеш.',
+            ],
+            [
+              'У кожного світу свій закон',
+              'На льоду все ковзає, у лісі відрізане злітає, а над грозою те, що впало зі скелі, зникає.',
             ],
           ],
         },

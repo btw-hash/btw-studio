@@ -306,6 +306,20 @@ describe('pages', () => {
       expect(page).toContain(`<a class="btn" href="${WATCH_FILM}">${words} →</a>`);
     }
   });
+  it('puts the game after the watch and opens it with a button of its own', async () => {
+    for (const [pre, words] of [
+      ['', 'Play'],
+      ['/uk', 'Грати'],
+    ]) {
+      const front = await (await fetch(`${base}${pre || '/'}`)).text();
+      const pins = [...front.matchAll(/<a class="pin"[^>]*href="[^"]*\/work\/([\w-]+)"/g)];
+      expect(pins.slice(0, 2).map((m) => m[1])).toEqual(['aureval', 'lineblade']);
+      const page = await (await fetch(`${base}${pre}/work/lineblade`)).text();
+      expect(page).toContain(
+        `<a class="btn" href="https://lineblade.btwstudio.dev" target="_blank" rel="noopener">${words} ↗</a>`
+      );
+    }
+  });
   it('passes from project to project in one circle', async () => {
     const seen = new Set<string>();
     let path = '/work/crm-pro';

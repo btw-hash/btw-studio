@@ -61,6 +61,7 @@ export function renderTerms(lang: Lang, bot?: string): string {
 /** The order of the "Next" links on the project pages. */
 const ORDER = [
   'aureval',
+  'lineblade',
   'crm-pro',
   'agent-dashboard',
   'nox',
@@ -87,7 +88,7 @@ export function renderProject(lang: Lang, p: Project, bot?: string): string {
     p.demo
       ? p.demo.startsWith('/')
         ? `<a class="btn" href="${p.demo}">{{Дивитися фільм|Watch the film}} →</a>`
-        : `<a class="btn" href="${p.demo}" target="_blank" rel="noopener">{{Спробувати|Try it}} ↗</a>`
+        : `<a class="btn" href="${p.demo}" target="_blank" rel="noopener">${p.action ? esc(p.action[lang]) : '{{Спробувати|Try it}}'} ↗</a>`
       : '',
     p.repo
       ? `<a class="txt" href="${p.repo}" target="_blank" rel="noopener">{{Код на GitHub|Code on GitHub}} ↗</a>`

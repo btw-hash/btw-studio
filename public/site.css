@@ -450,8 +450,8 @@ h1 i {
   --W: min(100vw, 2100px);
   --u: calc(var(--W)/1600);
   position: relative;
-  padding: calc(var(--u) * 2150) var(--pad) clamp(56px, 5.5vw, 120px);
-  min-height: calc(var(--u) * 2610);
+  padding: calc(var(--u) * 2670) var(--pad) clamp(56px, 5.5vw, 120px);
+  min-height: calc(var(--u) * 3130);
   overflow: clip;
   margin-top: -1px;
 }
@@ -460,7 +460,7 @@ h1 i {
   top: 0;
   left: 50%;
   width: calc(var(--u) * 2400);
-  height: calc(var(--u) * 2720);
+  height: calc(var(--u) * 3240);
   transform: translateX(-50%);
 }
 /* the wood fades into the page under two gradients: a mask over so tall a picture makes phones stutter */
@@ -495,7 +495,7 @@ h1 i {
   top: 0;
   left: 50%;
   width: 1600px;
-  height: 2720px;
+  height: 3240px;
   margin-left: calc(var(--W) / -2);
   transform-origin: 0 0;
 }
@@ -570,6 +570,7 @@ a.pin {
 .desk:has(a.pin[data-q='crm']:hover) .lb[data-n='crm'],
 .desk:has(a.pin[data-q='of']:hover) .lb[data-n='of'],
 .desk:has(a.pin[data-q='watch']:hover) .lb[data-n='watch'],
+.desk:has(a.pin[data-q='blade']:hover) .lb[data-n='blade'],
 .desk:has(a.pin[data-q='doc']:hover) .lb[data-n='doc'],
 .desk:has(a.pin[data-q='cite']:hover) .lb[data-n='cite'] {
   color: #ffb184;
@@ -589,7 +590,7 @@ a.pin {
   position: absolute;
   left: 0;
   right: 0;
-  top: calc(var(--u) * 1400);
+  top: calc(var(--u) * 1920);
   height: calc(var(--u) * 560);
   pointer-events: none;
 }
@@ -1368,12 +1369,12 @@ footer a:hover {
   .desk {
     --W: 100vw;
     --u: calc(var(--W)/780);
-    padding: calc(var(--u) * 4460) 16px 40px;
+    padding: calc(var(--u) * 5020) 16px 40px;
     min-height: 0;
   }
   .wood {
     width: 100%;
-    height: calc(var(--u) * 5340);
+    height: calc(var(--u) * 5900);
   }
   .wood:before {
     background:
@@ -1382,13 +1383,13 @@ footer a:hover {
   }
   .fx {
     width: 780px;
-    height: 5340px;
+    height: 5900px;
   }
   .desk {
-    padding-top: calc(var(--u) * 4170);
+    padding-top: calc(var(--u) * 4730);
   }
   #pathbox {
-    top: calc(var(--u) * 3130);
+    top: calc(var(--u) * 3690);
     height: calc(var(--u) * 800);
   }
   .st {
